@@ -106,6 +106,12 @@ const STATIC_PAGES: Omit<PageMeta, 'image'>[] = [
     description: en.donate.pageDescription,
     sitemap: true,
   },
+  {
+    path: '/privacy/',
+    title: `Privacy Policy | ${site.name}`,
+    description: en.privacy.pageDescription,
+    sitemap: true,
+  },
   // Community lists are prerendered so direct access works, but posts load from Firebase at runtime,
   // so they are left out of the sitemap.
   {

@@ -44,6 +44,7 @@ export function Footer() {
             </a>
           ))}
           <a href={site.siteUrl}>{t.footer.website}</a>
+          <Link to="/privacy/">{t.footer.privacy}</Link>
         </nav>
       </div>
       <div className="footer-bottom">

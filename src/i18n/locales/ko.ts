@@ -457,6 +457,25 @@ export const ko: Translations = {
     disclaimer1: '· 후원은 자발적인 지원이며, 디지털 콘텐츠 환불이 어려울 수 있습니다.',
     disclaimer2: '· 결제·영수증 문의는 PayPal 또는 GitHub Sponsors 거래 내역을 기준으로 합니다.',
   },
+  privacy: {
+    pageTitle: '개인정보 처리방침',
+    pageDescription: 'RPGSkills 사이트에서 쿠키·광고·커뮤니티 로그인 정보를 어떻게 다루는지 안내합니다.',
+    updated: '최종 업데이트: 2026년 11월 16일',
+    intro:
+      '이 방침은 RPGSkills 프로젝트 웹사이트를 방문하실 때 어떤 정보가 수집·이용될 수 있는지 설명합니다.',
+    adsTitle: '광고',
+    adsBody:
+      '본 사이트에는 Google AdSense 광고가 표시될 수 있습니다. Google 및 파트너는 쿠키 또는 유사 기술을 사용해 이 사이트와 다른 사이트 방문 기록을 바탕으로 광고를 게재할 수 있습니다. 광고 맞춤설정은 Google 광고 설정에서 관리하실 수 있습니다.',
+    cookiesTitle: '쿠키',
+    cookiesBody:
+      '언어 설정, 커뮤니티 로그인, Google 광고·측정 등을 위해 쿠키 또는 유사 저장소가 사용될 수 있습니다. 브라우저에서 쿠키를 차단하실 수 있으나, 일부 기능이 제한될 수 있습니다.',
+    dataTitle: '커뮤니티·로그인',
+    dataBody:
+      '커뮤니티 게시판을 위해 Google로 로그인하시면, 게시글·댓글 표시에 필요한 계정 정보(표시 이름, 프로필 사진 URL, 사용자 ID 등)가 Firebase를 통해 저장됩니다. 공개하고 싶지 않은 개인정보는 게시하지 말아 주세요.',
+    contactTitle: '문의',
+    contactBody: '이 방침에 대한 문의는 공개 프로젝트 저장소로 남겨 주세요.',
+    contactLink: 'GitHub에서 열기',
+  },
   footer: {
     spigot: 'Spigot',
     curseforge: 'CurseForge',
@@ -464,6 +483,7 @@ export const ko: Translations = {
     koreaminecraft: '코리아마인크래프트',
     releases: '릴리스',
     website: '웹사이트',
+    privacy: '개인정보 처리방침',
   },
   commands: {
     player: [

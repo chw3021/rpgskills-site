@@ -1806,6 +1806,47 @@ textarea.input {
 }
 
 /* ============================================================
+   AdSense
+   ============================================================ */
+.site-ad--footer {
+  width: min(100%, 56rem);
+  margin: 0 auto;
+  padding: 0.75rem 1rem 0;
+  min-height: 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.site-ad--footer .adsbygoogle {
+  min-height: 90px;
+}
+
+.privacy-doc {
+  max-width: 42rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.privacy-doc .privacy-updated {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+.privacy-doc section {
+  margin-top: 1.75rem;
+}
+
+.privacy-doc h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.privacy-doc p {
+  margin: 0 0 0.75rem;
+}
+
+/* ============================================================
    Footer
    ============================================================ */
 .site-footer {

@@ -391,6 +391,21 @@ export type Translations = {
     disclaimer1: string;
     disclaimer2: string;
   };
+  privacy: {
+    pageTitle: string;
+    pageDescription: string;
+    updated: string;
+    intro: string;
+    adsTitle: string;
+    adsBody: string;
+    cookiesTitle: string;
+    cookiesBody: string;
+    dataTitle: string;
+    dataBody: string;
+    contactTitle: string;
+    contactBody: string;
+    contactLink: string;
+  };
   footer: {
     spigot: string;
     curseforge: string;
@@ -398,6 +413,7 @@ export type Translations = {
     koreaminecraft: string;
     releases: string;
     website: string;
+    privacy: string;
   };
   commands: {
     player: CommandRow[];

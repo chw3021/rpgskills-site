@@ -8,6 +8,10 @@ interface ImportMetaEnv {
   readonly VITE_FIREBASE_STORAGE_BUCKET: string;
   readonly VITE_FIREBASE_MESSAGING_SENDER_ID: string;
   readonly VITE_FIREBASE_APP_ID: string;
+  /** Google AdSense client id, e.g. ca-pub-xxxxxxxx. Empty disables ads. */
+  readonly VITE_ADSENSE_CLIENT?: string;
+  /** Optional footer display unit slot id. */
+  readonly VITE_ADSENSE_SLOT_FOOTER?: string;
 }
 
 interface ImportMeta {

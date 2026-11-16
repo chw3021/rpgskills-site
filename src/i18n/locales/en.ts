@@ -480,6 +480,25 @@ export const en: Translations = {
     disclaimer1: '· Donations are voluntary support; digital content refunds may not be available.',
     disclaimer2: '· Payment and receipt inquiries are handled via your PayPal or GitHub Sponsors transaction history.',
   },
+  privacy: {
+    pageTitle: 'Privacy Policy',
+    pageDescription: 'How RPGSkills uses cookies, analytics partners, and advertising on this site.',
+    updated: 'Last updated: November 16, 2026',
+    intro:
+      'This Privacy Policy explains how the RPGSkills project website collects and uses information when you visit the site.',
+    adsTitle: 'Advertising',
+    adsBody:
+      'This site may display ads served by Google AdSense. Google and its partners may use cookies or similar technologies to show ads based on your visits to this and other sites. You can manage ad personalization in your Google Ad Settings.',
+    cookiesTitle: 'Cookies',
+    cookiesBody:
+      'Cookies and similar storage may be used for language preference, sign-in (when you use community features), and advertising or measurement by Google. You can block cookies in your browser, but some features may not work.',
+    dataTitle: 'Community and sign-in',
+    dataBody:
+      'If you sign in with Google to use community boards, we store the account information needed to show your posts and comments (such as display name, photo URL, and user id) through Firebase. Do not post personal data you do not want public.',
+    contactTitle: 'Contact',
+    contactBody: 'Questions about this policy can be raised through the public project repository:',
+    contactLink: 'Open on GitHub',
+  },
   footer: {
     spigot: 'Spigot',
     curseforge: 'CurseForge',
@@ -487,6 +506,7 @@ export const en: Translations = {
     koreaminecraft: 'KoreaMinecraft',
     releases: 'Releases',
     website: 'Website',
+    privacy: 'Privacy',
   },
   commands: {
     player: [
