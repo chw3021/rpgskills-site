@@ -9,7 +9,13 @@ export function AdSenseLoader() {
   useEffect(() => {
     const client = getAdSenseClient();
     if (!client) return;
-    if (document.querySelector('script[data-rpgskills-adsense]')) return;
+    // index.html may already include the static snippet for crawlers
+    if (
+      document.querySelector('script[data-rpgskills-adsense]') ||
+      document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')
+    ) {
+      return;
+    }
 
     if (!document.querySelector('meta[name="google-adsense-account"]')) {
       const meta = document.createElement('meta');
