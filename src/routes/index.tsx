@@ -9,6 +9,7 @@ import { DownloadPage } from '../pages/DownloadPage';
 import { SupportPage } from '../pages/SupportPage';
 import { DonatePage } from '../pages/DonatePage';
 import { PrivacyPage } from '../pages/PrivacyPage';
+import { UpdatesPage } from '../pages/UpdatesPage';
 import { StoryPage } from '../pages/StoryPage';
 import { SkillsPage } from '../pages/SkillsPage';
 import { SimulatorPage } from '../pages/SimulatorPage';
@@ -51,6 +52,7 @@ export function AppRoutes() {
         {communityRoutes('qna', '/community/qna')}
         <Route path="/support" element={<SupportPage />} />
         <Route path="/donate" element={<DonatePage />} />
+        <Route path="/updates" element={<UpdatesPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

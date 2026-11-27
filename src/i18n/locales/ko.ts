@@ -17,6 +17,7 @@ export const ko: Translations = {
     simulator: '스킬 계산기',
     install: '설치',
     download: '다운로드',
+    updates: '업데이트',
     boardFree: '자유게시판',
     boardQna: 'Q&A',
     support: '지원',
@@ -153,6 +154,18 @@ export const ko: Translations = {
         body: '서버 버전에 맞는 플러그인 JAR와 선택 사항인 리소스팩을 받으실 수 있습니다.',
       },
     },
+    updatesTitle: '업데이트·유지관리',
+    updatesBody:
+      '플러그인 릴리스와 문서 변경을 정리해 두었습니다. 서버를 올릴 때 다운로드·설치 가이드와 함께 확인하세요.',
+    updatesCta: '업데이트 보기 →',
+  },
+  updates: {
+    pageTitle: '업데이트와 변경 기록',
+    pageDescription:
+      'Paper·Spigot 운영자를 위한 RPGSkills 릴리스 노트와 문서 유지관리 기록입니다.',
+    intro:
+      '의미 있는 플러그인 릴리스와 사이트 문서 업데이트를 모았습니다. 서버 업그레이드 시 다운로드·설치 가이드와 함께 보세요.',
+    releaseLink: 'GitHub 릴리스 {tag}',
   },
   skills: {
     pageTitle: '스킬 가이드',
@@ -460,7 +473,7 @@ export const ko: Translations = {
   privacy: {
     pageTitle: '개인정보 처리방침',
     pageDescription: 'RPGSkills 사이트에서 쿠키·광고·커뮤니티 로그인 정보를 어떻게 다루는지 안내합니다.',
-    updated: '최종 업데이트: 2026년 11월 16일',
+    updated: '최종 업데이트: 2026년 11월 27일',
     intro:
       '이 방침은 RPGSkills 프로젝트 웹사이트를 방문하실 때 어떤 정보가 수집·이용될 수 있는지 설명합니다.',
     adsTitle: '광고',
@@ -483,6 +496,7 @@ export const ko: Translations = {
     koreaminecraft: '코리아마인크래프트',
     releases: '릴리스',
     website: '웹사이트',
+    updates: '업데이트',
     privacy: '개인정보 처리방침',
   },
   commands: {

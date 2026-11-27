@@ -107,6 +107,12 @@ const STATIC_PAGES: Omit<PageMeta, 'image'>[] = [
     sitemap: true,
   },
   {
+    path: '/updates/',
+    title: `Updates and Changelog | ${site.name}`,
+    description: en.updates.pageDescription,
+    sitemap: true,
+  },
+  {
     path: '/privacy/',
     title: `Privacy Policy | ${site.name}`,
     description: en.privacy.pageDescription,

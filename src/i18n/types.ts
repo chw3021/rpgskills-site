@@ -255,6 +255,7 @@ export type Translations = {
     simulator: string;
     install: string;
     download: string;
+    updates: string;
     boardFree: string;
     boardQna: string;
     support: string;
@@ -308,6 +309,15 @@ export type Translations = {
     facts: FactRow[];
     guidesTitle: string;
     guides: Record<GuideKey, { title: string; body: string }>;
+    updatesTitle: string;
+    updatesBody: string;
+    updatesCta: string;
+  };
+  updates: {
+    pageTitle: string;
+    pageDescription: string;
+    intro: string;
+    releaseLink: string;
   };
   skills: SkillsTranslations;
   monsters: MonstersTranslations;
@@ -413,6 +423,7 @@ export type Translations = {
     koreaminecraft: string;
     releases: string;
     website: string;
+    updates: string;
     privacy: string;
   };
   commands: {

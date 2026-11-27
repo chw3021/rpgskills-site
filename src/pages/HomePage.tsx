@@ -35,6 +35,15 @@ export function HomePage() {
           ))}
         </div>
       </section>
+      <section className="home-updates">
+        <h2>{t.home.updatesTitle}</h2>
+        <p>{t.home.updatesBody}</p>
+        <div className="btn-row">
+          <Link to="/updates/" className="btn btn-secondary">
+            {t.home.updatesCta}
+          </Link>
+        </div>
+      </section>
       <StoryTeaser />
       <section className="home-champions">
         <h2>{t.home.championsTitle}</h2>

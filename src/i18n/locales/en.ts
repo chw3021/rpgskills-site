@@ -17,6 +17,7 @@ export const en: Translations = {
     simulator: 'Skill calculator',
     install: 'Install',
     download: 'Download',
+    updates: 'Updates',
     boardFree: 'Free board',
     boardQna: 'Q&A',
     support: 'Support',
@@ -153,6 +154,18 @@ export const en: Translations = {
         body: 'The plugin JAR for your Minecraft version and the optional resource pack.',
       },
     },
+    updatesTitle: 'Updates & maintenance',
+    updatesBody:
+      'Release notes and documentation changes are curated here so server owners can see what changed without digging through raw mirrors alone.',
+    updatesCta: 'View updates →',
+  },
+  updates: {
+    pageTitle: 'Updates and Changelog',
+    pageDescription:
+      'Curated RPGSkills release notes and documentation maintenance history for Paper and Spigot operators.',
+    intro:
+      'This page tracks meaningful plugin releases and site documentation updates. Use it together with the Download and Installation guides when you upgrade a server.',
+    releaseLink: 'GitHub release {tag}',
   },
   skills: {
     pageTitle: 'Skills and Skill Trees',
@@ -483,7 +496,7 @@ export const en: Translations = {
   privacy: {
     pageTitle: 'Privacy Policy',
     pageDescription: 'How RPGSkills uses cookies, analytics partners, and advertising on this site.',
-    updated: 'Last updated: November 16, 2026',
+    updated: 'Last updated: November 27, 2026',
     intro:
       'This Privacy Policy explains how the RPGSkills project website collects and uses information when you visit the site.',
     adsTitle: 'Advertising',
@@ -506,6 +519,7 @@ export const en: Translations = {
     koreaminecraft: 'KoreaMinecraft',
     releases: 'Releases',
     website: 'Website',
+    updates: 'Updates',
     privacy: 'Privacy',
   },
   commands: {

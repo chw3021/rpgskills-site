@@ -10,6 +10,7 @@ type LeafKey =
   | 'simulator'
   | 'install'
   | 'download'
+  | 'updates'
   | 'boardFree'
   | 'boardQna'
   | 'support';
@@ -39,6 +40,7 @@ const navStructure: NavEntry[] = [
     items: [
       { to: '/installation/', labelKey: 'install' },
       { to: '/download/', labelKey: 'download' },
+      { to: '/updates/', labelKey: 'updates' },
     ],
   },
   {
