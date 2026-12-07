@@ -105,6 +105,7 @@ export const en: Translations = {
   },
   theme: {
     label: 'Theme color',
+    paper: 'Paper',
     moss: 'Moss',
     emerald: 'Emerald',
     wither: 'Wither',

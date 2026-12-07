@@ -286,6 +286,7 @@ export type Translations = {
   };
   theme: {
     label: string;
+    paper: string;
     moss: string;
     emerald: string;
     wither: string;

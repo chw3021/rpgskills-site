@@ -105,6 +105,7 @@ export const ko: Translations = {
   },
   theme: {
     label: '테마 색',
+    paper: '종이',
     moss: '이끼',
     emerald: '청록',
     wither: '위더',

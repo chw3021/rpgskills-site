@@ -2,7 +2,49 @@
    Design tokens
    ============================================================ */
 :root {
+  color-scheme: light;
+  --bg: #f3efe4;
+  --bg-elevated: #faf7f0;
+  --bg-card: #faf7f0;
+  --bg-card-hover: #fffdf8;
+  --border: #d8d1c2;
+  --border-strong: #c2b9a6;
+  --text: #2c291f;
+  --text-muted: #5e584c;
+  --text-dim: #857e70;
+  --accent: #3d6b28;
+  --accent-dim: #2c4e1c;
+  --accent-glow: transparent;
+  --on-accent: #f7f4ea;
+  --violet: #6d5b3a;
+  --violet-glow: transparent;
+  --gold: #9a6b12;
+  --warning: #9a6b12;
+  --danger: #a33b32;
+  --radius-sm: 2px;
+  --radius: 3px;
+  --radius-lg: 4px;
+  --shadow-sm: 0 1px 2px rgba(44, 41, 31, 0.06);
+  --shadow-md: 0 8px 20px rgba(44, 41, 31, 0.08);
+  --shadow-lg: 0 16px 36px rgba(44, 41, 31, 0.1);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --font: 'Pretendard Variable', Pretendard, 'Segoe UI', sans-serif;
+  --max-width: 1160px;
+  --header-h: 64px;
+}
+
+html[data-theme='moss'],
+html[data-theme='emerald'],
+html[data-theme='wither'],
+html[data-theme='nether'] {
   color-scheme: dark;
+  --on-accent: #1a220c;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='moss'] {
   --bg: #12140f;
   --bg-elevated: #1a1d16;
   --bg-card: #1c2018;
@@ -16,20 +58,9 @@
   --accent-dim: #6e9434;
   --accent-glow: rgba(143, 191, 74, 0.18);
   --violet: #c4b48a;
-  --violet-glow: transparent;
   --gold: #e0b15a;
   --warning: #e0b15a;
   --danger: #e07a6a;
-  --radius-sm: 2px;
-  --radius: 3px;
-  --radius-lg: 4px;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
-  --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --font: 'Pretendard Variable', Pretendard, 'Segoe UI', sans-serif;
-  --max-width: 1160px;
-  --header-h: 64px;
 }
 
 html[data-theme='emerald'] {
@@ -112,7 +143,7 @@ body {
 
 ::selection {
   background: color-mix(in srgb, var(--accent) 30%, transparent);
-  color: #fff;
+  color: var(--text);
 }
 
 a {
@@ -301,7 +332,7 @@ code {
 .site-nav .nav-dropdown__trigger:hover,
 .site-nav .nav-dropdown:focus-within .nav-dropdown__trigger {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
 }
 
 .site-nav .nav-dropdown--active .nav-dropdown__trigger {
@@ -424,6 +455,10 @@ code {
   cursor: pointer;
 }
 
+.theme-swatch--paper {
+  background: #f3efe4;
+}
+
 .theme-swatch--moss {
   background: #8fbf4a;
 }
@@ -473,7 +508,7 @@ code {
 .lang-btn--active,
 .lang-btn--active:hover {
   background: var(--accent);
-  color: #0a1612;
+  color: var(--on-accent);
 }
 
 .visitor-badge {
@@ -673,18 +708,18 @@ code {
 
 .btn-primary {
   background: var(--accent);
-  color: #1a220c;
+  color: var(--on-accent);
   box-shadow: none;
 }
 
 .btn-primary:hover {
-  color: #1a220c;
-  background: color-mix(in srgb, var(--accent) 78%, white);
+  color: var(--on-accent);
+  background: color-mix(in srgb, var(--accent) 82%, var(--on-accent));
   box-shadow: none;
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-elevated);
   border-color: var(--border-strong);
   color: var(--text);
 }
@@ -704,7 +739,7 @@ code {
 .btn-ghost:hover {
   color: var(--text);
   border-color: var(--border-strong);
-  background: rgba(255, 255, 255, 0.04);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
 }
 
 .btn-danger {
@@ -1399,7 +1434,7 @@ textarea.input {
   height: 2rem;
   border-radius: var(--radius-sm);
   background: var(--accent);
-  color: #1a220c;
+  color: var(--on-accent);
   font-weight: 800;
   display: grid;
   place-items: center;
@@ -1490,9 +1525,8 @@ textarea.input {
   place-items: center;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #0a1612;
   background: var(--accent-dim);
-  color: var(--text);
+  color: var(--on-accent);
   border: none;
 }
 
