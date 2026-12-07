@@ -16,8 +16,9 @@ export function readStoredTheme(): ThemeId {
   } catch {
     /* ignore */
   }
-  const current = document.documentElement.dataset.theme;
-  return isThemeId(current ?? null) ? current : 'moss';
+  const current = document.documentElement.dataset.theme ?? null;
+  if (isThemeId(current)) return current;
+  return 'moss';
 }
 
 export function applyTheme(theme: ThemeId) {
