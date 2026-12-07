@@ -18,6 +18,7 @@ export const ko: Translations = {
     install: '설치',
     download: '다운로드',
     updates: '업데이트',
+    guides: '가이드',
     boardFree: '자유게시판',
     boardQna: 'Q&A',
     support: '지원',
@@ -154,6 +155,7 @@ export const ko: Translations = {
         body: '서버 버전에 맞는 플러그인 JAR와 선택 사항인 리소스팩을 받으실 수 있습니다.',
       },
     },
+    writtenGuidesTitle: '풀어 쓴 가이드',
     updatesTitle: '업데이트·유지관리',
     updatesBody:
       '플러그인 릴리스와 문서 변경을 정리해 두었습니다. 서버를 올릴 때 다운로드·설치 가이드와 함께 확인하세요.',
@@ -166,6 +168,29 @@ export const ko: Translations = {
     intro:
       '의미 있는 플러그인 릴리스와 사이트 문서 업데이트를 모았습니다. 서버 업그레이드 시 다운로드·설치 가이드와 함께 보세요.',
     releaseLink: 'GitHub 릴리스 {tag}',
+  },
+  guidesIndex: {
+    pageTitle: '가이드',
+    pageDescription:
+      '첫 세션, 직업 선택, Paper·Spigot 서버 운영을 위한 RPGSkills 실전 가이드입니다.',
+    intro:
+      '직업 표와 명령어 목록만으로는 한곳에 안 모이는 판단을 적어 둔 글입니다. 각 글은 이 사이트에 이미 있는 시스템만 근거로 합니다.',
+  },
+  about: {
+    pageTitle: '소개',
+    pageDescription: 'RPGSkills 문서 사이트를 누가 운영하는지, 어디로 연락하면 되는지 안내합니다.',
+    intro:
+      '이 웹사이트는 무료 마인크래프트 RPG 플러그인 RPGSkills의 공식 문서입니다. 다른 위키를 긁어 온 글이 아니라, 플러그인과 함께 작성·유지합니다.',
+    whoTitle: '운영',
+    whoBody:
+      'RPGSkills와 이 사이트는 chw3021이 공개합니다. 플러그인 소스는 비공개입니다. 공개 다운로드는 GitHub Releases의 버전별 JAR이고, 이 사이트의 직업·스킬·몬스터 설명은 그 릴리스에 맞춰 유지합니다.',
+    siteTitle: '이 사이트의 역할',
+    siteBody:
+      '설치, 다운로드, 32직업 가이드, 스킬 트리, 몬스터 도감, 스킬 계수 계산기, 변경 기록, 커뮤니티입니다. 마인크래프트는 Mojang의 상표입니다. 이 프로젝트는 Mojang 또는 Microsoft와 관련이 없습니다.',
+    contactTitle: '연락',
+    contactBody: '버그 제보와 릴리스 파일은',
+    qnaLink: 'Q&A',
+    privacyLink: '개인정보 처리방침',
   },
   skills: {
     pageTitle: '스킬 가이드',
@@ -497,6 +522,8 @@ export const ko: Translations = {
     releases: '릴리스',
     website: '웹사이트',
     updates: '업데이트',
+    guides: '가이드',
+    about: '소개',
     privacy: '개인정보 처리방침',
   },
   commands: {

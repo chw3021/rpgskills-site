@@ -256,6 +256,7 @@ export type Translations = {
     install: string;
     download: string;
     updates: string;
+    guides: string;
     boardFree: string;
     boardQna: string;
     support: string;
@@ -309,6 +310,7 @@ export type Translations = {
     facts: FactRow[];
     guidesTitle: string;
     guides: Record<GuideKey, { title: string; body: string }>;
+    writtenGuidesTitle: string;
     updatesTitle: string;
     updatesBody: string;
     updatesCta: string;
@@ -318,6 +320,24 @@ export type Translations = {
     pageDescription: string;
     intro: string;
     releaseLink: string;
+  };
+  guidesIndex: {
+    pageTitle: string;
+    pageDescription: string;
+    intro: string;
+  };
+  about: {
+    pageTitle: string;
+    pageDescription: string;
+    intro: string;
+    whoTitle: string;
+    whoBody: string;
+    siteTitle: string;
+    siteBody: string;
+    contactTitle: string;
+    contactBody: string;
+    qnaLink: string;
+    privacyLink: string;
   };
   skills: SkillsTranslations;
   monsters: MonstersTranslations;
@@ -424,6 +444,8 @@ export type Translations = {
     releases: string;
     website: string;
     updates: string;
+    guides: string;
+    about: string;
     privacy: string;
   };
   commands: {

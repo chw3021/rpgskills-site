@@ -13,6 +13,18 @@ export type UpdateEntry = {
  */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: '2026-12-guides',
+    date: '2026-12-07',
+    title: 'Player and operator guides',
+    summary:
+      'Added long-form guides for the first session, class choice, and running the plugin, plus an About page that states who publishes the docs.',
+    highlights: [
+      'First hour: class menu, skill GUI, and the commands that explain a weak hit',
+      'Class choice: how the 8 by 4 grid maps to weapons and roles',
+      'Server operators: JAR lines, raid world folders, resource pack, and bug-report checklist',
+    ],
+  },
+  {
     id: '2026-11-site-adsense-docs',
     date: '2026-11-27',
     title: 'Documentation hub and privacy maintenance',

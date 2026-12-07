@@ -11,6 +11,7 @@ type LeafKey =
   | 'install'
   | 'download'
   | 'updates'
+  | 'guides'
   | 'boardFree'
   | 'boardQna'
   | 'support';
@@ -28,6 +29,7 @@ const navStructure: NavEntry[] = [
     items: [
       { to: '/story/', labelKey: 'story' },
       { to: '/features/', labelKey: 'features' },
+      { to: '/guides/', labelKey: 'guides' },
       { to: '/classes/', labelKey: 'classes' },
       { to: '/skills/', labelKey: 'skills' },
       { to: '/monsters/', labelKey: 'monsters' },

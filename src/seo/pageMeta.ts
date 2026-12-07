@@ -1,4 +1,5 @@
 import { site } from '../config/site';
+import { GUIDES } from '../data/guides';
 import { CLASSES } from '../data/classCatalog';
 import { getClassDetail } from '../data/classDetails';
 import { en } from '../i18n/locales/en';
@@ -110,6 +111,24 @@ const STATIC_PAGES: Omit<PageMeta, 'image'>[] = [
     path: '/updates/',
     title: `Updates and Changelog | ${site.name}`,
     description: en.updates.pageDescription,
+    sitemap: true,
+  },
+  {
+    path: '/guides/',
+    title: `Guides | ${site.name}`,
+    description: en.guidesIndex.pageDescription,
+    sitemap: true,
+  },
+  ...GUIDES.map((guide) => ({
+    path: `/guides/${guide.slug}/`,
+    title: `${guide.en.title} | ${site.name}`,
+    description: guide.en.description,
+    sitemap: true,
+  })),
+  {
+    path: '/about/',
+    title: `About | ${site.name}`,
+    description: en.about.pageDescription,
     sitemap: true,
   },
   {

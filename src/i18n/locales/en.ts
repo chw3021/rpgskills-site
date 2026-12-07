@@ -18,6 +18,7 @@ export const en: Translations = {
     install: 'Install',
     download: 'Download',
     updates: 'Updates',
+    guides: 'Guides',
     boardFree: 'Free board',
     boardQna: 'Q&A',
     support: 'Support',
@@ -154,6 +155,7 @@ export const en: Translations = {
         body: 'The plugin JAR for your Minecraft version and the optional resource pack.',
       },
     },
+    writtenGuidesTitle: 'Written guides',
     updatesTitle: 'Updates & maintenance',
     updatesBody:
       'Release notes and documentation changes are curated here so server owners can see what changed without digging through raw mirrors alone.',
@@ -166,6 +168,29 @@ export const en: Translations = {
     intro:
       'This page tracks meaningful plugin releases and site documentation updates. Use it together with the Download and Installation guides when you upgrade a server.',
     releaseLink: 'GitHub release {tag}',
+  },
+  guidesIndex: {
+    pageTitle: 'Guides',
+    pageDescription:
+      'Practical RPGSkills guides for the first session, choosing a class, and running the plugin on a Paper or Spigot server.',
+    intro:
+      'These guides explain decisions the class grid and command list do not spell out in one place. Each one stays tied to the systems already documented on this site.',
+  },
+  about: {
+    pageTitle: 'About',
+    pageDescription: 'Who publishes the RPGSkills documentation site and how to reach the project.',
+    intro:
+      'This website is the official documentation for RPGSkills, a free Minecraft RPG plugin. It is written and maintained with the plugin, not scraped from another wiki.',
+    whoTitle: 'Who runs it',
+    whoBody:
+      'RPGSkills and this site are published by chw3021. The plugin source is private. Public downloads are the versioned JARs on GitHub Releases, and the class, skill, and monster references on this site are maintained to match those releases.',
+    siteTitle: 'What this site is for',
+    siteBody:
+      'Installation, downloads, the 32-class guide, skill trees, the monster encyclopedia, a skill coefficient calculator, patch notes, and community boards. Minecraft is a trademark of Mojang. This project is not affiliated with Mojang or Microsoft.',
+    contactTitle: 'Contact',
+    contactBody: 'Bug reports and release files are on',
+    qnaLink: 'Q&A board',
+    privacyLink: 'Privacy policy',
   },
   skills: {
     pageTitle: 'Skills and Skill Trees',
@@ -520,6 +545,8 @@ export const en: Translations = {
     releases: 'Releases',
     website: 'Website',
     updates: 'Updates',
+    guides: 'Guides',
+    about: 'About',
     privacy: 'Privacy',
   },
   commands: {

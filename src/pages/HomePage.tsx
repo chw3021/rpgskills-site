@@ -2,11 +2,12 @@ import { Link } from 'react-router-dom';
 import { Hero } from '../components/home/Hero';
 import { StoryTeaser } from '../components/home/StoryTeaser';
 import { guideLinks, site } from '../config/site';
+import { GUIDES } from '../data/guides';
 import type { GuideKey } from '../i18n/types';
 import { useI18n } from '../i18n/useI18n';
 
 export function HomePage() {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const sections = t.features.sections;
   const versions = site.supportedMcVersions.join(' / ');
 
@@ -31,6 +32,17 @@ export function HomePage() {
             <Link key={key} to={guideLinks[key]} className="card card--link">
               <h3>{t.home.guides[key].title} →</h3>
               <p>{t.home.guides[key].body}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="home-guides">
+        <h2>{t.home.writtenGuidesTitle}</h2>
+        <div className="card-grid">
+          {GUIDES.map((guide) => (
+            <Link key={guide.slug} to={`/guides/${guide.slug}/`} className="card card--link">
+              <h3>{guide[locale].title} →</h3>
+              <p>{guide[locale].description}</p>
             </Link>
           ))}
         </div>

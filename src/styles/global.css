@@ -1877,6 +1877,30 @@ textarea.input {
   margin: 0.85rem 0 0;
 }
 
+.guide-doc {
+  max-width: 42rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.guide-doc section {
+  margin-top: 1.75rem;
+}
+
+.guide-doc h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.guide-doc p {
+  margin: 0 0 0.85rem;
+}
+
+.guide-doc__more {
+  margin-top: 2rem;
+}
+
 .privacy-doc {
   max-width: 42rem;
   color: var(--text-muted);

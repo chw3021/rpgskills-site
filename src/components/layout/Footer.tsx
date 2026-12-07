@@ -44,7 +44,9 @@ export function Footer() {
             </a>
           ))}
           <a href={site.siteUrl}>{t.footer.website}</a>
+          <Link to="/guides/">{t.footer.guides}</Link>
           <Link to="/updates/">{t.footer.updates}</Link>
+          <Link to="/about/">{t.footer.about}</Link>
           <Link to="/privacy/">{t.footer.privacy}</Link>
         </nav>
       </div>
