@@ -103,6 +103,13 @@ export const en: Translations = {
     en: 'English',
     ko: '한국어',
   },
+  theme: {
+    label: 'Theme color',
+    moss: 'Moss',
+    emerald: 'Emerald',
+    wither: 'Wither',
+    nether: 'Nether',
+  },
   hero: {
     subtitle: 'Minecraft RPG plugin with classes and skills',
     tagline: 'Under the Wither’s shadow—turn your server into an RPG adventure',
@@ -121,12 +128,12 @@ export const en: Translations = {
       'The Wither descends through violet mist as swordsmen, archers, mages, and other heroes charge to meet it',
   },
   home: {
-    whyTitle: 'Why RPGSkills?',
+    whyTitle: 'What the plugin adds',
     viewAllFeatures: 'View all features',
     viewClasses: 'Class guide & crafting',
-    championsTitle: 'Thirty-two champions answer the call',
+    championsTitle: '32 classes',
     championsHint:
-      'Every class brings its own weapons and skills to the front line. In a world under the Wither’s shadow, the path you choose becomes the last line of defense.',
+      'Eight weapon groups, four roles. Open a class page for the weapon, the stat bars, and the full skill tree.',
     factsTitle: 'RPGSkills at a glance',
     facts: [
       { label: 'Minecraft versions', value: '{versions} — a separate JAR for each' },

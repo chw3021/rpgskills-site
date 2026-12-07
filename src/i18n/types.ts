@@ -284,6 +284,13 @@ export type Translations = {
     en: string;
     ko: string;
   };
+  theme: {
+    label: string;
+    moss: string;
+    emerald: string;
+    wither: string;
+    nether: string;
+  };
   hero: {
     subtitle: string;
     tagline: string;

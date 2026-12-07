@@ -103,6 +103,13 @@ export const ko: Translations = {
     en: 'English',
     ko: '한국어',
   },
+  theme: {
+    label: '테마 색',
+    moss: '이끼',
+    emerald: '청록',
+    wither: '위더',
+    nether: '네더',
+  },
   hero: {
     subtitle: '직업과 스킬을 갖춘 마인크래프트 RPG 플러그인',
     tagline: '위더의 그림자 아래, 서버를 RPG 어드벤처로 바꿔 보세요',
@@ -121,12 +128,12 @@ export const ko: Translations = {
       '위더가 보랏빛 안개 속에 강림하고, 검사·궁수·마법사 등 영웅들이 맞서 돌진하는 장면',
   },
   home: {
-    whyTitle: 'RPGSkills를 선택하는 이유',
+    whyTitle: '플러그인이 추가하는 것',
     viewAllFeatures: '전체 기능 보기',
     viewClasses: '직업·조합식 가이드',
-    championsTitle: '32명의 영웅이 맞선다',
+    championsTitle: '32개 직업',
     championsHint:
-      '각 직업은 고유한 무기와 스킬로 전장에 서 있습니다. 위더의 그림자가 드리운 세계에서, 당신이 선택한 길이 마지막 방어선이 됩니다.',
+      '무기 계열 8개, 역할 4개입니다. 직업 페이지에서 무기, 스탯, 스킬 트리 전체를 볼 수 있습니다.',
     factsTitle: 'RPGSkills 한눈에 보기',
     facts: [
       { label: '마인크래프트 버전', value: '{versions} — 버전별 JAR 제공' },

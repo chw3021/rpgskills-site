@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { site } from '../../config/site';
 import { useI18n } from '../../i18n/useI18n';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { ThemeSwitcher } from './ThemeSwitcher';
 import { VisitorBadge } from '../community/VisitorBadge';
 import { Nav } from './Nav';
 
@@ -44,6 +45,7 @@ export function Header() {
           <Nav />
           <div className="header-utils">
             <VisitorBadge />
+            <ThemeSwitcher />
             <LanguageSwitcher />
           </div>
         </div>
