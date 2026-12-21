@@ -847,13 +847,6 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
       "note": "상시 패시브 배율(공병·엔지니어 중간)"
     },
     {
-      "key": "Endurance.damageReductionMultiplier",
-      "kind": "linear",
-      "base": 1,
-      "step": -0.05,
-      "note": "피해 감소(미사용 예약)"
-    },
-    {
       "key": "FaultlineFinisher.baseDamage",
       "kind": "value",
       "base": 0.62,
@@ -989,17 +982,17 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
   ],
   "cavalryman": [
     {
-      "key": "BridleDrive.impact",
+      "key": "BridleDrive.impact.0_82_0_052",
       "kind": "scaled",
-      "base": 0.67,
-      "step": 0.045,
+      "base": 0.82,
+      "step": 0.052,
       "note": "피해"
     },
     {
-      "key": "BridleSlam.0_6_0_04",
+      "key": "BridleSlam.0_78_0_05",
       "kind": "scaled",
-      "base": 0.6,
-      "step": 0.04,
+      "base": 0.78,
+      "step": 0.05,
       "note": "피해"
     },
     {
@@ -1031,24 +1024,24 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
       "note": "감소"
     },
     {
-      "key": "GallopSpur.0_56_0_039",
+      "key": "GallopSpur.0_72_0_048",
       "kind": "scaled",
-      "base": 0.56,
-      "step": 0.039,
+      "base": 0.72,
+      "step": 0.048,
       "note": "피해"
     },
     {
-      "key": "HeartLunge.hitDamage",
+      "key": "HeartLunge.hitDamage.0_68_0_046",
       "kind": "scaled",
-      "base": 0.38,
-      "step": 0.026,
+      "base": 0.68,
+      "step": 0.046,
       "note": "피해"
     },
     {
-      "key": "LancerDiscipline.damageMultiplier",
+      "key": "LancerDiscipline.damageMultiplier.1_12_0_032",
       "kind": "scaled",
-      "base": 1.07,
-      "step": 0.024,
+      "base": 1.12,
+      "step": 0.032,
       "note": "배율"
     },
     {
@@ -1059,10 +1052,10 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
       "note": "틱"
     },
     {
-      "key": "RideHerald.enemyDamage",
+      "key": "RideHerald.enemyDamage.0_70_0_046",
       "kind": "scaled",
-      "base": 0.44,
-      "step": 0.029,
+      "base": 0.7,
+      "step": 0.046,
       "note": "피해"
     },
     {
@@ -1073,23 +1066,23 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
       "note": "피해"
     },
     {
-      "key": "SkyPass.damage",
+      "key": "SkyPass.damage.v2",
       "kind": "value",
-      "base": 30,
+      "base": 34,
       "step": 0,
       "note": "피해"
     },
     {
-      "key": "TiltPass.0_52_0_036",
+      "key": "TiltPass.0_70_0_048",
       "kind": "scaled",
-      "base": 0.52,
-      "step": 0.036,
+      "base": 0.7,
+      "step": 0.048,
       "note": "피해"
     },
     {
-      "key": "WindLance.damage",
+      "key": "WindLance.damage.v2",
       "kind": "value",
-      "base": 17,
+      "base": 26,
       "step": 0,
       "note": "피해"
     }
@@ -2239,14 +2232,14 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
     {
       "key": "RootSnare.damage",
       "kind": "scaled",
-      "base": 1.12,
+      "base": 0.404544,
       "step": 0.03,
       "note": "피해"
     },
     {
       "key": "SeedBomb.baseDamage",
       "kind": "value",
-      "base": 0.55,
+      "base": 0.7,
       "step": 0,
       "note": "보너스"
     },
@@ -2254,20 +2247,13 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
       "key": "SeedBomb.bonusDamage",
       "kind": "linear",
       "base": 0,
-      "step": 0.55,
+      "step": 0.7,
       "note": "보너스"
-    },
-    {
-      "key": "SeedBurst.damage",
-      "kind": "scaled",
-      "base": 1.15,
-      "step": 0.035,
-      "note": "피해"
     },
     {
       "key": "SporeBloom.damage",
       "kind": "scaled",
-      "base": 1.2,
+      "base": 0.816,
       "step": 0.05,
       "note": "피해"
     },
@@ -2281,7 +2267,7 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
     {
       "key": "ThornBurst.damage",
       "kind": "scaled",
-      "base": 1.18,
+      "base": 0.515424,
       "step": 0.035,
       "note": "피해"
     },
@@ -2298,6 +2284,13 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
       "base": 0,
       "step": 0.4,
       "note": "보너스"
+    },
+    {
+      "key": "VineLash.damage",
+      "kind": "scaled",
+      "base": 0.8025,
+      "step": 0.04,
+      "note": "피해"
     },
     {
       "key": "VineWhip.baseDamage",
@@ -3440,8 +3433,8 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
     {
       "key": "Catapult.shot",
       "kind": "scaled",
-      "base": 0.48,
-      "step": 0.034,
+      "base": 0.52,
+      "step": 0.036,
       "note": "피해"
     },
     {
@@ -3661,15 +3654,15 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
     {
       "key": "BannerCharge.atks1",
       "kind": "scaled",
-      "base": 0.25,
-      "step": 0.02,
+      "base": 0.4,
+      "step": 0.025,
       "note": ""
     },
     {
       "key": "BannerCharge.atks2",
       "kind": "scaled",
-      "base": 0.08,
-      "step": 0.006,
+      "base": 0.14,
+      "step": 0.009,
       "note": ""
     },
     {
@@ -3703,15 +3696,15 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
     {
       "key": "Demoralize.atks1",
       "kind": "scaled",
-      "base": 0.32,
-      "step": 0.024,
+      "base": 0.42,
+      "step": 0.028,
       "note": ""
     },
     {
       "key": "Demoralize.atks2",
       "kind": "scaled",
-      "base": 0.11,
-      "step": 0.008,
+      "base": 0.15,
+      "step": 0.01,
       "note": ""
     },
     {
@@ -3745,14 +3738,14 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
     {
       "key": "FieldBreakthrough.atks1",
       "kind": "value",
-      "base": 0.75,
+      "base": 0.85,
       "step": 0,
       "note": ""
     },
     {
       "key": "FieldBreakthrough.atks2",
       "kind": "value",
-      "base": 0.28,
+      "base": 0.32,
       "step": 0,
       "note": ""
     },
@@ -3857,15 +3850,15 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
     {
       "key": "Proclaim.atks1",
       "kind": "scaled",
-      "base": 0.42,
-      "step": 0.025,
+      "base": 0.48,
+      "step": 0.028,
       "note": ""
     },
     {
       "key": "Proclaim.atks2",
       "kind": "scaled",
-      "base": 0.14,
-      "step": 0.008,
+      "base": 0.16,
+      "step": 0.009,
       "note": ""
     },
     {
@@ -3913,15 +3906,15 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
     {
       "key": "StandardSwap.atks1",
       "kind": "scaled",
-      "base": 0.3,
-      "step": 0.018,
+      "base": 0.45,
+      "step": 0.024,
       "note": ""
     },
     {
       "key": "StandardSwap.atks2",
       "kind": "scaled",
-      "base": 0.11,
-      "step": 0.007,
+      "base": 0.16,
+      "step": 0.01,
       "note": ""
     },
     {
@@ -3941,29 +3934,29 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
     {
       "key": "SignalCall.atks1",
       "kind": "scaled",
-      "base": 0.2,
-      "step": 0.014,
+      "base": 0.35,
+      "step": 0.02,
       "note": ""
     },
     {
       "key": "SignalCall.atks2",
       "kind": "scaled",
-      "base": 0.07,
-      "step": 0.005,
+      "base": 0.12,
+      "step": 0.007,
       "note": ""
     },
     {
       "key": "WarHorn.atks1",
       "kind": "scaled",
-      "base": 0.28,
-      "step": 0.016,
+      "base": 0.4,
+      "step": 0.022,
       "note": ""
     },
     {
       "key": "WarHorn.atks2",
       "kind": "scaled",
-      "base": 0.09,
-      "step": 0.006,
+      "base": 0.14,
+      "step": 0.008,
       "note": ""
     }
   ],
@@ -4708,6 +4701,13 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
       "base": 1.08,
       "step": 0.022,
       "note": "배율"
+    },
+    {
+      "key": "SpearSweep.0_50_0_036",
+      "kind": "scaled",
+      "base": 0.5,
+      "step": 0.036,
+      "note": "피해"
     }
   ],
   "witchDoctor": [

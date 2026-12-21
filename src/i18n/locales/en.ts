@@ -33,7 +33,7 @@ export const en: Translations = {
     signInHint: 'Sign in with Google to post and comment.',
     signInGoogle: 'Sign in with Google',
     signOut: 'Sign out',
-    todayVisitors: 'Visitors today',
+    todayVisitors: 'Visits today',
     loading: 'Loading…',
     errorGeneric: 'Something went wrong. Please try again.',
     pageOf: 'Page {current} of {total}',
@@ -146,6 +146,14 @@ export const en: Translations = {
     ],
     guidesTitle: 'Guides',
     guides: {
+      simulator: {
+        title: 'Skill calculator',
+        body: 'Compare two levels of a skill, inspect the default formula and share your inputs with a server operator.',
+      },
+      monsters: {
+        title: 'Monster encyclopedia',
+        body: 'Look up enemies by biome and check boss health and spawn conditions before a raid.',
+      },
       installation: {
         title: 'Installation guide',
         body: 'Server requirements, step-by-step setup, first commands, and troubleshooting.',
@@ -275,11 +283,15 @@ export const en: Translations = {
     pageDescription:
       'Pick a class and skill level to calculate skill coefficients and estimated damage from the default plugin settings.',
     intro:
-      'Calculates the default skill coefficients the plugin uses at each level. Server owners can override any of them under the same key in the SkillCoefficients section of config.yml.',
+      'RPGSkills v1.0.24 — Calculate the default skill coefficients the plugin uses at each level. Server owners can override any of them under the same key in the SkillCoefficients section of config.yml.',
     disclaimer:
       'Estimated damage is a reference value computed as attack damage (D) × coefficient and is only shown for scaled damage coefficients. Actual damage formulas differ per skill, and element, enchantment, and monster modifiers are applied on top.',
     classLabel: 'Class',
     levelLabel: 'Skill level',
+    compareLabel: 'Compare from level',
+    changeCol: 'Coefficient change',
+    example: 'Find Rising.0_45_0_036 under SwordMan. From level 10 to 20 the coefficient goes from 0.612 to 0.774. With 10 attack, one hit goes from 6.12 to 7.74 before modifiers. The in-game tooltip counts three hits. Copy the page URL to share your comparison.',
+    exampleLink: 'Try this example',
     attackLabel: 'Attack damage (D)',
     classPageLink: 'View class guide',
     skillCol: 'Skill',
@@ -529,20 +541,20 @@ export const en: Translations = {
   privacy: {
     pageTitle: 'Privacy Policy',
     pageDescription: 'How RPGSkills uses cookies, analytics partners, and advertising on this site.',
-    updated: 'Last updated: November 27, 2026',
+    updated: 'Last updated: December 21, 2026',
     intro:
-      'This Privacy Policy explains how the RPGSkills project website collects and uses information when you visit the site.',
+      'This policy covers the project homepage and guides on chw3021.github.io and the RPGSkills documentation. The version finder checks text in your browser. When you follow a download link, the selected version appears in the URL. Shared calculator URLs include the class, levels and attack value you set.',
     adsTitle: 'Advertising',
     adsBody:
       'This site may display ads served by Google AdSense. Google and its partners may use cookies or similar technologies to show ads based on your visits to this and other sites. You can manage ad personalization in your Google Ad Settings.',
     cookiesTitle: 'Cookies',
     cookiesBody:
-      'Cookies and similar storage may be used for language preference, sign-in (when you use community features), and advertising or measurement by Google. You can block cookies in your browser, but some features may not work.',
+      'The docs store language and theme preferences in your browser. Without a saved language, the browser requests a country code from GeoJS, which receives your IP address. The visit counter uses session storage and increments a daily total in Firebase. It does not measure unique people. Blocking cookies or storage may affect preferences and sign-in.',
     dataTitle: 'Community and sign-in',
     dataBody:
       'If you sign in with Google to use community boards, we store the account information needed to show your posts and comments (such as display name, photo URL, and user id) through Firebase. Do not post personal data you do not want public.',
     contactTitle: 'Contact',
-    contactBody: 'Questions about this policy can be raised through the public project repository:',
+    contactBody: 'Please use the public issue tracker for questions and omit personal information.',
     contactLink: 'Open on GitHub',
   },
   footer: {

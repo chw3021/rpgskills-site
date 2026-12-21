@@ -143,11 +143,13 @@ const STATIC_PAGES: Omit<PageMeta, 'image'>[] = [
     path: '/community/free/',
     title: `Free Board | ${site.name} Community`,
     description: en.community.free.pageDescription,
+    noindex: true,
   },
   {
     path: '/community/qna/',
     title: `Q&A | ${site.name} Community`,
     description: en.community.qna.pageDescription,
+    noindex: true,
   },
 ];
 

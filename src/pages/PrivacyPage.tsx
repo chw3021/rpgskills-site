@@ -15,6 +15,7 @@ export function PrivacyPage() {
         <section>
           <h2>{p.adsTitle}</h2>
           <p>{p.adsBody}</p>
+          <a href="https://myadcenter.google.com/">Google My Ad Center</a>
         </section>
         <section>
           <h2>{p.cookiesTitle}</h2>
@@ -28,7 +29,7 @@ export function PrivacyPage() {
           <h2>{p.contactTitle}</h2>
           <p>
             {p.contactBody}{' '}
-            <a href={site.pluginPublicRepoUrl} target="_blank" rel="noopener noreferrer">
+            <a href={`${site.pluginPublicRepoUrl}/issues`} target="_blank" rel="noopener noreferrer">
               {p.contactLink}
             </a>
           </p>

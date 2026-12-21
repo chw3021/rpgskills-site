@@ -1,36 +1,29 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { AdSenseLoader } from '../ads/AdSenseLoader';
 import { FooterAd } from '../ads/FooterAd';
 import { applyPageMeta, getPageMeta } from '../../seo/pageMeta';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { ScrollToTop } from './ScrollToTop';
 
-/** Keeps title, description, canonical and Open Graph tags in sync during client-side navigation. */
-function PageMetaSync() {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    applyPageMeta(getPageMeta(pathname));
-  }, [pathname]);
-
-  return null;
-}
-
 export function SiteLayout() {
+  const { pathname } = useLocation();
+  const page = useMemo(() => getPageMeta(pathname), [pathname]);
+  useEffect(() => applyPageMeta(page), [page]);
+
+  const showAd = page.sitemap && !page.noindex &&
+    !['/download/', '/donate/', '/privacy/', '/about/'].includes(page.path);
+
   return (
     <div className="site-shell">
       <ScrollToTop />
-      <PageMetaSync />
-      <AdSenseLoader />
       <Header />
       <main className="site-main">
         <div className="page-container">
           <Outlet />
         </div>
       </main>
-      <FooterAd />
+      {showAd && <FooterAd key={page.path} />}
       <Footer />
     </div>
   );

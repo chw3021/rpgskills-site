@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { downloads } from '../../config/downloads';
 import { site, type SupportedMcVersion } from '../../config/site';
 import { useI18n } from '../../i18n/useI18n';
@@ -6,7 +6,13 @@ import { useLatestRelease } from '../../hooks/useLatestRelease';
 
 export function DownloadCards() {
   const { t } = useI18n();
-  const [mcVersion, setMcVersion] = useState<SupportedMcVersion>(site.mcVersion);
+  const [params, setParams] = useSearchParams();
+  const mcVersion = site.supportedMcVersions.find((v) => v === params.get('mc')) ?? site.mcVersion;
+  function setMcVersion(version: SupportedMcVersion) {
+    const next = new URLSearchParams(params);
+    next.set('mc', version);
+    setParams(next, { replace: true });
+  }
   const release = useLatestRelease(mcVersion);
   const d = t.download;
 

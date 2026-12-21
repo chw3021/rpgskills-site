@@ -1325,6 +1325,19 @@ textarea.input {
   background: rgba(255, 255, 255, 0.02);
 }
 
+.sim-results {
+  overflow-x: auto;
+}
+
+.sim-results table {
+  min-width: 54rem;
+}
+
+.sim-results th:last-child,
+.sim-results td:last-child {
+  min-width: 5rem;
+}
+
 .sim-controls {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));

@@ -8,10 +8,22 @@ export type UpdateEntry = {
 };
 
 /**
- * Curated site/plugin updates for operators and AdSense-facing maintenance signal.
- * Keep newest first. Prefer human notes over raw mirror boilerplate.
+ * Keep newest first. Separate published plugin releases from documentation changes.
  */
 export const UPDATES: UpdateEntry[] = [
+  {
+    id: '2026-12-skill-comparison',
+    date: '2026-12-21',
+    title: 'Compare skill levels using the v1.0.24 defaults',
+    summary:
+      'The calculator now uses the 753 coefficient entries in the v1.0.24 configuration reference. Some Cavalryman and other class values still reflected earlier builds.',
+    highlights: [
+      'Open the calculator from a class guide to keep that class selected.',
+      'Choose two levels to see the change in each coefficient and the per-hit estimate for scaled damage.',
+      'Copy the address to share your class, levels and attack value. Server-specific overrides still need to be checked in config.yml.',
+    ],
+    releaseTag: 'v1.0.24',
+  },
   {
     id: '2026-12-guides',
     date: '2026-12-07',

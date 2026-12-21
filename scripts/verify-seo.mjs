@@ -2,7 +2,7 @@
  * Build step 4/4: fails the build when the static output breaks basic SEO or loading guarantees.
  *
  * Checks every dist/**\/index.html: lang="en", one title (unique), meta description, h1 with text,
- * self-referencing canonical, and that every /rpgskills-site/ asset or page link it references exists.
+ * self-referencing canonical (noindex for community lists), and that every /rpgskills-site/ asset or page link it references exists.
  * Checks sitemap.xml: every URL maps to a prerendered file whose canonical equals that URL.
  * Checks 404.html: noindex and no canonical.
  */
@@ -64,7 +64,15 @@ for (const file of files) {
   if (!/<h1[^>]*>[^<]*\S/.test(html)) errors.push(`${label}: missing h1 text`);
 
   const canonical = first(html, /<link rel="canonical" href="([^"]+)"/);
-  if (canonical !== expectedUrl) errors.push(`${label}: canonical ${canonical} !== ${expectedUrl}`);
+  if (rel.startsWith('community/')) {
+    if (canonical || !head.includes('name="robots" content="noindex"')) errors.push(`${label}: board must be noindex without canonical`);
+  } else if (canonical !== expectedUrl) errors.push(`${label}: canonical ${canonical} !== ${expectedUrl}`);
+
+  if (!head.includes('name="google-adsense-account"')) errors.push(`${label}: missing account verification`);
+  if (html.includes('adsbygoogle.js')) errors.push(`${label}: unexpected global ad script`);
+  if (/^(community\/|donate$|privacy$|download$|about$)/.test(rel) && html.includes('class="adsbygoogle"')) {
+    errors.push(`${label}: unexpected display unit`);
+  }
 
   for (const [, ref] of html.matchAll(/(?:src|href)="(\/rpgskills-site\/[^"]*)"/g)) {
     if (!existsSync(localTarget(ref))) errors.push(`${label}: broken reference ${ref}`);
@@ -93,6 +101,8 @@ for (const url of sitemapUrls) {
 const notFound = await readFile(path.join(distDir, '404.html'), 'utf-8');
 if (!notFound.includes('<meta name="robots" content="noindex"')) errors.push('404.html: missing noindex');
 if (notFound.includes('rel="canonical"')) errors.push('404.html: must not have a canonical');
+
+if (notFound.includes('adsbygoogle')) errors.push('404.html: unexpected ad code');
 
 if (errors.length > 0) {
   console.error(`SEO verification failed (${errors.length}):\n- ${errors.join('\n- ')}`);

@@ -96,6 +96,7 @@ export function ClassDetailView({ cls, detail }: ClassDetailViewProps) {
       <section className="guide-block class-detail__skills">
         <h2>{t.classDetail.skillsTitle}</h2>
         <p className="meta">{t.classDetail.skillsHint}</p>
+        <p><Link to={`/simulator/?class=${cls.id}`}>{t.simulator.pageTitle} →</Link></p>
         {detail.element && (
           <p className="meta">
             <strong>{t.classDetail.elementLabel}:</strong> {detail.element[loc]}

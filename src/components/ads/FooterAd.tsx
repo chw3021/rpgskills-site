@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { AdSenseLoader } from './AdSenseLoader';
 import { getAdSenseClient, getAdSenseFooterSlot } from '../../lib/adsense';
 
 declare global {
@@ -27,6 +28,7 @@ export function FooterAd() {
 
   return (
     <div className="site-ad site-ad--footer">
+      <AdSenseLoader />
       <ins
         className="adsbygoogle"
         style={{ display: 'block' }}

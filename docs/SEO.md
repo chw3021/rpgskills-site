@@ -11,17 +11,19 @@
 - 커뮤니티 글(`/community/free/<id>` 등): Firebase에서 런타임에 불러오므로 사전 렌더링하지 않습니다. GitHub Pages가 `404.html`(noindex)을 내려주고, 같은 앱이 해당 글을 그립니다. 따라서 HTTP 상태 코드는 404이며 검색 색인 대상이 아닙니다.
 - sitemap: `https://chw3021.github.io/rpgskills-site/sitemap.xml`. 빌드가 라우트 정의에서 자동 생성하며, canonical과 같은 절대 URL만 넣습니다. 빌드 시각은 실제 수정일이 아니므로 `lastmod`는 넣지 않습니다.
 
-## 2. robots.txt 한계
+## 2. 도메인 루트와 사이트맵
 
-- 크롤러는 호스트 루트의 `https://chw3021.github.io/robots.txt`만 읽습니다. `/rpgskills-site/robots.txt`는 robots.txt로 인정되지 않으므로 만들지 않았습니다.
-- 확인 시점 기준 `https://chw3021.github.io/robots.txt`는 404입니다. robots.txt가 없으면 전체 크롤링 허용으로 취급되므로 색인에 방해가 되지는 않습니다.
-- 루트 robots.txt에 sitemap 위치를 적고 싶으시면 `chw3021/chw3021.github.io` 이름의 사용자 사이트 저장소를 만들고, 그 저장소 루트에 아래 내용을 넣으셔야 합니다. 이 저장소에서는 할 수 없습니다.
+`chw3021/chw3021.github.io` 저장소에서 `https://chw3021.github.io/robots.txt`와 루트 사이트맵을 관리합니다. 루트의 글을 추가하거나 이동하면 루트 사이트맵도 함께 갱신합니다.
 
 ```
 User-agent: *
 Allow: /
+
+Sitemap: https://chw3021.github.io/sitemap.xml
 Sitemap: https://chw3021.github.io/rpgskills-site/sitemap.xml
 ```
+
+도메인 전체의 노출과 검색 클릭을 확인하려면 URL 접두어 속성 `https://chw3021.github.io/`를 사용합니다. 문서 하위 경로만 등록하면 도메인 첫 화면과 `/posts/` 아래 글은 해당 보고서에 포함되지 않습니다. 화면 상단의 방문 수는 세션 단위로 집계하므로 순방문자나 재방문자 수로 해석하지 않습니다.
 
 ## 3. Search Console 체크리스트
 
@@ -35,7 +37,7 @@ Sitemap: https://chw3021.github.io/rpgskills-site/sitemap.xml
 4. **소유권 유지 확인**: 확인 후에도 파일이나 태그를 지우면 안 됩니다. Google이 주기적으로 다시 확인합니다. 빌드 구조를 바꿀 때도 파일이나 태그가 `dist`에 남는지 확인합니다.
 5. **URL 검사**: 상단 검색창에 `https://chw3021.github.io/rpgskills-site/`와 `.../installation/`, `.../classes/`, `.../skills/`를 차례로 넣어 검사합니다.
 6. **실제 URL 테스트**: URL 검사 화면의 "실제 URL 테스트"를 실행하고, "테스트한 페이지 보기"에서 HTML에 본문 텍스트와 `<title>`이 들어 있는지 확인합니다.
-7. **canonical과 noindex 확인**: 검사 결과에서 "사용자가 선언한 표준 URL"이 검사한 URL과 같은지, "색인 생성 허용 여부"가 "예"인지 확인합니다. `404.html`과 커뮤니티 글 URL은 의도적으로 noindex입니다.
+7. **canonical과 noindex 확인**: 검사 결과에서 "사용자가 선언한 표준 URL"이 검사한 URL과 같은지, "색인 생성 허용 여부"가 "예"인지 확인합니다. `404.html`과 커뮤니티 목록 및 글 URL은 의도적으로 noindex입니다.
 8. **사이트맵 제출**: 왼쪽 메뉴 "Sitemaps"에서 `sitemap.xml`을 입력해 제출합니다. 전체 주소는 `https://chw3021.github.io/rpgskills-site/sitemap.xml`입니다. 상태가 "성공"이고 발견된 URL 수가 빌드 로그의 sitemap URL 수와 같은지 확인합니다.
 9. **색인 생성 요청**: 홈, 설치, 직업, 스킬 페이지는 URL 검사 화면에서 "색인 생성 요청"을 누릅니다. 하루 요청 수가 제한되므로 주요 페이지만 요청하시고, 나머지는 sitemap으로 발견되도록 둡니다. 요청한다고 색인이나 순위가 보장되지는 않습니다.
 10. **실적 보고서**: 며칠에서 몇 주 뒤 "실적" 보고서에서 검색어(`rpgskills`, `minecraft rpg plugin` 등), 페이지별 노출수와 클릭수를 확인합니다. 데이터가 쌓이기 전까지는 비어 있을 수 있습니다.

@@ -31,7 +31,7 @@ export type FactRow = {
   value: string;
 };
 
-export type GuideKey = 'installation' | 'classes' | 'skills' | 'download';
+export type GuideKey = 'installation' | 'classes' | 'skills' | 'simulator' | 'monsters' | 'download';
 
 export type SkillsTranslations = {
   pageTitle: string;
@@ -84,6 +84,10 @@ export type SimulatorTranslations = {
   disclaimer: string;
   classLabel: string;
   levelLabel: string;
+  compareLabel: string;
+  changeCol: string;
+  example: string;
+  exampleLink: string;
   attackLabel: string;
   classPageLink: string;
   skillCol: string;

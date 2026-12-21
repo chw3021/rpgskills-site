@@ -1,28 +1,12 @@
 import { useEffect } from 'react';
 import { getAdSenseClient } from '../../lib/adsense';
 
-/**
- * Injects the AdSense script + account meta once when VITE_ADSENSE_CLIENT is set.
- * Enable Auto ads in the AdSense console after approval.
- */
+/** Load once for manual units. Keep Auto ads off to preserve route exclusions in this SPA. */
 export function AdSenseLoader() {
   useEffect(() => {
     const client = getAdSenseClient();
     if (!client) return;
-    // index.html may already include the static snippet for crawlers
-    if (
-      document.querySelector('script[data-rpgskills-adsense]') ||
-      document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')
-    ) {
-      return;
-    }
-
-    if (!document.querySelector('meta[name="google-adsense-account"]')) {
-      const meta = document.createElement('meta');
-      meta.name = 'google-adsense-account';
-      meta.content = client;
-      document.head.appendChild(meta);
-    }
+    if (document.querySelector('script[data-rpgskills-adsense]')) return;
 
     const script = document.createElement('script');
     script.async = true;

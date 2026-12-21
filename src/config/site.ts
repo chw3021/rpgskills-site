@@ -31,5 +31,7 @@ export const guideLinks = {
   installation: '/installation/',
   classes: '/classes/',
   skills: '/skills/',
+  simulator: '/simulator/',
+  monsters: '/monsters/',
   download: '/download/',
 } as const;

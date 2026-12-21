@@ -146,6 +146,14 @@ export const ko: Translations = {
     ],
     guidesTitle: '가이드',
     guides: {
+      simulator: {
+        title: '스킬 계수 계산기',
+        body: '두 레벨의 계수와 예상 피해를 비교하고, 설정한 조건을 주소로 공유하세요.',
+      },
+      monsters: {
+        title: '몬스터 도감',
+        body: '바이옴별로 적을 찾고 레이드 전에 보스의 체력과 등장 조건을 확인하세요.',
+      },
       installation: {
         title: '설치 가이드',
         body: '서버 요구 사항, 단계별 설치, 첫 명령어, 문제 해결 방법을 안내합니다.',
@@ -264,11 +272,15 @@ export const ko: Translations = {
     pageTitle: '스킬 계수 계산기',
     pageDescription: '직업과 스킬 레벨을 고르면 플러그인 기본 설정 기준의 스킬 계수와 예상 피해를 계산합니다.',
     intro:
-      '플러그인이 사용하는 기본 스킬 계수를 레벨별로 계산합니다. 서버 config.yml의 SkillCoefficients 항목에서 같은 키로 값을 바꿀 수 있습니다.',
+      'RPGSkills v1.0.24의 기본 스킬 계수를 레벨별로 계산합니다. 서버 config.yml의 SkillCoefficients 항목에서 같은 키로 값을 바꿀 수 있습니다.',
     disclaimer:
       '예상 피해는 "공격력(D) × 계수"로 계산한 참고값이며 피해 유형의 scaled 계수에만 표시됩니다. 실제 피해는 스킬마다 공식이 다르고 속성·인챈트·몬스터 보정이 더해집니다.',
     classLabel: '직업',
     levelLabel: '스킬 레벨',
+    compareLabel: '비교 기준 레벨',
+    changeCol: '계수 변화',
+    example: '검사의 올려베기에서 Rising.0_45_0_036 행을 확인하세요. 10레벨에서 20레벨로 올리면 계수는 0.612에서 0.774로 바뀝니다. 공격력 10일 때 보정 전 한 타의 예상 피해는 6.12에서 7.74로 늘어납니다. 게임 설명에는 3타로 표시됩니다. 현재 주소를 복사하면 비교 조건을 공유할 수 있습니다.',
+    exampleLink: '예시 적용',
     attackLabel: '공격력 (D)',
     classPageLink: '직업 가이드 보기',
     skillCol: '스킬',
@@ -506,20 +518,20 @@ export const ko: Translations = {
   privacy: {
     pageTitle: '개인정보 처리방침',
     pageDescription: 'RPGSkills 사이트에서 쿠키·광고·커뮤니티 로그인 정보를 어떻게 다루는지 안내합니다.',
-    updated: '최종 업데이트: 2026년 11월 27일',
+    updated: '최종 업데이트: 2026년 12월 21일',
     intro:
-      '이 방침은 RPGSkills 프로젝트 웹사이트를 방문하실 때 어떤 정보가 수집·이용될 수 있는지 설명합니다.',
+      '이 방침은 chw3021.github.io의 첫 화면과 공략 글, RPGSkills 문서 사이트에 적용됩니다. 설치 파일 찾기에 입력한 문장은 브라우저에서 처리하며 다운로드 링크에는 선택한 버전이 포함됩니다. 계산기 주소를 공유하면 설정한 직업, 레벨, 공격력이 함께 전달됩니다.',
     adsTitle: '광고',
     adsBody:
       '본 사이트에는 Google AdSense 광고가 표시될 수 있습니다. Google 및 파트너는 쿠키 또는 유사 기술을 사용해 이 사이트와 다른 사이트 방문 기록을 바탕으로 광고를 게재할 수 있습니다. 광고 맞춤설정은 Google 광고 설정에서 관리하실 수 있습니다.',
     cookiesTitle: '쿠키',
     cookiesBody:
-      '언어 설정, 커뮤니티 로그인, Google 광고·측정 등을 위해 쿠키 또는 유사 저장소가 사용될 수 있습니다. 브라우저에서 쿠키를 차단하실 수 있으나, 일부 기능이 제한될 수 있습니다.',
+      '문서 사이트는 언어와 테마를 브라우저에 저장합니다. 저장한 언어가 없으면 접속 국가를 확인하기 위해 GeoJS에 요청을 보내며 이때 IP 주소가 전달됩니다. 오늘 방문 수는 브라우저의 세션 저장소와 Firebase의 일별 합계로 집계하며 같은 사람이 여러 번 포함될 수 있습니다. 쿠키나 저장소를 차단하면 설정 유지와 로그인에 영향을 줄 수 있습니다.',
     dataTitle: '커뮤니티·로그인',
     dataBody:
       '커뮤니티 게시판을 위해 Google로 로그인하시면, 게시글·댓글 표시에 필요한 계정 정보(표시 이름, 프로필 사진 URL, 사용자 ID 등)가 Firebase를 통해 저장됩니다. 공개하고 싶지 않은 개인정보는 게시하지 말아 주세요.',
     contactTitle: '문의',
-    contactBody: '이 방침에 대한 문의는 공개 프로젝트 저장소로 남겨 주세요.',
+    contactBody: '공개 이슈 게시판에 문의하실 때는 개인정보를 제외해 주세요.',
     contactLink: 'GitHub에서 열기',
   },
   footer: {
