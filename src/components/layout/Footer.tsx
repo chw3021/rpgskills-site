@@ -30,20 +30,20 @@ export function Footer() {
           </Link>
           <p>{t.hero.tagline}</p>
         </div>
-        <nav className="footer-links" aria-label="Guides">
+        <nav className="footer-links" aria-label={t.footer.guides}>
           {(Object.keys(guideLinks) as GuideKey[]).map((key) => (
             <Link key={key} to={guideLinks[key]}>
               {t.home.guides[key].title}
             </Link>
           ))}
         </nav>
-        <nav className="footer-links" aria-label="Footer">
+        <nav className="footer-links" aria-label={t.footer.website}>
           {links.map((link) => (
             <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
               {link.label} ↗
             </a>
           ))}
-          <a href={site.siteUrl}>{t.footer.website}</a>
+          <Link to="/">{t.footer.website}</Link>
           <Link to="/guides/">{t.footer.guides}</Link>
           <Link to="/updates/">{t.footer.updates}</Link>
           <Link to="/about/">{t.footer.about}</Link>

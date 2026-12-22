@@ -2,7 +2,11 @@
 
 Official documentation and download site for [RPGSkills](https://www.spigotmc.org/resources/rpgskills.122034/), a free Minecraft RPG plugin with classes and skills for Paper and Spigot.
 
-**Live URL:** https://chw3021.github.io/rpgskills-site/
+**English:** https://chw3021.github.io/rpgskills-site/
+
+**한국어:** https://chw3021.github.io/rpgskills-site/ko/
+
+Each indexable route has English and Korean HTML with its own canonical and reciprocal hreflang links. The URL selects the language. Keep the path after the language prefix identical for both versions.
 
 ## Official links
 
@@ -38,7 +42,7 @@ The build runs four steps:
 1. `tsc` and `vite build` (client bundle in `dist/`).
 2. `vite build --ssr src/entry-server.tsx` (temporary `dist-ssr/`).
 3. `scripts/prerender.mjs` writes `dist/<path>/index.html` for every content page, `dist/404.html` (noindex SPA fallback for community posts), and `dist/sitemap.xml`.
-4. `scripts/verify-seo.mjs` fails the build if a content page lacks a title, description, canonical, or h1, if a community list lacks noindex, if a title repeats, if the sitemap and canonicals disagree, or if a referenced asset is missing.
+4. `scripts/verify-seo.mjs` fails the build if language alternates are missing, if a content page lacks a title, description, canonical, or h1, if a community list lacks noindex, if a title repeats, if the sitemap and canonicals disagree, or if a referenced asset is missing.
 
 Per-page titles, descriptions, and sitemap membership live in `src/seo/pageMeta.ts`. Add new routes there as well as in `src/routes/index.tsx`.
 

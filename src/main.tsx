@@ -2,11 +2,10 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
+import { basePath, localeOf, localePrefix } from './i18n';
 import { I18nProvider } from './i18n/I18nProvider';
 import App from './App';
 import './styles/global.css';
-
-const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /**
  * The site used to run on HashRouter (e.g. /rpgskills-site/#/classes/swordman).
@@ -17,21 +16,23 @@ const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 function migrateLegacyHashUrl() {
   const { hash } = window.location;
   if (!hash.startsWith('#/')) return;
+  const prefix = localePrefix(localeOf(window.location.pathname.slice(basePath.length)));
   // Trailing slash matches the canonical directory URLs ("#/classes" → "/classes/").
   const [path, query = ''] = hash.slice(1).split('?');
   const withSlash = path.endsWith('/') ? path : `${path}/`;
-  window.history.replaceState(null, '', `${basename}${withSlash}${query ? `?${query}` : ''}`);
+  window.history.replaceState(null, '', `${basePath}${prefix}${withSlash}${query ? `?${query}` : ''}`);
 }
 
 migrateLegacyHashUrl();
+const locale = localeOf(window.location.pathname.slice(basePath.length));
+document.documentElement.lang = locale;
 
-// The prerendered HTML is replaced (not hydrated) on purpose: the client may render another locale
-// or signed-in state than the static English snapshot, and a fresh render avoids hydration mismatches.
+// Signed-in state and query parameters can change the initial view.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter basename={basename}>
+    <BrowserRouter basename={basePath + localePrefix(locale) + '/'}>
       <AuthProvider>
-        <I18nProvider>
+        <I18nProvider locale={locale}>
           <App />
         </I18nProvider>
       </AuthProvider>

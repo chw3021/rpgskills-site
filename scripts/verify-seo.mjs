@@ -1,7 +1,7 @@
 /**
  * Build step 4/4: fails the build when the static output breaks basic SEO or loading guarantees.
  *
- * Checks every dist/**\/index.html: lang="en", one title (unique), meta description, h1 with text,
+ * Checks every dist/**\/index.html: language, hreflang, one title (unique), meta description, h1 with text,
  * self-referencing canonical (noindex for community lists), and that every /rpgskills-site/ asset or page link it references exists.
  * Checks sitemap.xml: every URL maps to a prerendered file whose canonical equals that URL.
  * Checks 404.html: noindex and no canonical.
@@ -42,6 +42,7 @@ function first(html, pattern) {
 }
 
 const titles = new Map();
+const expectedSitemap = new Set();
 const files = await findIndexFiles(distDir);
 
 for (const file of files) {
@@ -52,7 +53,17 @@ for (const file of files) {
 
   // SVG <title> tooltips live in <body>, so only the head is checked for the document title.
   const head = html.slice(0, html.indexOf('</head>'));
-  if (!html.includes('<html lang="en">')) errors.push(`${label}: missing <html lang="en">`);
+  const korean = label.startsWith('/ko/');
+  const route = korean ? label.slice(3) : label;
+  const lang = korean ? 'ko' : 'en';
+  if (!html.includes(`<html lang="${lang}">`)) errors.push(`${label}: wrong document language`);
+  if (!head.includes(`property="og:locale" content="${korean ? 'ko_KR' : 'en_US'}"`)) errors.push(`${label}: wrong OG locale`);
+  if (korean && !/[가-힣]/.test(first(head, /<meta name="description" content="([^"]+)"/) ?? '')) {
+    errors.push(`${label}: missing Korean description`);
+  }
+  if (route === '/installation/' && (!html.includes('Java 25') || html.includes('Java 21'))) {
+    errors.push(`${label}: incorrect Java requirement`);
+  }
   if ((head.match(/<title>/g) ?? []).length !== 1) errors.push(`${label}: expected exactly one <title> in head`);
 
   const title = first(head, /<title>([^<]+)<\/title>/);
@@ -64,16 +75,31 @@ for (const file of files) {
   if (!/<h1[^>]*>[^<]*\S/.test(html)) errors.push(`${label}: missing h1 text`);
 
   const canonical = first(html, /<link rel="canonical" href="([^"]+)"/);
-  if (rel.startsWith('community/')) {
+  if (route.startsWith('/community/')) {
+    if (head.includes('hreflang=')) errors.push(`${label}: unexpected hreflang`);
     if (canonical || !head.includes('name="robots" content="noindex"')) errors.push(`${label}: board must be noindex without canonical`);
-  } else if (canonical !== expectedUrl) errors.push(`${label}: canonical ${canonical} !== ${expectedUrl}`);
+  } else {
+    expectedSitemap.add(expectedUrl);
+    if (canonical !== expectedUrl) errors.push(`${label}: canonical ${canonical} !== ${expectedUrl}`);
+    for (const code of ['en', 'ko', 'x-default']) {
+      const target = (code === 'ko' ? '/ko' : '') + route;
+      if (!head.includes(`rel="alternate" hreflang="${code}" href="${SITE_URL}${target}"`) ||
+          !existsSync(localTarget(BASE + target.slice(1)))) errors.push(`${label}: invalid alternate ${code}`);
+    }
+  }
 
   if (!head.includes('name="google-adsense-account"')) errors.push(`${label}: missing account verification`);
   if (html.includes('adsbygoogle.js')) errors.push(`${label}: unexpected global ad script`);
-  if (/^(community\/|donate$|privacy$|download$|about$)/.test(rel) && html.includes('class="adsbygoogle"')) {
+  if (/^(community\/|donate$|privacy$|download$|about$)/.test(route.slice(1)) && html.includes('class="adsbygoogle"')) {
     errors.push(`${label}: unexpected display unit`);
   }
 
+  const body = html.slice(html.indexOf('<body'));
+  if (body.includes(`href="${SITE_URL}`)) errors.push(`${label}: use language-aware internal links`);
+  for (const [, href] of body.matchAll(/<a [^>]*href="(\/rpgskills-site\/[^"]*)"[^>]*>/g)) {
+    if (href.startsWith(BASE + 'ko/') === korean) continue;
+    if (href !== BASE + (korean ? '' : 'ko/') + route.slice(1)) errors.push(`${label}: wrong language link ${href}`);
+  }
   for (const [, ref] of html.matchAll(/(?:src|href)="(\/rpgskills-site\/[^"]*)"/g)) {
     if (!existsSync(localTarget(ref))) errors.push(`${label}: broken reference ${ref}`);
   }
@@ -81,6 +107,9 @@ for (const file of files) {
 
 const sitemap = await readFile(path.join(distDir, 'sitemap.xml'), 'utf-8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+for (const url of expectedSitemap) {
+  if (!sitemapUrls.includes(url)) errors.push(`sitemap.xml: missing ${url}`);
+}
 if (sitemapUrls.length === 0) errors.push('sitemap.xml: no URLs');
 if (new Set(sitemapUrls).size !== sitemapUrls.length) errors.push('sitemap.xml: duplicate URLs');
 for (const url of sitemapUrls) {

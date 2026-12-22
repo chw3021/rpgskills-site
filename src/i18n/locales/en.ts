@@ -283,7 +283,7 @@ export const en: Translations = {
     pageDescription:
       'Pick a class and skill level to calculate skill coefficients and estimated damage from the default plugin settings.',
     intro:
-      'RPGSkills v1.0.24 — Calculate the default skill coefficients the plugin uses at each level. Server owners can override any of them under the same key in the SkillCoefficients section of config.yml.',
+      'RPGSkills v1.0.25 — Calculate the default skill coefficients the plugin uses at each level. Server owners can override any of them under the same key in the SkillCoefficients section of config.yml.',
     disclaimer:
       'Estimated damage is a reference value computed as attack damage (D) × coefficient and is only shown for scaled damage coefficients. Actual damage formulas differ per skill, and element, enchantment, and monster modifiers are applied on top.',
     classLabel: 'Class',
@@ -428,7 +428,7 @@ export const en: Translations = {
       { label: 'Server software', value: 'Paper or Spigot' },
       {
         label: 'Java',
-        value: 'Java 21',
+        value: 'Java 25 (Minecraft 26.x servers)',
       },
       { label: 'Required plugins', value: 'None' },
       { label: 'Resource pack', value: 'Optional but recommended for custom textures (Beta)' },
@@ -441,10 +441,10 @@ export const en: Translations = {
     stepsTitle: 'Installation steps',
     firstRunTitle: 'First run',
     firstRunSteps: [
-      'After the first restart, the configuration files are created in plugins/RPGskills/.',
-      'Set the language and the worlds where RPGSkills is enabled in the config, then restart the server.',
+      'Run /plugins to check that RPGskills is enabled.',
+      'Fully restart the server after editing the config.',
       'In game, open the class menu with /rpg class and pick a class.',
-      'Open /rpg skill to see your class skills and their controls.',
+      'Use /rpg skill to invest a point in a basic skill. Equip the matching weapon and try the controls shown.',
     ],
     commandsTitle: 'Essential commands',
     commandsMore: 'Party and admin commands are listed on the support page.',
@@ -457,11 +457,11 @@ export const en: Translations = {
     steps: [
       {
         title: '1. Prepare your server',
-        body: 'Use Paper or Spigot Minecraft 26.3, 26.2, or 26.1.2. On the Download page, pick the JAR that matches your server (RPGskills-26.3.jar, RPGskills-26.2.jar, or RPGskills-26.1.2.jar).',
+        body: 'Check the server runtime with java -version or your hosting panel. Select Java 25 and run /version on Paper or Spigot to identify the matching JAR.',
       },
       {
         title: '2. Install the plugin',
-        body: 'Place the matching RPGskills-*.jar in the plugins folder and restart. Config is created under plugins/RPGskills/.',
+        body: 'Stop the server and back up existing data. Keep only one matching RPGskills JAR in plugins. Start the server to generate plugins/RPGskills/Config/config.yml.',
       },
       {
         title: '3. Apply the resource pack',
@@ -472,7 +472,7 @@ export const en: Translations = {
       {
         title: '4. Worlds & config',
         body:
-          'Set language and per-world toggles in config. After reinstalling raids, deleting raid world folders is recommended.',
+          'Set Language to en_us or ko_kr. Worlds lists worlds where RPGSkills mob and NPC spawning should be disabled. An empty list ([]) excludes no worlds.',
       },
     ],
   },
@@ -549,7 +549,7 @@ export const en: Translations = {
       'This site may display ads served by Google AdSense. Google and its partners may use cookies or similar technologies to show ads based on your visits to this and other sites. You can manage ad personalization in your Google Ad Settings.',
     cookiesTitle: 'Cookies',
     cookiesBody:
-      'The docs store language and theme preferences in your browser. Without a saved language, the browser requests a country code from GeoJS, which receives your IP address. The visit counter uses session storage and increments a daily total in Firebase. It does not measure unique people. Blocking cookies or storage may affect preferences and sign-in.',
+      'The page URL determines the language. Your browser stores the theme preference. The visit counter uses session storage and increments a daily total in Firebase. It does not measure unique people. Blocking cookies or storage may affect preferences and sign-in.',
     dataTitle: 'Community and sign-in',
     dataBody:
       'If you sign in with Google to use community boards, we store the account information needed to show your posts and comments (such as display name, photo URL, and user id) through Firebase. Do not post personal data you do not want public.',
@@ -575,6 +575,12 @@ export const en: Translations = {
       { cmd: '/rpg element (el)', desc: 'Display elemental power and resistance' },
       { cmd: '/rpg skill (s)', desc: 'Open skills GUI' },
       { cmd: '/rpg escape (es)', desc: 'End the current fight' },
+      { cmd: '/rpg guide', desc: 'Open official guides on builds with website integration' },
+      { cmd: '/rpg wiki', desc: 'View skills and gear for your class' },
+      { cmd: '/rpg calculator', desc: 'Open the skill calculator for your class' },
+      { cmd: '/rpg monster', desc: 'Browse monsters and bosses' },
+      { cmd: '/rpg update', desc: 'Read update notes' },
+      { cmd: '/rpg support', desc: 'Find help and optional sponsorship links' },
       { cmd: '/rpg class (c)', desc: 'Open class GUI' },
       { cmd: '/rpg rank (r)', desc: 'Top 10 class proficiency rankings' },
       { cmd: '/rpg graph (g)', desc: 'Damage dealt to enemies' },
@@ -721,7 +727,7 @@ export const en: Translations = {
       id: 'raid-world',
       question: 'Boss raid portals or worlds behave oddly',
       answer:
-        'After reinstalling the plugin, delete OverworldRaid, NethercoreRaid, EndercoreRaid, and WitherRaid folders in the server directory.',
+        'Resetting raid worlds can erase progress. Stop the server, back up the worlds and check startup logs before considering a reset.',
     },
     {
       id: 'monster-lag',

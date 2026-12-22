@@ -29,18 +29,19 @@ const { render, renderNotFoundHead, getPrerenderPages, canonicalUrl } = await im
 );
 
 /** Function replacers keep "$" sequences in rendered content from being treated as patterns. */
-function fillTemplate(head, appHtml) {
+function fillTemplate(head, appHtml, locale = 'en') {
   return template
+    .replace('<html lang="en">', `<html lang="${locale}">`)
     .replace(HEAD_PATTERN, () => head)
     .replace(ROOT_TAG, () => `<div id="root">${appHtml}</div>`);
 }
 
 const pages = getPrerenderPages();
 for (const page of pages) {
-  const { html, head } = render(page.path);
+  const { html, head, locale } = render(page.path);
   const outDir = path.join(distDir, ...page.path.split('/').filter(Boolean));
   await mkdir(outDir, { recursive: true });
-  await writeFile(path.join(outDir, 'index.html'), fillTemplate(head, html), 'utf-8');
+  await writeFile(path.join(outDir, 'index.html'), fillTemplate(head, html, locale), 'utf-8');
 }
 
 // SPA fallback for runtime-only routes (community posts); marked noindex in its head.

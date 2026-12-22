@@ -5108,248 +5108,241 @@ export const SKILL_COEFFICIENTS: Record<string, SkillCoefficient[]> = {
   ],
   "wrestler": [
     {
-      "key": "ArmThrow.atk0Bonus.0_97_0_915",
-      "kind": "linear",
-      "base": 0,
-      "step": 0.915,
-      "note": "보너스"
-    },
-    {
-      "key": "ArmThrow.baseDamage",
-      "kind": "value",
-      "base": 0.97,
-      "step": 0,
-      "note": "보너스"
-    },
-    {
-      "key": "BackDrop.atk0Bonus",
-      "kind": "linear",
-      "base": 0,
-      "step": 1.45,
-      "note": "보너스"
-    },
-    {
-      "key": "BackDrop.baseDamage",
-      "kind": "value",
-      "base": 1.55,
-      "step": 0,
-      "note": "보너스"
-    },
-    {
-      "key": "ChokeSlam.atk0Bonus.1_02_1_1",
-      "kind": "linear",
-      "base": 0,
-      "step": 1.1,
-      "note": "보너스"
-    },
-    {
-      "key": "ChokeSlam.baseDamage",
-      "kind": "value",
-      "base": 1.02,
-      "step": 0,
-      "note": "보너스"
-    },
-    {
-      "key": "CycloneDriver.damage",
-      "kind": "value",
-      "base": 36,
-      "step": 0,
-      "note": "피해"
-    },
-    {
-      "key": "Ddt.damage",
-      "kind": "value",
-      "base": 2.8,
-      "step": 0,
-      "note": "피해"
-    },
-    {
-      "key": "GiantSwing.atk0Bonus.2_2_1_99",
-      "kind": "linear",
-      "base": 0,
-      "step": 1.99,
-      "note": "보너스"
-    },
-    {
-      "key": "GiantSwing.baseDamage",
-      "kind": "value",
-      "base": 2.2,
-      "step": 0,
-      "note": "보너스"
-    },
-    {
-      "key": "GuillotineChoke.atk0Bonus.1_6_1_65",
-      "kind": "linear",
-      "base": 0,
-      "step": 1.65,
-      "note": "보너스"
-    },
-    {
-      "key": "GuillotineChoke.baseDamage",
-      "kind": "value",
-      "base": 1.6,
-      "step": 0,
-      "note": "보너스"
-    },
-    {
-      "key": "HeelHook.damage",
-      "kind": "value",
-      "base": 22,
-      "step": 0,
-      "note": "피해"
-    },
-    {
-      "key": "ImanariRoll.damage",
-      "kind": "value",
-      "base": 3.5,
-      "step": 0,
-      "note": "피해"
-    },
-    {
-      "key": "ImanariRoll.shockwaveDamage",
-      "kind": "value",
-      "base": 5.5,
-      "step": 0,
-      "note": "피해"
-    },
-    {
-      "key": "MoonSault.atk0Bonus",
-      "kind": "linear",
-      "base": 0,
-      "step": 1.8,
-      "note": "보너스"
-    },
-    {
-      "key": "MoonSault.baseDamage",
-      "kind": "value",
-      "base": 1.9,
-      "step": 0,
-      "note": "보너스"
-    },
-    {
-      "key": "Stomp.damage",
-      "kind": "value",
-      "base": 7,
-      "step": 0,
-      "note": "피해"
-    },
-    {
-      "key": "MuscleBomb.damage",
-      "kind": "value",
-      "base": 6,
-      "step": 0,
-      "note": "피해"
-    },
-    {
-      "key": "PileDriver.atk0Bonus",
-      "kind": "linear",
-      "base": 0,
-      "step": 1.2,
-      "note": "보너스"
-    },
-    {
-      "key": "PileDriver.baseDamage",
-      "kind": "value",
-      "base": 1.35,
-      "step": 0,
-      "note": "보너스"
-    },
-    {
-      "key": "Pounding.damage",
-      "kind": "value",
-      "base": 1,
-      "step": 0,
-      "note": "피해"
-    },
-    {
-      "key": "Powerbomb.atk0Bonus",
-      "kind": "linear",
-      "base": 0,
-      "step": 1.9,
-      "note": "보너스"
-    },
-    {
-      "key": "Powerbomb.baseDamage",
-      "kind": "value",
-      "base": 2.4,
-      "step": 0,
-      "note": "보너스"
-    },
-    {
-      "key": "RearNakedChoke.atk0Bonus",
-      "kind": "linear",
-      "base": 0,
-      "step": 1.6,
-      "note": "보너스"
-    },
-    {
-      "key": "RearNakedChoke.baseDamage",
-      "kind": "value",
-      "base": 2.8,
-      "step": 0,
-      "note": "보너스"
-    },
-    {
-      "key": "SlamToBlow.damage",
-      "kind": "value",
-      "base": 4.5,
-      "step": 0,
-      "note": "피해"
-    },
-    {
-      "key": "Slap.damage",
-      "kind": "value",
-      "base": 2.4,
-      "step": 0,
-      "note": "피해 (레거시, Ddt.damage 사용)"
-    },
-    {
-      "key": "Somersault.atk0Bonus",
-      "kind": "linear",
-      "base": 0,
-      "step": 1.35,
-      "note": "보너스"
-    },
-    {
-      "key": "Somersault.baseDamage",
-      "kind": "value",
-      "base": 1.45,
-      "step": 0,
-      "note": "보너스"
-    },
-    {
-      "key": "Suplex.atk0Bonus.1_27_1_25",
+      "key": "ArmThrow.atk0Bonus.1_4_1_25",
       "kind": "linear",
       "base": 0,
       "step": 1.25,
       "note": "보너스"
     },
     {
-      "key": "Suplex.baseDamage",
+      "key": "ArmThrow.baseDamage.1_4",
       "kind": "value",
-      "base": 1.27,
+      "base": 1.4,
       "step": 0,
       "note": "보너스"
     },
     {
-      "key": "Tackle.damage",
+      "key": "BackDrop.atk0Bonus.2_0",
+      "kind": "linear",
+      "base": 0,
+      "step": 2,
+      "note": "보너스"
+    },
+    {
+      "key": "BackDrop.baseDamage.2_2",
       "kind": "value",
-      "base": 1,
+      "base": 2.2,
+      "step": 0,
+      "note": "보너스"
+    },
+    {
+      "key": "ChokeSlam.atk0Bonus.1_45_1_55",
+      "kind": "linear",
+      "base": 0,
+      "step": 1.55,
+      "note": "보너스"
+    },
+    {
+      "key": "ChokeSlam.baseDamage.1_45",
+      "kind": "value",
+      "base": 1.45,
+      "step": 0,
+      "note": "보너스"
+    },
+    {
+      "key": "CycloneDriver.damage.50_0",
+      "kind": "value",
+      "base": 50,
       "step": 0,
       "note": "피해"
     },
     {
-      "key": "TakeDown.1_43_0_041",
-      "kind": "scaled",
-      "base": 1.43,
-      "step": 0.041,
+      "key": "Ddt.damage.4_0",
+      "kind": "value",
+      "base": 4,
+      "step": 0,
       "note": "피해"
     },
     {
-      "key": "Whirlwind.damage",
+      "key": "GiantSwing.atk0Bonus.3_1_2_8",
       "kind": "linear",
-      "base": 1.2,
-      "step": 0.18,
+      "base": 0,
+      "step": 2.8,
+      "note": "보너스"
+    },
+    {
+      "key": "GiantSwing.baseDamage.3_1",
+      "kind": "value",
+      "base": 3.1,
+      "step": 0,
+      "note": "보너스"
+    },
+    {
+      "key": "GuillotineChoke.atk0Bonus.2_25_2_3",
+      "kind": "linear",
+      "base": 0,
+      "step": 2.3,
+      "note": "보너스"
+    },
+    {
+      "key": "GuillotineChoke.baseDamage.2_25",
+      "kind": "value",
+      "base": 2.25,
+      "step": 0,
+      "note": "보너스"
+    },
+    {
+      "key": "HeelHook.damage.32_0",
+      "kind": "value",
+      "base": 32,
+      "step": 0,
+      "note": "피해"
+    },
+    {
+      "key": "ImanariRoll.damage.5_0",
+      "kind": "value",
+      "base": 5,
+      "step": 0,
+      "note": "피해"
+    },
+    {
+      "key": "ImanariRoll.shockwaveDamage.7_8",
+      "kind": "value",
+      "base": 7.8,
+      "step": 0,
+      "note": "피해"
+    },
+    {
+      "key": "MoonSault.atk0Bonus.2_5",
+      "kind": "linear",
+      "base": 0,
+      "step": 2.5,
+      "note": "보너스"
+    },
+    {
+      "key": "MoonSault.baseDamage.2_7",
+      "kind": "value",
+      "base": 2.7,
+      "step": 0,
+      "note": "보너스"
+    },
+    {
+      "key": "Stomp.damage.10_0",
+      "kind": "value",
+      "base": 10,
+      "step": 0,
+      "note": "피해"
+    },
+    {
+      "key": "MuscleBomb.damage.8_5",
+      "kind": "value",
+      "base": 8.5,
+      "step": 0,
+      "note": "피해"
+    },
+    {
+      "key": "PileDriver.atk0Bonus.1_7",
+      "kind": "linear",
+      "base": 0,
+      "step": 1.7,
+      "note": "보너스"
+    },
+    {
+      "key": "PileDriver.baseDamage.1_9",
+      "kind": "value",
+      "base": 1.9,
+      "step": 0,
+      "note": "보너스"
+    },
+    {
+      "key": "Pounding.damage.1_6",
+      "kind": "value",
+      "base": 1.6,
+      "step": 0,
+      "note": "피해"
+    },
+    {
+      "key": "Powerbomb.atk0Bonus.2_65",
+      "kind": "linear",
+      "base": 0,
+      "step": 2.65,
+      "note": "보너스"
+    },
+    {
+      "key": "Powerbomb.baseDamage.3_4",
+      "kind": "value",
+      "base": 3.4,
+      "step": 0,
+      "note": "보너스"
+    },
+    {
+      "key": "RearNakedChoke.atk0Bonus.2_25",
+      "kind": "linear",
+      "base": 0,
+      "step": 2.25,
+      "note": "보너스"
+    },
+    {
+      "key": "RearNakedChoke.baseDamage.4_0",
+      "kind": "value",
+      "base": 4,
+      "step": 0,
+      "note": "보너스"
+    },
+    {
+      "key": "SlamToBlow.damage.6_5",
+      "kind": "value",
+      "base": 6.5,
+      "step": 0,
+      "note": "피해"
+    },
+    {
+      "key": "Somersault.atk0Bonus.1_9",
+      "kind": "linear",
+      "base": 0,
+      "step": 1.9,
+      "note": "보너스"
+    },
+    {
+      "key": "Somersault.baseDamage.2_05",
+      "kind": "value",
+      "base": 2.05,
+      "step": 0,
+      "note": "보너스"
+    },
+    {
+      "key": "Suplex.atk0Bonus.1_8_1_75",
+      "kind": "linear",
+      "base": 0,
+      "step": 1.75,
+      "note": "보너스"
+    },
+    {
+      "key": "Suplex.baseDamage.1_8",
+      "kind": "value",
+      "base": 1.8,
+      "step": 0,
+      "note": "보너스"
+    },
+    {
+      "key": "Tackle.damage.1_5",
+      "kind": "value",
+      "base": 1.5,
+      "step": 0,
+      "note": "피해"
+    },
+    {
+      "key": "TakeDown.1_6_0_05",
+      "kind": "scaled",
+      "base": 1.6,
+      "step": 0.05,
+      "note": "피해"
+    },
+    {
+      "key": "Whirlwind.damage.1_7_0_25",
+      "kind": "linear",
+      "base": 1.7,
+      "step": 0.25,
       "note": "피해"
     }
   ]

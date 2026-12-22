@@ -31,7 +31,7 @@ export const GUIDES: GuideDef[] = [
           heading: 'Confirm the server is actually running the plugin',
           paragraphs: [
             'The JAR has to match the server. Minecraft 26.3, 26.2, and 26.1.2 each have their own build: RPGskills-26.3.jar, RPGskills-26.2.jar, or RPGskills-26.1.2.jar. A mismatch is the usual reason commands or menus fail. Check the server version, then use the Download page selector instead of grabbing a random file from a mirror.',
-            'After the first restart, configuration is created under plugins/RPGskills/. Language and per-world enable flags live there. If a world should not run the plugin, turn it off in config and restart. The resource pack is optional, but custom weapons, armor, and monsters are hard to read without it. Install the ZIP as-is. Do not unzip it into the resource pack folder.',
+            'After the first restart, configuration is created under plugins/RPGskills/. Edit Config/config.yml to set Language and list worlds excluded from mob and NPC spawning in Worlds. Restart after changes. The resource pack is optional, but custom weapons, armor, and monsters are hard to read without it. Install the ZIP as-is. Do not unzip it into the resource pack folder.',
           ],
         },
         {
@@ -75,7 +75,7 @@ export const GUIDES: GuideDef[] = [
           heading: '서버에 맞는 JAR가 떠 있는지 확인',
           paragraphs: [
             'JAR는 서버 버전과 같아야 합니다. 마인크래프트 26.3, 26.2, 26.1.2는 각각 RPGskills-26.3.jar, RPGskills-26.2.jar, RPGskills-26.1.2.jar 입니다. 명령어나 메뉴가 안 뜨는 가장 흔한 이유는 버전이 어긋난 파일입니다. 서버 버전을 확인한 뒤 다운로드 페이지에서 고르세요.',
-            '첫 재시작 후 설정은 plugins/RPGskills/ 에 생깁니다. 언어와 월드별 사용 여부가 거기 있습니다. 플러그인을 끌 월드는 설정에서 끄고 다시 시작하세요. 리소스팩은 선택이지만, 없으면 커스텀 무기·방어구·몬스터를 알아보기 어렵습니다. ZIP은 압축을 풀지 말고 그대로 리소스팩으로 적용하세요.',
+            '첫 재시작 후 설정은 plugins/RPGskills/ 에 생깁니다. Config/config.yml에서 언어를 설정하고 몬스터와 NPC 생성을 끌 월드를 Worlds에 적은 뒤 다시 시작하세요. 리소스팩은 선택이지만, 없으면 커스텀 무기·방어구·몬스터를 알아보기 어렵습니다. ZIP은 압축을 풀지 말고 그대로 리소스팩으로 적용하세요.',
           ],
         },
         {
@@ -199,14 +199,14 @@ export const GUIDES: GuideDef[] = [
           heading: 'One plugin, three JARs',
           paragraphs: [
             'RPGSkills does not depend on other plugins. It does depend on the Minecraft line. Paper or Spigot 26.3 uses RPGskills-26.3.jar. 26.2 and 26.1.2 have their own files. Put one matching JAR in plugins/ and restart. Keeping two RPGSkills JARs in plugins/ is not a supported setup. Delete the old file when you change lines.',
-            'Java 21 is the documented runtime. The Download page follows GitHub Releases for the public mirror. Spigot, CurseForge, Modrinth, and KoreaMinecraft are distribution pages. When those pages and the site disagree on the file name, trust the version selector on this site and the asset names on the release.',
+            'Run the Minecraft 26.x server with Java 25. The Download page follows GitHub Releases for the public mirror. Spigot, CurseForge, Modrinth, and KoreaMinecraft are distribution pages. When those pages and the site disagree on the file name, trust the version selector on this site and the asset names on the release.',
           ],
         },
         {
           heading: 'Config, language, and worlds',
           paragraphs: [
-            'The first boot writes plugins/RPGskills/. Set the language there if the server is not English, then set which worlds load the plugin. A lobby or a minigame world usually should not roll biome monsters and raid portals. Restart after config edits. There is no documented live reload that replaces that restart.',
-            'Raid content uses extra worlds. The install notes say that after you reinstall raids you should delete OverworldRaid, NethercoreRaid, EndercoreRaid, and WitherRaid if those folders are left over. Deleting them resets the raid instances. Do that on a stopped server, and do not delete the main world folder by mistake.',
+            'The first boot creates plugins/RPGskills/Config/config.yml. Set Language to en_us or ko_kr. Worlds lists worlds excluded from custom mob and NPC spawning. Restart after editing. Set Website.Enabled to false to disable player links or Website.OnFirstClass to false to hide only the first class hint on builds with website integration.',
+            'Resetting OverworldRaid, NethercoreRaid, EndercoreRaid or WitherRaid erases raid progress. Stop the server and back up your worlds before any reset.',
           ],
         },
         {
@@ -236,14 +236,14 @@ export const GUIDES: GuideDef[] = [
           heading: '플러그인은 하나, JAR는 세 개',
           paragraphs: [
             'RPGSkills는 다른 플러그인에 의존하지 않습니다. 마인크래프트 버전에는 의존합니다. Paper 또는 Spigot 26.3은 RPGskills-26.3.jar, 26.2와 26.1.2는 각자 파일입니다. 맞는 JAR 하나만 plugins/ 에 넣고 재시작하세요. JAR 두 개를 같이 넣는 구성은 지원하지 않습니다. 라인을 바꿀 때는 이전 파일을 지우세요.',
-            '문서화된 런타임은 Java 21입니다. 다운로드 페이지는 공개 미러인 GitHub Releases를 따라갑니다. Spigot, CurseForge, Modrinth, 코리아마인크래프트는 배포 페이지입니다. 그 페이지와 이 사이트의 파일 이름이 다르면, 이 사이트의 버전 선택과 릴리스 자산 이름을 기준으로 하세요.',
+            '마인크래프트 26.x 서버는 Java 25로 실행하세요. 다운로드 페이지는 공개 미러인 GitHub Releases를 따라갑니다. Spigot, CurseForge, Modrinth, 코리아마인크래프트는 배포 페이지입니다. 그 페이지와 이 사이트의 파일 이름이 다르면, 이 사이트의 버전 선택과 릴리스 자산 이름을 기준으로 하세요.',
           ],
         },
         {
           heading: '설정, 언어, 월드',
           paragraphs: [
-            '첫 부팅이 plugins/RPGskills/ 를 만듭니다. 서버 언어가 영어가 아니면 여기서 언어를 정하고, 플러그인을 켤 월드를 정하세요. 로비나 미니게임 월드는 바이옴 몬스터와 레이드 포탈을 켜 두지 않는 편이 일반적입니다. 설정을 바꾼 뒤에는 재시작하세요. 재시작을 대신하는 실시간 리로드는 문서에 없습니다.',
-            '레이드는 추가 월드를 씁니다. 설치 안내대로, 레이드를 다시 깐 뒤에는 남아 있는 OverworldRaid, NethercoreRaid, EndercoreRaid, WitherRaid 폴더를 지우는 것이 좋습니다. 그 폴더를 지우면 레이드 인스턴스가 초기화됩니다. 서버를 끈 상태에서 하고, 메인 월드 폴더를 지우지 마세요.',
+            '처음 실행하면 plugins/RPGskills/Config/config.yml이 생성됩니다. Language는 ko_kr 또는 en_us로 설정하고 Worlds에는 몬스터와 NPC 생성을 끌 월드를 적습니다. 웹 연동을 지원하는 버전에서는 Website.Enabled를 false로 설정하면 플레이어용 링크를 끌 수 있습니다. 첫 직업 선택 안내만 끄려면 Website.OnFirstClass를 false로 설정하세요. 수정 후 서버를 재시작하세요.',
+            'OverworldRaid, NethercoreRaid, EndercoreRaid, WitherRaid를 초기화하면 진행 상황이 지워집니다. 초기화 전에 서버를 멈추고 월드를 백업하세요.',
           ],
         },
         {

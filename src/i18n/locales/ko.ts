@@ -272,7 +272,7 @@ export const ko: Translations = {
     pageTitle: '스킬 계수 계산기',
     pageDescription: '직업과 스킬 레벨을 고르면 플러그인 기본 설정 기준의 스킬 계수와 예상 피해를 계산합니다.',
     intro:
-      'RPGSkills v1.0.24의 기본 스킬 계수를 레벨별로 계산합니다. 서버 config.yml의 SkillCoefficients 항목에서 같은 키로 값을 바꿀 수 있습니다.',
+      'RPGSkills v1.0.25의 기본 스킬 계수를 레벨별로 계산합니다. 서버 config.yml의 SkillCoefficients 항목에서 같은 키로 값을 바꿀 수 있습니다.',
     disclaimer:
       '예상 피해는 "공격력(D) × 계수"로 계산한 참고값이며 피해 유형의 scaled 계수에만 표시됩니다. 실제 피해는 스킬마다 공식이 다르고 속성·인챈트·몬스터 보정이 더해집니다.',
     classLabel: '직업',
@@ -406,7 +406,7 @@ export const ko: Translations = {
       { label: '서버 소프트웨어', value: 'Paper 또는 Spigot' },
       {
         label: 'Java',
-        value: 'Java 21',
+        value: 'Java 25 (마인크래프트 26.x 서버)',
       },
       { label: '필수 플러그인', value: '없음' },
       { label: '리소스팩', value: '선택 사항이지만 커스텀 텍스처를 위해 권장합니다 (Beta)' },
@@ -419,10 +419,10 @@ export const ko: Translations = {
     stepsTitle: '설치 순서',
     firstRunTitle: '처음 실행할 때',
     firstRunSteps: [
-      '처음 재시작하면 plugins/RPGskills/ 폴더에 설정 파일이 생성됩니다.',
-      'config에서 언어와 RPGSkills를 활성화할 월드를 설정한 뒤 서버를 다시 시작합니다.',
+      '/plugins 명령어로 RPGskills가 활성화됐는지 확인합니다.',
+      '설정 파일을 수정했다면 서버를 완전히 재시작합니다.',
       '게임에서 /rpg class 로 직업 메뉴를 열고 직업을 선택합니다.',
-      '/rpg skill 로 직업 스킬과 조작법을 확인합니다.',
+      '/rpg skill에서 기본 스킬에 포인트를 배분하고 직업에 맞는 무기를 든 뒤 표시된 조작법을 따라 하세요.',
     ],
     commandsTitle: '주요 명령어',
     commandsMore: '파티·관리자 명령어는 지원 페이지에서 확인하실 수 있습니다.',
@@ -435,11 +435,11 @@ export const ko: Translations = {
     steps: [
       {
         title: '1. 서버 준비',
-        body: 'Paper 또는 Spigot Minecraft 26.3, 26.2, 26.1.2 중 하나를 사용하세요. Download 페이지에서 서버 버전에 맞는 JAR(RPGskills-26.3.jar / RPGskills-26.2.jar / RPGskills-26.1.2.jar)를 고르세요.',
+        body: '서버 실행에 쓰는 Java를 java -version 또는 호스팅 관리 화면에서 확인하세요. Java 25를 선택하고 /version으로 확인한 Paper 또는 Spigot 버전에 맞춰 JAR를 받으세요.',
       },
       {
         title: '2. 플러그인 설치',
-        body: '서버에 맞는 RPGskills-*.jar를 plugins 폴더에 넣고 재시작합니다. config는 plugins/RPGskills/ 에 생성됩니다.',
+        body: '서버를 중지하고 기존 데이터를 백업한 뒤 plugins 폴더에 해당 버전의 RPGskills JAR 한 개만 두세요. 서버를 시작하면 plugins/RPGskills/Config/config.yml이 생성됩니다.',
       },
       {
         title: '3. 리소스팩 적용',
@@ -450,7 +450,7 @@ export const ko: Translations = {
       {
         title: '4. 월드·설정',
         body:
-          'config에서 언어·월드별 활성화를 설정합니다. 레이드 재설치 시 raid 월드 폴더 삭제를 권장합니다.',
+          'Language에서 ko_kr 또는 en_us를 선택하세요. Worlds에는 RPGSkills 몬스터와 NPC의 생성을 끌 월드 이름을 적으세요. 빈 목록([])은 제외할 월드가 없다는 뜻입니다.',
       },
     ],
   },
@@ -526,7 +526,7 @@ export const ko: Translations = {
       '본 사이트에는 Google AdSense 광고가 표시될 수 있습니다. Google 및 파트너는 쿠키 또는 유사 기술을 사용해 이 사이트와 다른 사이트 방문 기록을 바탕으로 광고를 게재할 수 있습니다. 광고 맞춤설정은 Google 광고 설정에서 관리하실 수 있습니다.',
     cookiesTitle: '쿠키',
     cookiesBody:
-      '문서 사이트는 언어와 테마를 브라우저에 저장합니다. 저장한 언어가 없으면 접속 국가를 확인하기 위해 GeoJS에 요청을 보내며 이때 IP 주소가 전달됩니다. 오늘 방문 수는 브라우저의 세션 저장소와 Firebase의 일별 합계로 집계하며 같은 사람이 여러 번 포함될 수 있습니다. 쿠키나 저장소를 차단하면 설정 유지와 로그인에 영향을 줄 수 있습니다.',
+      '문서 언어는 페이지 주소로 결정하며 테마는 브라우저에 저장합니다. 오늘 방문 수는 브라우저의 세션 저장소와 Firebase의 일별 합계로 집계하며 같은 사람이 여러 번 포함될 수 있습니다. 쿠키나 저장소를 차단하면 설정 유지와 로그인에 영향을 줄 수 있습니다.',
     dataTitle: '커뮤니티·로그인',
     dataBody:
       '커뮤니티 게시판을 위해 Google로 로그인하시면, 게시글·댓글 표시에 필요한 계정 정보(표시 이름, 프로필 사진 URL, 사용자 ID 등)가 Firebase를 통해 저장됩니다. 공개하고 싶지 않은 개인정보는 게시하지 말아 주세요.',
@@ -552,6 +552,12 @@ export const ko: Translations = {
       { cmd: '/rpg element (el)', desc: '속성력·저항 표시' },
       { cmd: '/rpg skill (s)', desc: '스킬 GUI 열기' },
       { cmd: '/rpg escape (es)', desc: '현재 전투 종료' },
+      { cmd: '/rpg guide', desc: '공식 가이드 열기 (웹 연동 지원 버전에서 사용 가능)' },
+      { cmd: '/rpg wiki', desc: '현재 직업의 스킬과 추천 장비 보기' },
+      { cmd: '/rpg calculator', desc: '현재 직업의 스킬 계수 계산기 열기' },
+      { cmd: '/rpg monster', desc: '몬스터와 보스 도감 열기' },
+      { cmd: '/rpg update', desc: '업데이트 내역 보기' },
+      { cmd: '/rpg support', desc: '문의 방법과 선택적 개발 후원 안내 보기' },
       { cmd: '/rpg class (c)', desc: '직업 GUI 열기' },
       { cmd: '/rpg rank (r)', desc: '직업 숙련도 Top 10' },
       { cmd: '/rpg graph (g)', desc: '적에게 가한 피해량' },
@@ -695,8 +701,7 @@ export const ko: Translations = {
       id: 'raid-world',
       question: '보스 레이드 포탈·월드가 이상해요',
       answer:
-        '플러그인 재설치 후 서버 폴더의 OverworldRaid, NethercoreRaid, ' +
-        'EndercoreRaid, WitherRaid 폴더 삭제를 권장합니다.',
+        '레이드 월드 초기화는 진행 상황을 지울 수 있습니다. 먼저 서버를 멈추고 월드를 백업한 뒤 시작 로그를 확인하세요.',
     },
     {
       id: 'monster-lag',

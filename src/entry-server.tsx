@@ -2,27 +2,27 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import App from './App';
 import { AuthProvider } from './contexts/AuthContext';
+import { basePath, localeOf, localePrefix } from './i18n';
 import { I18nProvider } from './i18n/I18nProvider';
 import { getPageMeta, getPrerenderPages, renderHeadTags, canonicalUrl } from './seo/pageMeta';
 
 /**
  * Build-time only (scripts/prerender.mjs). Renders one route to static HTML so search engines and
- * visitors get real content before JavaScript loads. Effects do not run here, so Firebase, geo
- * lookup, and GitHub API calls stay client-side, and the default locale (English) is rendered.
+ * visitors get real content before JavaScript loads. Effects do not run here, so Firebase and
+ * GitHub API calls stay client-side.
  */
-const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
-
-export function render(path: string): { html: string; head: string } {
+export function render(path: string): { html: string; head: string; locale: string } {
+  const locale = localeOf(path);
   const html = renderToString(
-    <StaticRouter location={`${basename}${path}`} basename={basename}>
+    <StaticRouter location={`${basePath}${path}`} basename={basePath + localePrefix(locale) + '/'}>
       <AuthProvider>
-        <I18nProvider>
+        <I18nProvider locale={locale}>
           <App />
         </I18nProvider>
       </AuthProvider>
     </StaticRouter>,
   );
-  return { html, head: renderHeadTags(getPageMeta(path)) };
+  return { html, locale, head: renderHeadTags(getPageMeta(path)) };
 }
 
 export function renderNotFoundHead(): string {

@@ -4,7 +4,7 @@ import { UPDATES } from '../data/updates';
 import { useI18n } from '../i18n/useI18n';
 
 export function UpdatesPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const u = t.updates;
 
   return (
@@ -16,11 +16,11 @@ export function UpdatesPage() {
           <li key={entry.id} className="updates-item">
             <header className="updates-item__head">
               <time dateTime={entry.date}>{entry.date}</time>
-              <h2>{entry.title}</h2>
+              <h2>{entry[locale].title}</h2>
             </header>
-            <p>{entry.summary}</p>
+            <p>{entry[locale].summary}</p>
             <ul>
-              {entry.highlights.map((line) => (
+              {entry[locale].highlights.map((line) => (
                 <li key={line}>{line}</li>
               ))}
             </ul>

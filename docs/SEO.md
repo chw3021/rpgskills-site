@@ -4,10 +4,10 @@
 
 ## 1. 현재 구조
 
-- 라우팅: `BrowserRouter` (`basename="/rpgskills-site"`). 예전 `#/경로` 링크는 브라우저에서 새 경로로 주소만 바꿉니다. HTTP 301 리다이렉트가 아니며, 검색엔진에는 새 URL만 노출됩니다.
+- 라우팅: `BrowserRouter` (언어별 basename). 예전 `#/경로` 링크는 브라우저에서 새 경로로 주소만 바꿉니다. HTTP 301 리다이렉트가 아니며, 검색엔진에는 새 URL만 노출됩니다.
 - 정적 HTML: 빌드 시 `scripts/prerender.mjs`가 콘텐츠 페이지마다 `dist/<경로>/index.html`을 만듭니다. JavaScript 실행 전에도 본문, `<title>`, description, canonical, Open Graph가 들어 있습니다.
 - 메타데이터 단일 출처: `src/seo/pageMeta.ts`. 새 페이지를 추가할 때는 여기와 `src/routes/index.tsx`를 함께 수정합니다.
-- 언어: 정적 HTML과 메타데이터는 영어(`lang="en"`)입니다. 한국어는 같은 URL에서 언어 버튼이나 접속 지역에 따라 화면에서만 전환됩니다. 언어별 URL이 없으므로 `hreflang`은 쓰지 않습니다. 한국어 전용 URL이 필요해지면 `/ko/...` 경로와 `hreflang`을 함께 추가해야 합니다.
+- 언어는 URL로 결정합니다. 영어는 기존 경로, 한국어는 `/rpgskills-site/ko/` 아래 경로를 사용합니다. 두 언어 모두 정적 HTML과 자체 canonical이 있으며 `en`, `ko`, `x-default`(영어) hreflang으로 연결합니다. 검색 대상에서 제외한 페이지에는 hreflang을 넣지 않습니다. 언어 링크는 현재 페이지와 쿼리, 해시를 유지합니다.
 - 커뮤니티 글(`/community/free/<id>` 등): Firebase에서 런타임에 불러오므로 사전 렌더링하지 않습니다. GitHub Pages가 `404.html`(noindex)을 내려주고, 같은 앱이 해당 글을 그립니다. 따라서 HTTP 상태 코드는 404이며 검색 색인 대상이 아닙니다.
 - sitemap: `https://chw3021.github.io/rpgskills-site/sitemap.xml`. 빌드가 라우트 정의에서 자동 생성하며, canonical과 같은 절대 URL만 넣습니다. 빌드 시각은 실제 수정일이 아니므로 `lastmod`는 넣지 않습니다.
 
@@ -66,7 +66,7 @@ custom monsters, field bosses and boss raids alone or in a party. No other plugi
 RPGSkills — Minecraft RPG Plugin with Classes and Skills
 
 RPGSkills is a free RPG plugin for Paper and Spigot servers (Minecraft 26.3, 26.2 and 26.1.2,
-one JAR per version) running on Java 21. It needs no other plugins.
+one JAR per version) running on Java 25. It needs no other plugins.
 
 How to play
 - Open the class menu with /rpg class and choose one of 32 classes across 8 archetypes

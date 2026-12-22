@@ -39,9 +39,9 @@ RPGSkills — Official site for guides · MC 26.3, 26.2 & 26.1.2 (separate JARs)
 [SIZE=5][I]Guides, install steps, 32 classes, crafting grids, commands, FAQ, and community boards are kept up to date on the site. Use Spigot for reviews; use the site for accurate gameplay info.[/I][/SIZE]
 
 [B][SIZE=6][URL='https://chw3021.github.io/rpgskills-site/']https://chw3021.github.io/rpgskills-site/[/URL][/SIZE][/B]
-[SIZE=5][I]English · 한국어 · RPGSkills v1.0.24 · Minecraft 26.3 · 26.2 · 26.1.2 (separate JARs)[/I][/SIZE]
+[SIZE=5][I]English · [URL='https://chw3021.github.io/rpgskills-site/ko/']한국어[/URL] · RPGSkills v1.0.25 · Minecraft 26.3 · 26.2 · 26.1.2 (separate JARs)[/I][/SIZE]
 
-[B][SIZE=7]Supports Spigot/Paper 26.3 · 26.2 · 26.1.2[/SIZE][/B]
+[B][SIZE=7]Supports Spigot/Paper 26.3 · 26.2 · 26.1.2 on Java 25[/SIZE][/B]
 [SIZE=5][I]Pick the JAR that matches your server: [B]RPGskills-26.3.jar[/B], [B]RPGskills-26.2.jar[/B], or [B]RPGskills-26.1.2.jar[/B] ([I]check /version — legacy 1.21.x servers are not supported[/I])[/I][/SIZE]
 
 [B][SIZE=6]RPGSkills — Transform Your Minecraft Server into an RPG Adventure![/SIZE][/B]
@@ -110,7 +110,7 @@ Custom monsters, weapons, armor, skills, quests, boss raids, and parties. [B]Ful
 [*][B]Wither Raid[/B] (Beta): defeat the field Wither to open the portal.
 [/LIST]
 
-[FONT=Verdana][SIZE=4][U][B]After reinstalling, delete raid world folders:[/B][/U]
+[FONT=Verdana][SIZE=4][U][B]Back up your worlds before resetting any raid world:[/B][/U]
 [U][B]OverworldRaid, NethercoreRaid, EndercoreRaid, WitherRaid[/B][/U][/SIZE][/FONT]
 
 [SIZE=3][B]Party commands[/B][/SIZE] ([I]full table: [URL='https://chw3021.github.io/rpgskills-site/support/']Support[/URL][/I])
@@ -154,11 +154,11 @@ Knuckle / Wand / Dagger grids and alternate Bow·Crossbow·Fishing Rod materials
 ## Update post BBCode (optional — “Updates” section)
 
 ```bbcode
-[SIZE=5][B]RPGSkills v1.0.24 — Minecraft 26.3 support[/B][/SIZE]
+[SIZE=5][B]RPGSkills v1.0.25 — In-game guides and skill calculator[/B][/SIZE]
 [LIST]
-[*][B]New:[/B] separate build for [B]Minecraft 26.3[/B] — [URL='https://github.com/chw3021/rpgskills-releases/releases/latest/download/RPGskills-26.3.jar']RPGskills-26.3.jar[/URL]
-[*]The new [B]Dappled Forest[/B] biome belongs to the [B]Wind (Mountains)[/B] group — recommended level 30–70
-[*]Still available: [URL='https://github.com/chw3021/rpgskills-releases/releases/latest/download/RPGskills-26.2.jar']RPGskills-26.2.jar[/URL] · [URL='https://github.com/chw3021/rpgskills-releases/releases/latest/download/RPGskills-26.1.2.jar']RPGskills-26.1.2.jar[/URL]
-[*][SIZE=5][B][URL='https://chw3021.github.io/rpgskills-site/download/']★ Download page on the official website ★[/URL][/B][/SIZE]
+[*]Use [B]/rpg wiki[/B] or [B]/rpg calculator[/B] for your current class.
+[*]Browse guides in [URL='https://chw3021.github.io/rpgskills-site/']English[/URL] or [URL='https://chw3021.github.io/rpgskills-site/ko/']한국어[/URL].
+[*]Adjusted Wrestler skill coefficients and updated the calculator.
+[*][URL='https://chw3021.github.io/rpgskills-site/download/']Download for Minecraft 26.3, 26.2 or 26.1.2[/URL]
 [/LIST]
 ```
