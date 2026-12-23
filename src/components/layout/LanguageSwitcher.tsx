@@ -1,3 +1,4 @@
+import { rememberLocale } from '../../i18n/entryLocale';
 import { useLocation } from 'react-router-dom';
 import { useI18n } from '../../i18n/useI18n';
 import { basePath, localePrefix, type Locale } from '../../i18n';
@@ -18,7 +19,16 @@ export function LanguageSwitcher() {
           href={basePath + localePrefix(code) + pathname + search + hash}
           target={community && code !== locale ? '_blank' : undefined}
           rel={community ? 'noopener' : undefined}
-          onClick={code === locale ? (event) => event.preventDefault() : undefined}
+          onClick={(event) => {
+            const saved = rememberLocale(code);
+            if (code === locale) {
+              event.preventDefault();
+            } else if (!saved && code === 'en') {
+              const target = new URL(event.currentTarget.href);
+              target.searchParams.set('lang', 'en');
+              event.currentTarget.href = target.href;
+            }
+          }}
           hrefLang={code}
           lang={code}
           className={`lang-btn${locale === code ? ' lang-btn--active' : ''}`}

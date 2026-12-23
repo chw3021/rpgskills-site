@@ -115,7 +115,7 @@ export const en: Translations = {
     subtitle: 'Minecraft RPG plugin with classes and skills',
     tagline: 'Under the Wither’s shadow—turn your server into an RPG adventure',
     intro:
-      'Custom monsters, weapons, armor, skills, quests, boss raids, and a party system — turn your server into an RPG adventure.',
+      'Add 32 classes, skill trees, quests and party raids to a Paper or Spigot server for free. No other plugins are required.',
     download: 'Download',
     spigot: 'Spigot Page',
     curseforge: 'CurseForge',
@@ -209,11 +209,11 @@ export const en: Translations = {
     privacyLink: 'Privacy policy',
   },
   skills: {
-    pageTitle: 'Skills and Skill Trees',
+    pageTitle: 'Minecraft RPG Skills and Class Skill Trees',
     pageDescription:
-      'How class skills work in RPGSkills — skill tree layout, limit breaks, combo chains, passives, ultimates, elements, and controls — plus the skill list of every class.',
+      'Explore skill trees for all 32 classes. Find the weapon, controls and proficiency requirements for each attack, combo and ultimate.',
     intro:
-      'Every class in RPGSkills has its own skill set made of active skills, follow-up attacks, passives, and ultimates. In game, /rpg skill shows the skills of your current class; each class page on this site shows the same layout with descriptions and controls.',
+      'Choose a class with /rpg class and spend a point on a basic skill in /rpg skill. Equip the weapon for your class and try the input shown in the skill menu.',
     statsLine: '{skills} skills across {classes} classes are documented on this site.',
     layoutTitle: 'Skill tree layout',
     layoutItems: [
@@ -549,7 +549,7 @@ export const en: Translations = {
       'This site may display ads served by Google AdSense. Google and its partners may use cookies or similar technologies to show ads based on your visits to this and other sites. You can manage ad personalization in your Google Ad Settings.',
     cookiesTitle: 'Cookies',
     cookiesBody:
-      'The page URL determines the language. Your browser stores the theme preference. The visit counter uses session storage and increments a daily total in Firebase. It does not measure unique people. Blocking cookies or storage may affect preferences and sign-in.',
+      'The site uses your browser language and time zone on your device to choose a default language. Your browser stores your language and theme choices. The visit counter uses session storage and increments a daily total in Firebase. It does not measure unique people. Blocking cookies or storage may affect preferences and sign-in.',
     dataTitle: 'Community and sign-in',
     dataBody:
       'If you sign in with Google to use community boards, we store the account information needed to show your posts and comments (such as display name, photo URL, and user id) through Firebase. Do not post personal data you do not want public.',

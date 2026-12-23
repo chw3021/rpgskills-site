@@ -6,7 +6,7 @@ Official documentation and download site for [RPGSkills](https://www.spigotmc.or
 
 **한국어:** https://chw3021.github.io/rpgskills-site/ko/
 
-Each indexable route has English and Korean HTML with its own canonical and reciprocal hreflang links. The URL selects the language. Keep the path after the language prefix identical for both versions.
+Each indexable route has English and Korean HTML with its own canonical and reciprocal hreflang links. Korean links open in Korean. On unprefixed links, the browser respects a saved language choice or defaults to Korean for a Korean browser or Seoul time zone. Keep the path after the language prefix identical for both versions.
 
 ## Official links
 

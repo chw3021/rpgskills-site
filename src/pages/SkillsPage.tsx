@@ -24,6 +24,23 @@ export function SkillsPage() {
 
       <section className="doc-section">
         <p>{t.skills.intro}</p>
+        <p>
+          {locale === 'ko' ? (
+            <>
+              <Link to="/classes/swordman/">검사</Link>는 검을 들고 웅크린 채 우클릭하면 올려베기를 사용합니다.{' '}
+              <Link to="/classes/cook/">요리사</Link>는 삽을 들고 우클릭하면 나눔밥상으로 아군을 회복합니다.
+            </>
+          ) : (
+            <>
+              As a <Link to="/classes/swordman/">SwordMan</Link>, sneak and right-click with a sword to use Rising Blades.
+              As a <Link to="/classes/cook/">Cook</Link>, right-click with a shovel to heal allies with Shared Table.
+            </>
+          )}
+        </p>
+        <div className="btn-row">
+          <a className="btn btn-primary" href="#class-skills">{t.skills.indexTitle}</a>
+          <Link className="btn btn-secondary" to="/simulator/">{t.simulator.pageTitle}</Link>
+        </div>
         <p className="meta">
           {t.skills.statsLine
             .replace('{skills}', String(totalSkills))
@@ -63,7 +80,7 @@ export function SkillsPage() {
       </section>
 
       <section className="doc-section">
-        <h2>{t.skills.indexTitle}</h2>
+        <h2 id="class-skills" style={{ scrollMarginTop: '6rem' }}>{t.skills.indexTitle}</h2>
         <p className="meta">{t.skills.indexHint}</p>
         <div className="skill-index">
           {ARCHETYPES.map((archetype) => (

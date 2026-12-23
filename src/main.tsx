@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { basePath, localeOf, localePrefix } from './i18n';
+import { selectEntryLocale } from './i18n/entryLocale';
 import { I18nProvider } from './i18n/I18nProvider';
 import App from './App';
 import './styles/global.css';
@@ -24,7 +25,7 @@ function migrateLegacyHashUrl() {
 }
 
 migrateLegacyHashUrl();
-const locale = localeOf(window.location.pathname.slice(basePath.length));
+const locale = selectEntryLocale(basePath);
 document.documentElement.lang = locale;
 
 // Signed-in state and query parameters can change the initial view.

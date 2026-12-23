@@ -49,14 +49,24 @@ await writeFile(path.join(distDir, '404.html'), fillTemplate(renderNotFoundHead(
 
 // lastmod is omitted on purpose: the build time is not the date the content changed.
 const sitemapUrls = pages.filter((p) => p.sitemap && !p.noindex).map((p) => canonicalUrl(p));
-const sitemap = [
-  '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...sitemapUrls.map((url) => `  <url><loc>${url}</loc></url>`),
-  '</urlset>',
-  '',
-].join('\n');
-await writeFile(path.join(distDir, 'sitemap.xml'), sitemap, 'utf-8');
+async function writeSitemap(filename, urls) {
+  const sitemap = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls.map((url) => `  <url><loc>${url}</loc></url>`),
+    '</urlset>',
+    '',
+  ].join('\n');
+  await writeFile(path.join(distDir, filename), sitemap, 'utf-8');
+}
+
+// Keep the submitted URL stable and allow each language to be diagnosed separately.
+await writeSitemap('sitemap.xml', sitemapUrls);
+for (const locale of ['en', 'ko']) {
+  const urls = pages.filter((page) => page.sitemap && !page.noindex &&
+    page.path.startsWith('/ko/') === (locale === 'ko')).map(canonicalUrl);
+  await writeSitemap(`sitemap-${locale}.xml`, urls);
+}
 
 await rm(ssrDir, { recursive: true, force: true });
 

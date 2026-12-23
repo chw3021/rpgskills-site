@@ -30,7 +30,7 @@ function localizedPages(locale: Locale): Omit<PageMeta, 'image'>[] {
   return [
     {
       path: '/',
-      title: korean ? 'RPGSkills - 마인크래프트 무료 RPG 플러그인과 32개 직업' : 'RPGSkills - Minecraft RPG Plugin with Classes and Skills',
+      title: korean ? 'RPGSkills - 마인크래프트 무료 RPG 플러그인과 32개 직업' : 'RPGSkills – Free Minecraft RPG Plugin with 32 Classes',
       description: korean
         ? '마인크래프트 Paper·Spigot 서버에 32개 직업과 스킬 트리, 커스텀 몬스터, 퀘스트, 보스 레이드와 파티를 추가하는 무료 RPG 플러그인입니다.'
         : 'RPGSkills is a free Minecraft RPG plugin for Paper and Spigot 26.3, 26.2, and 26.1.2 with 32 classes, skill trees, custom monsters, quests, boss raids, and parties.',
@@ -61,10 +61,8 @@ function localizedPages(locale: Locale): Omit<PageMeta, 'image'>[] {
     },
     {
       path: '/skills/',
-      title: korean ? '스킬 트리와 연계기 사용법 | RPGSkills' : `Skills and Skill Trees - ${BRAND_SUFFIX}`,
-      description: korean
-        ? 'RPGSkills 직업별 스킬 조작법, 한계 돌파, 연계기, 패시브, 궁극기와 속성을 안내합니다.'
-        : 'How RPGSkills class skills work: skill tree layout, limit breaks, combo chains, passives, ultimates, elements, and controls, plus the skill list of every class.',
+      title: `${t.skills.pageTitle} | ${site.name}`,
+      description: t.skills.pageDescription,
       sitemap: true,
     },
     {

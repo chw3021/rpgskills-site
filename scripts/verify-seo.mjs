@@ -107,6 +107,12 @@ for (const file of files) {
 
 const sitemap = await readFile(path.join(distDir, 'sitemap.xml'), 'utf-8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+for (const lang of ['en', 'ko']) {
+  const subset = await readFile(path.join(distDir, `sitemap-${lang}.xml`), 'utf-8');
+  const urls = [...subset.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  const expected = sitemapUrls.filter((url) => url.startsWith(SITE_URL + '/ko/') === (lang === 'ko'));
+  if (!urls.length || urls.join() !== expected.join()) errors.push(`sitemap-${lang}.xml: incorrect page set`);
+}
 for (const url of expectedSitemap) {
   if (!sitemapUrls.includes(url)) errors.push(`sitemap.xml: missing ${url}`);
 }

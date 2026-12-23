@@ -26,8 +26,8 @@ export function Hero() {
           <Link to="/installation/" className="btn btn-secondary btn-lg">
             {t.hero.gettingStarted}
           </Link>
-          <Link to="/story/" className="btn btn-ghost btn-lg">
-            {t.nav.story} →
+          <Link to="/skills/" className="btn btn-ghost btn-lg">
+            {t.nav.skills} →
           </Link>
         </div>
         <div className="platform-links">
