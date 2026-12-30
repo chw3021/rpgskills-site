@@ -26,6 +26,10 @@ export function PrivacyPage() {
           <p>{p.dataBody}</p>
         </section>
         <section>
+          <h2>{p.ticketsTitle}</h2>
+          <p>{p.ticketsBody}</p>
+        </section>
+        <section>
           <h2>{p.contactTitle}</h2>
           <p>
             {p.contactBody}{' '}

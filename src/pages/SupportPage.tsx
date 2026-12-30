@@ -6,7 +6,7 @@ import { site } from '../config/site';
 import { useI18n } from '../i18n/useI18n';
 
 export function SupportPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   const reportChannels = t.support.reportChannels.map((ch, i) => ({
     ...ch,
@@ -17,6 +17,11 @@ export function SupportPage() {
   return (
     <>
       <PageHeader title={t.support.pageTitle} description={t.support.pageDescription} />
+      <p>
+        <a className="btn btn-primary" href={`https://chw3021.github.io/${locale}/support/?project=rpgskills#contact`}>
+          {locale === 'ko' ? '로그인 없이 비공개 문의하기' : 'Private support without signing in'}
+        </a>
+      </p>
       <ReportIssue
         title={t.support.reportTitle}
         intro={t.support.reportIntro}

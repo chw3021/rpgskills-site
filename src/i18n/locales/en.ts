@@ -541,7 +541,7 @@ export const en: Translations = {
   privacy: {
     pageTitle: 'Privacy Policy',
     pageDescription: 'How RPGSkills uses cookies, analytics partners, and advertising on this site.',
-    updated: 'Last updated: December 21, 2026',
+    updated: 'Last updated: December 30, 2026',
     intro:
       'This policy covers the project homepage and guides on chw3021.github.io and the RPGSkills documentation. The version finder checks text in your browser. When you follow a download link, the selected version appears in the URL. Shared calculator URLs include the class, levels and attack value you set.',
     adsTitle: 'Advertising',
@@ -554,7 +554,10 @@ export const en: Translations = {
     dataBody:
       'If you sign in with Google to use community boards, we store the account information needed to show your posts and comments (such as display name, photo URL, and user id) through Firebase. Do not post personal data you do not want public.',
     contactTitle: 'Contact',
-    contactBody: 'Please use the public issue tracker for questions and omit personal information.',
+    ticketsTitle: 'Private support requests',
+    ticketsBody:
+      'To provide support, the hub stores the project, topic, language, optional setup, message, timestamps, private lookup code and reply in Firebase Realtime Database. Guests need no account or email. Administrators authenticate with Google. Anyone with a code can read or delete the corresponding request. Keep it safe as the site does not automatically save it in your browser. Requests and replies remain until deleted by the code holder or an administrator. Do not include personal information, payment details or passwords.',
+    contactBody: 'Omit personal information when using the public issue tracker.',
     contactLink: 'Open on GitHub',
   },
   footer: {

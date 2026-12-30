@@ -25,6 +25,76 @@
           }
         }
       }
+    },
+    "hubSupport": {
+      "admins": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'google.com' && auth.token.email_verified === true"
+        }
+      },
+      "limits": {
+        "$slot": {
+          ".write": "$slot.matches(/^(0|[1-9]|1[01])$/) && newData.exists() && (!data.exists() || data.child('at').val() <= now - 60000) && newData.child('receipt').isString() && !root.child('hubSupport/tickets').child(newData.child('receipt').val()).exists() && newData.parent().parent().child('tickets').child(newData.child('receipt').val()).child('slot').val() === $slot",
+          ".validate": "newData.hasChildren(['at', 'receipt'])",
+          "at": {
+            ".validate": "newData.val() === now"
+          },
+          "receipt": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{48}$/)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "tickets": {
+        ".indexOn": [
+          "createdAt"
+        ],
+        ".read": "auth != null && auth.token.firebase.sign_in_provider === 'google.com' && auth.token.email_verified === true && root.child('hubSupport/admins').child(auth.uid).val() === true && query.orderByChild === 'createdAt' && query.limitToLast != null && query.limitToLast <= 40",
+        "$receipt": {
+          ".read": "$receipt.matches(/^[a-f0-9]{48}$/) && data.exists()",
+          ".write": "$receipt.matches(/^[a-f0-9]{48}$/) && ((data.exists() && !newData.exists()) || (!data.exists() && newData.exists() && !newData.child('reply').exists() && newData.child('slot').isString() && newData.parent().parent().child('limits').child(newData.child('slot').val()).child('at').val() === now && newData.parent().parent().child('limits').child(newData.child('slot').val()).child('receipt').val() === $receipt && root.child('hubSupport/limits').child(newData.child('slot').val()).child('receipt').val() !== $receipt))",
+          ".validate": "newData.hasChildren(['slot','createdAt','project','kind','language','message'])",
+          "slot": {
+            ".validate": "newData.isString() && newData.val().matches(/^(0|[1-9]|1[01])$/)"
+          },
+          "createdAt": {
+            ".validate": "newData.val() === now || (data.exists() && data.val() === newData.val())"
+          },
+          "project": {
+            ".validate": "newData.isString() && newData.val().matches(/^(site|rpgskills|sprunki-jump|survivor-arena|company-defense|choice-game)$/)"
+          },
+          "language": {
+            ".validate": "newData.val() === 'ko' || newData.val() === 'en'"
+          },
+          "kind": {
+            ".validate": "newData.isString() && newData.val().matches(/^(bug|question|idea)$/)"
+          },
+          "system": {
+            ".validate": "newData.isString() && newData.val().length <= 100 && !newData.val().matches(/^ *$/)"
+          },
+          "message": {
+            ".validate": "newData.isString() && newData.val().length <= 2000 && !newData.val().matches(/^ *$/)"
+          },
+          "reply": {
+            ".write": "data.parent().exists() && newData.exists() && auth != null && auth.token.firebase.sign_in_provider === 'google.com' && auth.token.email_verified === true && root.child('hubSupport/admins').child(auth.uid).val() === true",
+            ".validate": "newData.hasChildren(['text','at']) && newData.child('at').val() === now",
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length <= 3000 && !newData.val().matches(/^ *$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }

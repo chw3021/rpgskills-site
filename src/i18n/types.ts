@@ -444,6 +444,8 @@ export type Translations = {
     cookiesBody: string;
     dataTitle: string;
     dataBody: string;
+    ticketsTitle: string;
+    ticketsBody: string;
     contactTitle: string;
     contactBody: string;
     contactLink: string;
