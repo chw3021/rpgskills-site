@@ -556,7 +556,7 @@ export const en: Translations = {
     contactTitle: 'Contact',
     ticketsTitle: 'Private support requests',
     ticketsBody:
-      'To provide support, the hub stores the project, topic, language, optional setup, message, timestamps, private lookup code and reply in Firebase Realtime Database. Guests need no account or email. Administrators authenticate with Google. Anyone with a code can read or delete the corresponding request. Keep it safe as the site does not automatically save it in your browser. Requests and replies remain until deleted by the code holder or an administrator. Do not include personal information, payment details or passwords.',
+      'To provide support, the hub stores the project, topic, language, optional setup, message, timestamps, private lookup code and reply in Firebase Realtime Database. No account or email is required. New requests trigger an operator email. If you supply your own email, it is stored separately and used only to notify you of the first reply via Google Apps Script and Gmail. It is removed from Firebase after the notification is sent or when the request is deleted. Notification emails omit the message, reply and lookup code. Administrators authenticate with Google. Anyone with a code can read or delete the corresponding request. Keep it safe as the site does not automatically save it in your browser. Requests and replies remain until deleted by the code holder or an administrator. Do not include personal information, payment details or passwords.',
     contactBody: 'Omit personal information when using the public issue tracker.',
     contactLink: 'Open on GitHub',
   },

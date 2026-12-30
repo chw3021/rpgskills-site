@@ -54,7 +54,7 @@
         ".read": "auth != null && auth.token.firebase.sign_in_provider === 'google.com' && auth.token.email_verified === true && root.child('hubSupport/admins').child(auth.uid).val() === true && query.orderByChild === 'createdAt' && query.limitToLast != null && query.limitToLast <= 40",
         "$receipt": {
           ".read": "$receipt.matches(/^[a-f0-9]{48}$/) && data.exists()",
-          ".write": "$receipt.matches(/^[a-f0-9]{48}$/) && ((data.exists() && !newData.exists()) || (!data.exists() && newData.exists() && !newData.child('reply').exists() && newData.child('slot').isString() && newData.parent().parent().child('limits').child(newData.child('slot').val()).child('at').val() === now && newData.parent().parent().child('limits').child(newData.child('slot').val()).child('receipt').val() === $receipt && root.child('hubSupport/limits').child(newData.child('slot').val()).child('receipt').val() !== $receipt))",
+          ".write": "$receipt.matches(/^[a-f0-9]{48}$/) && ((data.exists() && !newData.exists() && !newData.parent().parent().child('mail/incoming').child($receipt).exists() && !newData.parent().parent().child('mail/replies').child($receipt).exists() && !newData.parent().parent().child('mail/recipients').child($receipt).exists()) || (!data.exists() && newData.exists() && !newData.child('reply').exists() && newData.parent().parent().child('mail/incoming').child($receipt).val() === now && newData.child('slot').isString() && newData.parent().parent().child('limits').child(newData.child('slot').val()).child('at').val() === now && newData.parent().parent().child('limits').child(newData.child('slot').val()).child('receipt').val() === $receipt && root.child('hubSupport/limits').child(newData.child('slot').val()).child('receipt').val() !== $receipt))",
           ".validate": "newData.hasChildren(['slot','createdAt','project','kind','language','message'])",
           "slot": {
             ".validate": "newData.isString() && newData.val().matches(/^(0|[1-9]|1[01])$/)"
@@ -78,7 +78,7 @@
             ".validate": "newData.isString() && newData.val().length <= 2000 && !newData.val().matches(/^ *$/)"
           },
           "reply": {
-            ".write": "data.parent().exists() && newData.exists() && auth != null && auth.token.firebase.sign_in_provider === 'google.com' && auth.token.email_verified === true && root.child('hubSupport/admins').child(auth.uid).val() === true",
+            ".write": "data.parent().exists() && newData.exists() && auth != null && auth.token.firebase.sign_in_provider === 'google.com' && auth.token.email_verified === true && root.child('hubSupport/admins').child(auth.uid).val() === true && (data.exists() || newData.parent().parent().parent().child('mail/replies').child($receipt).val() === now)",
             ".validate": "newData.hasChildren(['text','at']) && newData.child('at').val() === now",
             "at": {
               ".validate": "newData.isNumber()"
@@ -92,6 +92,41 @@
           },
           "$other": {
             ".validate": false
+          }
+        }
+      },
+      "mail": {
+        "incoming": {
+          ".indexOn": [
+            ".value"
+          ],
+          "$receipt": {
+            ".write": "$receipt.matches(/^[a-f0-9]{48}$/) && ((!newData.exists() && !newData.parent().parent().parent().child('tickets').child($receipt).exists()) || (!data.exists() && newData.exists() && !root.child('hubSupport/tickets').child($receipt).exists() && newData.parent().parent().parent().child('tickets').child($receipt).child('createdAt').val() === now))",
+            ".validate": "newData.val() === now"
+          }
+        },
+        "replies": {
+          ".indexOn": [
+            ".value"
+          ],
+          "$receipt": {
+            ".write": "$receipt.matches(/^[a-f0-9]{48}$/) && ((!newData.exists() && !newData.parent().parent().parent().child('tickets').child($receipt).exists()) || (!data.exists() && newData.exists() && root.child('hubSupport/tickets').child($receipt).exists() && !root.child('hubSupport/tickets').child($receipt).child('reply').exists() && newData.parent().parent().parent().child('tickets').child($receipt).child('reply/at').val() === now && auth != null && auth.token.firebase.sign_in_provider === 'google.com' && auth.token.email_verified === true && root.child('hubSupport/admins').child(auth.uid).val() === true))",
+            ".validate": "newData.val() === now"
+          }
+        },
+        "recipients": {
+          "$receipt": {
+            ".write": "$receipt.matches(/^[a-f0-9]{48}$/) && ((!newData.exists() && !newData.parent().parent().parent().child('tickets').child($receipt).exists()) || (!data.exists() && newData.exists() && !root.child('hubSupport/tickets').child($receipt).exists() && newData.parent().parent().parent().child('tickets').child($receipt).child('createdAt').val() === now))",
+            ".validate": "newData.hasChildren(['email','language']) && newData.child('language').val() === newData.parent().parent().parent().child('tickets').child($receipt).child('language').val()",
+            "email": {
+              ".validate": "newData.isString() && newData.val().length <= 254 && newData.val().matches(/^[a-zA-Z0-9_+%-]+([.][a-zA-Z0-9_+%-]+)*@[a-zA-Z0-9-]+([.][a-zA-Z0-9-]+)*[.][a-zA-Z]{2,63}$/)"
+            },
+            "language": {
+              ".validate": "newData.val() === 'ko' || newData.val() === 'en'"
+            },
+            "$other": {
+              ".validate": false
+            }
           }
         }
       }

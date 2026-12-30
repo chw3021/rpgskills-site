@@ -17,3 +17,13 @@ New tickets and one of twelve rate slots are written as a single atomic update. 
 ## Verification
 
 Run a local Realtime Database emulator on loopback port 9127, then run `npm run test:support`. The test replaces the support subtree and rules only in the local demo namespace. Use `TEST_DB_PORT` for another local port. Also run `npm run build`. Rules are deployed separately with `firebase deploy --only database --project rpgskills-fa855` after comparing live rules and preserving existing scopes. The site deployment does not publish security rules.
+
+## Email notifications
+
+The private, time-driven Apps Script project "chw3021 Support Mail" runs under the approved operator account. Its source and manifest live in `scripts/support-mail/`. Copy the two files to the private project on changes, review the diff and run `installSupportMail` once. A GitHub push does not update that project. Do not publish the script as a web app. It uses the effective user's OAuth grant for Firebase, not a credential in site code. Keep editor access private.
+
+- Every five minutes the job checks the private Firebase mail queues. New tickets generate an operator notification with the batch count and a link to the authenticated inbox.
+- Only an opted-in visitor gets a first-reply notice. It contains a general lookup link, never the lookup code, request, reply text or other recipients. The sender address is visible. Edits do not trigger further email. A provided address is not independently verified.
+- The recipient is stored separately at `hubSupport/mail/recipients`. Client reads are denied. The worker removes the address after sending. Deleting a request clears all corresponding mail records. A message already handed to the sender cannot be recalled.
+- If delivery stalls, inspect Apps Script Executions and Triggers. Pending work is retried when quota returns. The script lock prevents concurrent delivery. Temporary sent markers suppress duplicates on acknowledgement retries. Delivery can still be duplicated after an interruption between mail service acceptance and recording the marker.
+- Run `node scripts/support-mail/test.mjs` for offline delivery tests and the database emulator suite for write and privacy rules. Use only the operator's own address in live tests.

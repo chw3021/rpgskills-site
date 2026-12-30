@@ -4,8 +4,8 @@ import {
   inMemoryPersistence, signInWithPopup, signOut,
 } from 'firebase/auth';
 import {
-  endBefore, get, getDatabase, limitToLast, orderByChild, query, ref, remove,
-  serverTimestamp, set, update,
+  endBefore, get, getDatabase, limitToLast, orderByChild, query, ref,
+  serverTimestamp, update,
 } from 'firebase/database';
 
 const config = {
@@ -35,7 +35,7 @@ export function newCode() {
 }
 
 type RequestData = { project: string; language: string; kind: string; system?: string; message: string };
-export async function submit(id: string, fields: RequestData) {
+export async function submit(id: string, fields: RequestData, notificationEmail = '') {
   ticket(id);
   // Each new ticket must atomically consume one of the 12 server-enforced minute slots.
   const start = crypto.getRandomValues(new Uint8Array(1))[0] % 12;
@@ -44,6 +44,10 @@ export async function submit(id: string, fields: RequestData) {
     try {
       await update(desk, {
         ['tickets/' + id]: { ...fields, slot, createdAt: serverTimestamp() },
+        ['mail/incoming/' + id]: serverTimestamp(),
+        ...(notificationEmail ? {
+          ['mail/recipients/' + id]: { email: notificationEmail, language: fields.language },
+        } : {}),
         ['limits/' + slot]: { receipt: id, at: serverTimestamp() },
       });
       return;
@@ -60,7 +64,15 @@ export async function lookup(id: string): Promise<Entry> {
   if (!snap.exists()) throw new Error('NOT_FOUND');
   return snap.val();
 }
-export const erase = (id: string) => remove(ticket(id));
+export function erase(id: string) {
+  ticket(id);
+  return update(desk, {
+    ['tickets/' + id]: null,
+    ['mail/incoming/' + id]: null,
+    ['mail/replies/' + id]: null,
+    ['mail/recipients/' + id]: null,
+  });
+}
 
 export async function login() {
   const provider = new GoogleAuthProvider();
@@ -84,5 +96,9 @@ export async function inbox(before?: { createdAt: number; id: string }) {
 }
 export async function answer(id: string, text: string) {
   ticket(id);
-  await set(ref(db, 'hubSupport/tickets/' + id + '/reply'), { text: text.trim(), at: serverTimestamp() });
+  const item = await lookup(id);
+  await update(desk, {
+    ['tickets/' + id + '/reply']: { text: text.trim(), at: serverTimestamp() },
+    ...(!item.reply ? { ['mail/replies/' + id]: serverTimestamp() } : {}),
+  });
 }
