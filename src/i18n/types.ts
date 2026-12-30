@@ -248,6 +248,7 @@ export type Translations = {
   };
   nav: {
     home: string;
+    roblox: string;
     groupBackground: string;
     groupDownload: string;
     groupCommunity: string;

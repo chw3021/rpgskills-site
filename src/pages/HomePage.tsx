@@ -15,6 +15,13 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <Link to="/roblox/" className="rb-banner">
+        <img src={import.meta.env.BASE_URL + 'roblox/cover.png'} alt="" width="160" height="90" />
+        <span><strong>{locale === 'ko' ? '로블록스에서 RPGSkills 플레이하기' : 'Play RPGSkills on Roblox'}</strong>
+          {locale === 'ko' ? '전투 영상과 32개 직업을 살펴보고 바로 시작하세요.' : 'Watch gameplay, explore 32 classes and jump in.'}
+        </span>
+        <span aria-hidden="true">→</span>
+      </Link>
       <section className="home-facts">
         <h2>{t.home.factsTitle}</h2>
         <dl className="fact-list">

@@ -72,6 +72,14 @@ function localizedPages(locale: Locale): Omit<PageMeta, 'image'>[] {
       sitemap: true,
     },
     {
+      path: '/roblox/',
+      title: korean ? 'RPGSkills 로블록스 | 플레이와 32개 직업 가이드' : 'RPGSkills on Roblox | Play and explore 32 classes',
+      description: korean
+        ? '로블록스에서 RPGSkills를 플레이하세요. 전투 영상과 32개 직업의 무기와 역할을 살펴보고 첫 사냥부터 탑, 원정, 보스 레이드까지 준비하세요.'
+        : 'Play RPGSkills on Roblox. Watch combat, compare weapons and roles for 32 classes, and plan your first hunt, solo trials and boss raids.',
+      sitemap: true,
+    },
+    {
       path: '/simulator/',
       title: korean ? '스킬 계수와 예상 피해량 계산기 | RPGSkills' : `Skill Coefficient Calculator | ${site.name}`,
       description: t.simulator.pageDescription,
@@ -195,7 +203,7 @@ export function getPageMeta(pathname: string): PageMeta {
   const t = locales[locale];
 
   const page = pages[locale].find((p) => p.path === route);
-  if (page) return { ...page, path, image: OG_IMAGE };
+  if (page) return { ...page, path, image: route === '/roblox/' ? site.siteUrl + '/roblox/cover.png' : OG_IMAGE };
 
   const classMatch = /^\/classes\/([^/]+)\/$/.exec(route);
   const classMeta = classMatch ? classPageMeta(classMatch[1], locale) : null;

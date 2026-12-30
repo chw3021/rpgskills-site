@@ -17,12 +17,12 @@ type LeafKey =
   | 'support';
 
 type NavEntry =
-  | { type: 'link'; to: string; labelKey: 'home'; end?: boolean }
+  | { type: 'link'; to: string; labelKey: 'home' | 'roblox'; end?: boolean }
   | { type: 'group'; labelKey: 'groupBackground' | 'groupDownload' | 'groupCommunity'; items: { to: string; labelKey: LeafKey }[] }
   | { type: 'cta'; to: string; labelKey: 'donate' };
 
 const navStructure: NavEntry[] = [
-  // { type: 'link', to: '/', labelKey: 'home', end: true },
+  { type: 'link', to: '/roblox/', labelKey: 'roblox' },
   {
     type: 'group',
     labelKey: 'groupBackground',

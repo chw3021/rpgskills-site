@@ -1,5 +1,6 @@
 export const site = {
   name: 'RPGSkills',
+  robloxUrl: 'https://www.roblox.com/games/87434375477249/RPGSkills',
   tagline: 'Transform your Minecraft server into an RPG adventure',
   /** Default / recommended Minecraft line (newest first in supportedMcVersions) */
   mcVersion: '26.3',

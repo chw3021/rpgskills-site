@@ -16,6 +16,7 @@ import { GuidePage } from '../pages/GuidePage';
 import { AboutPage } from '../pages/AboutPage';
 import { StoryPage } from '../pages/StoryPage';
 import { SkillsPage } from '../pages/SkillsPage';
+import { RobloxPage } from '../pages/RobloxPage';
 import { SimulatorPage } from '../pages/SimulatorPage';
 import { MonstersPage } from '../pages/MonstersPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
@@ -50,6 +51,7 @@ export function AppRoutes() {
         <Route path="/install" element={<Navigate to="/installation/" replace />} />
         <Route path="/skills" element={<SkillsPage />} />
         <Route path="/monsters" element={<MonstersPage />} />
+        <Route path="/roblox" element={<RobloxPage />} />
         <Route path="/simulator" element={<SimulatorPage />} />
         <Route path="/download" element={<DownloadPage />} />
         {communityRoutes('free', '/community/free')}

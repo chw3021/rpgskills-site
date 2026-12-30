@@ -6,6 +6,7 @@ export const ko: Translations = {
   },
   nav: {
     home: '홈',
+    roblox: '로블록스',
     groupBackground: '배경',
     groupDownload: '다운로드',
     groupCommunity: '커뮤니티',

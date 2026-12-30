@@ -6,6 +6,7 @@ export const en: Translations = {
   },
   nav: {
     home: 'Home',
+    roblox: 'Roblox',
     groupBackground: 'Background',
     groupDownload: 'Download',
     groupCommunity: 'Community',
