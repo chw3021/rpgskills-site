@@ -209,9 +209,9 @@ export const en: Translations = {
     privacyLink: 'Privacy policy',
   },
   skills: {
-    pageTitle: 'Minecraft RPG Skills and Class Skill Trees',
+    pageTitle: 'Minecraft RPG Skills: Controls & Combos for 32 Classes',
     pageDescription:
-      'Explore skill trees for all 32 classes. Find the weapon, controls and proficiency requirements for each attack, combo and ultimate.',
+      'How do you use skills in RPGSkills? Pick your class to see which weapon to equip, what to press, and how to unlock combos and ultimate attacks.',
     intro:
       'Choose a class with /rpg class and spend a point on a basic skill in /rpg skill. Equip the weapon for your class and try the input shown in the skill menu.',
     statsLine: '{skills} skills across {classes} classes are documented on this site.',

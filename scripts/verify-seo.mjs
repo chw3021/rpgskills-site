@@ -116,6 +116,8 @@ for (const lang of ['en', 'ko']) {
 for (const url of expectedSitemap) {
   if (!sitemapUrls.includes(url)) errors.push(`sitemap.xml: missing ${url}`);
 }
+const textMap = await readFile(path.join(distDir, 'sitemap.txt'), 'utf-8');
+if (textMap !== sitemapUrls.join('\n') + '\n') errors.push('sitemap.txt: incorrect URLs');
 if (sitemapUrls.length === 0) errors.push('sitemap.xml: no URLs');
 if (new Set(sitemapUrls).size !== sitemapUrls.length) errors.push('sitemap.xml: duplicate URLs');
 for (const url of sitemapUrls) {

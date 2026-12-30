@@ -3158,3 +3158,13 @@ a.class-badge:hover {
     gap: 0.2rem;
   }
 }
+
+.class-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+}
+.class-shortcuts a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

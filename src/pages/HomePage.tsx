@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Hero } from '../components/home/Hero';
 import { StoryTeaser } from '../components/home/StoryTeaser';
 import { guideLinks, site } from '../config/site';
+import { CLASSES } from '../data/classCatalog';
 import { GUIDES } from '../data/guides';
 import type { GuideKey } from '../i18n/types';
 import { useI18n } from '../i18n/useI18n';
@@ -60,6 +61,21 @@ export function HomePage() {
       <section className="home-champions">
         <h2>{t.home.championsTitle}</h2>
         <p className="home-champions__hint">{t.home.championsHint}</p>
+      </section>
+      <section className="home-guides">
+        <h2>{locale === 'ko' ? '계열별 직업과 스킬 트리' : 'Skill trees for all 32 Minecraft RPG classes'}</h2>
+        <dl className="fact-list">
+          {Array.from(new Set(CLASSES.map(cls => cls.archetype))).map(group => (
+            <div className="fact-list__row" key={group}>
+              <dt>{t.classes.archetypeLabels[group]}</dt>
+              <dd className="class-shortcuts">
+                {CLASSES.filter(cls => cls.archetype === group).map(cls => (
+                  <Link key={cls.id} to={`/classes/${cls.id}/`}>{cls[locale].name}</Link>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
       <section className="home-why">
         <h2>{t.home.whyTitle}</h2>

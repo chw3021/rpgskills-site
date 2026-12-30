@@ -30,10 +30,10 @@ function localizedPages(locale: Locale): Omit<PageMeta, 'image'>[] {
   return [
     {
       path: '/',
-      title: korean ? 'RPGSkills - 마인크래프트 무료 RPG 플러그인과 32개 직업' : 'RPGSkills – Free Minecraft RPG Plugin with 32 Classes',
+      title: korean ? 'RPGSkills - 마인크래프트 무료 RPG 플러그인과 32개 직업' : 'RPGSkills – Free Minecraft RPG Plugin for Paper & Spigot',
       description: korean
         ? '마인크래프트 Paper·Spigot 서버에 32개 직업과 스킬 트리, 커스텀 몬스터, 퀘스트, 보스 레이드와 파티를 추가하는 무료 RPG 플러그인입니다.'
-        : 'RPGSkills is a free Minecraft RPG plugin for Paper and Spigot 26.3, 26.2, and 26.1.2 with 32 classes, skill trees, custom monsters, quests, boss raids, and parties.',
+        : 'Add 32 classes, skill trees, quests and boss raids to your Minecraft server. Download the free plugin for Paper or Spigot and follow the setup guide.',
       sitemap: true,
       jsonLd: {
         '@context': 'https://schema.org',
@@ -53,7 +53,7 @@ function localizedPages(locale: Locale): Omit<PageMeta, 'image'>[] {
     },
     {
       path: '/classes/',
-      title: korean ? '마인크래프트 32개 직업과 무기 조합식 | RPGSkills' : `32 Classes - ${BRAND_SUFFIX}`,
+      title: korean ? '마인크래프트 32개 직업과 무기 조합식 | RPGSkills' : `32 Minecraft RPG Classes: Weapons & Skill Trees | RPGSkills`,
       description: korean
         ? 'RPGSkills 8개 계열과 4개 역할별로 직업을 비교하고 추천 장비, 능력치, 스킬 트리와 무기 조합식을 확인하세요.'
         : 'Browse all 32 RPGSkills classes across 8 archetypes and 4 roles, with recommended gear, stats, skill trees, and custom weapon crafting recipes.',
@@ -173,10 +173,10 @@ function classPageMeta(classId: string, locale: Locale): PageMeta | null {
   const portrait = detail.proficiency.tiers[0]?.portraitFile;
   return {
     path: `${localePrefix(locale)}/classes/${cls.id}/`,
-    title: locale === 'ko' ? `${cls.ko.name} 스킬 트리와 추천 장비 | RPGSkills` : `${cls.en.name} Class - ${BRAND_SUFFIX}`,
+    title: locale === 'ko' ? `${cls.ko.name} 스킬 트리와 추천 장비 | RPGSkills` : `${cls.en.name} Skill Tree, Gear & Controls | RPGSkills`,
     description: locale === 'ko'
       ? `RPGSkills ${cls.ko.name} 공략입니다. ${cls.ko.summary} 추천 장비(${cls.ko.equipment})와 스킬 조작법, 한계 돌파 조건을 확인하세요.`
-      : `${cls.en.name} is a ${archetype} ${role} class in RPGSkills. ${cls.en.summary} Recommended gear: ${cls.en.equipment}. Lore, limit breaks, and the full skill tree.`,
+      : `${cls.en.name} (${archetype}, ${role}): ${cls.en.summary} Gear: ${cls.en.equipment}. Check skill inputs and limit breaks in RPGSkills.`,
     image: portrait ? `${site.siteUrl}/class-icons/${portrait}` : OG_IMAGE,
     sitemap: true,
   };

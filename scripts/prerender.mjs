@@ -62,6 +62,7 @@ async function writeSitemap(filename, urls) {
 
 // Keep the submitted URL stable and allow each language to be diagnosed separately.
 await writeSitemap('sitemap.xml', sitemapUrls);
+await writeFile(path.join(distDir, 'sitemap.txt'), sitemapUrls.join('\n') + '\n', 'utf-8');
 for (const locale of ['en', 'ko']) {
   const urls = pages.filter((page) => page.sitemap && !page.noindex &&
     page.path.startsWith('/ko/') === (locale === 'ko')).map(canonicalUrl);
