@@ -4,7 +4,7 @@ The GitHub Pages hub imports `/rpgskills-site/support-client-v1.js` on demand. T
 
 ## Operating the inbox
 
-Open [the operator page](https://chw3021.github.io/ko/support/admin/) and sign in with an approved Google account. The session lasts only while this page stays open. Load older batches if needed. Replies are visible immediately on the next lookup. There is no email delivery. A new answer replaces the previous answer. After deleting a thread, its message and reply cannot be recovered through the site.
+Open [the operator page](https://chw3021.github.io/ko/support/admin/) and sign in with an approved Google account. The session lasts only while this page stays open. Load older batches if needed. Replies are visible immediately on the next lookup. Guests who enter an email receive a one-time first-reply notice. The notice contains no lookup code. A new answer replaces the previous answer. After deleting a thread, its message and reply cannot be recovered through the site.
 
 Admin access requires a verified Google login and an explicit boolean true at `hubSupport/admins/<Firebase Auth UID>`. Use the Firebase console to review and grant or revoke individual UIDs. First verify the identity and Google provider in Authentication. No site visitor can write this allowlist. Never set read or write permissions on the database root or the whole support subtree.
 
