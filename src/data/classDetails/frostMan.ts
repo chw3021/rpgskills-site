@@ -136,12 +136,12 @@ export const frostManDetail: ClassDetailDef = {
           ko: {
             name: '동상',
             description:
-              '공격력과 서리 저항이 증가합니다. 3회 타격한 적은 2초 경직(대기 5초)에 걸리며, 동상 피해와 둔화에 면역됩니다.',
+              '공격력과 서리 저항이 증가하고 빙결 피해와 둔화에 면역이 됩니다. 3회 타격하면 적이 기본 2.25초간 경직됩니다. 기본 재사용 대기시간은 대상마다 5초입니다.',
           },
           en: {
             name: 'Frostbite',
             description:
-              'Raises damage and frost resistance. Foes hit three times freeze for 2s (5s cooldown); immune to freeze damage and slow.',
+              'Raises damage and frost resistance and grants immunity to freeze damage and slowness. Three hits stun an enemy for 2.25 seconds before proficiency bonuses. The base cooldown is 5 seconds per target.',
           },
         },
       ],
@@ -164,7 +164,7 @@ export const frostManDetail: ClassDetailDef = {
           en: {
             name: 'Chill',
             input: 'After crystal breaks',
-            description: 'Bonus damage to nearby foes after the crystal breaks; longer stun.',
+            description: 'The crystal deals extra damage to nearby enemies when it breaks and stuns them for longer.',
           },
         },
         {
@@ -226,13 +226,13 @@ export const frostManDetail: ClassDetailDef = {
           chainOf: 'crack',
           ko: {
             name: '크레바스',
-            input: '균열 재입력',
-            description: '1초 동안 경직 상태로 만듭니다.',
+            input: '균열 적중 시 자동 적용',
+            description: '균열에 맞은 적을 1.25초간 경직시킵니다.',
           },
           en: {
             name: 'Crevasse',
-            input: 'Use Crack again',
-            description: 'Freezes the target for 1 second.',
+            input: 'On a Crack hit',
+            description: 'Crack stuns enemies it hits for 1.25 seconds.',
           },
         },
         {
@@ -243,13 +243,13 @@ export const frostManDetail: ClassDetailDef = {
           chainOf: 'snowBreeze',
           ko: {
             name: '빙폭',
-            input: '눈바람 재입력',
-            description: '2초 동안 무적 상태가 됩니다.',
+            input: '공중에서 눈바람 재입력',
+            description: '2.25초간 무적 상태가 됩니다.',
           },
           en: {
             name: 'Icefall',
-            input: 'Use Snow Breeze again',
-            description: 'Grants invulnerability for 2 seconds.',
+            input: 'Use Snow Breeze again in midair',
+            description: 'Grants 2.25 seconds of invulnerability.',
           },
         },
         {
@@ -297,13 +297,13 @@ export const frostManDetail: ClassDetailDef = {
           chainOf: 'frozenCrystal',
           ko: {
             name: '대균열',
-            input: '한기 연계 후',
-            description: '균열 범위가 증가합니다.',
+            input: '얼음수정 파괴 시 자동 적용',
+            description: '얼음수정이 깨질 때 공격 범위가 3.5블록에서 4.8블록으로 넓어집니다.',
           },
           en: {
             name: 'Huge Break',
-            input: 'After Chill chain',
-            description: 'Increases crack range.',
+            input: 'When Frozen Crystal breaks',
+            description: 'Increases the range of the crystal burst from 3.5 to 4.8 blocks.',
           },
         },
         {
@@ -365,13 +365,13 @@ export const frostManDetail: ClassDetailDef = {
           chainOf: 'crack',
           ko: {
             name: '복빙',
-            input: '크레바스 재입력',
-            description: '동상 대기 시간을 초기화합니다.',
+            input: '균열 적중 시 자동 적용',
+            description: '균열에 맞은 적의 동상 재사용 대기시간을 초기화합니다.',
           },
           en: {
             name: 'Regelation',
-            input: 'Use Crevasse again',
-            description: 'Resets Frostbite cooldown on hit enemies.',
+            input: 'On a Crack hit',
+            description: 'Resets the Frostbite cooldown on each enemy hit by Crack.',
           },
         },
         {

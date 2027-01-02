@@ -36,13 +36,13 @@ export const medicDetail: ClassDetailDef = {
           element: 'frost',
           ko: {
             name: '치유로켓',
-            input: '점프 + 좌클릭',
-            description: '치유 화살을 발사해 피해를 줍니다.',
+            input: '좌클릭으로 장전 또는 해제, 우클릭으로 발사',
+            description: '쇠뇌에서 치유로켓을 발사합니다. 폭발 범위 안의 자신과 파티원을 회복하고 적에게 피해를 줍니다.',
           },
           en: {
             name: 'Remedying Rocket',
-            input: 'Jump + left-click',
-            description: 'Fires a healing bolt that also deals damage.',
+            input: 'Left-click to load or unload, right-click to fire',
+            description: 'Fires a rocket from your crossbow. The blast heals you and your party and damages nearby enemies.',
           },
           masterLevel: 50,
         },
@@ -85,12 +85,12 @@ export const medicDetail: ClassDetailDef = {
           ko: {
             name: '은신처',
             input: '웅크리기',
-            description: '은신처를 설치합니다.',
+            description: '쇠뇌를 들고 웅크리는 동안 자신과 주변 파티원에게 투명화와 흡수 효과를 부여합니다.',
           },
           en: {
             name: 'Hideout',
             input: 'Sneak',
-            description: 'Deploys a hideout.',
+            description: 'Sneak with a crossbow to grant invisibility and absorption to yourself and nearby party members.',
           },
           masterLevel: 1,
         },
@@ -134,12 +134,12 @@ export const medicDetail: ClassDetailDef = {
           ko: {
             name: '구조',
             description:
-              '파티원이 죽음 직전 피해를 받으면 5초간 빈사 상태가 됩니다. 이동 속도가 오르고 AED로 구조할 수 있습니다.',
+              '피해 감소 후에도 치명적인 공격을 받은 파티원은 5초간 빈사 상태가 됩니다. 이동 속도가 증가한 의궁이 이 시간 안에 자동제세동기로 구조할 수 있습니다.',
           },
           en: {
             name: 'Rescue',
             description:
-              'Party members at death’s door enter a 5s groggy state. You gain speed and can revive them with AED.',
+              'A hit that would still be lethal after damage reduction incapacitates a party member for 5 seconds. You gain speed and can revive them with AED during that time.',
           },
         },
         {
@@ -170,12 +170,12 @@ export const medicDetail: ClassDetailDef = {
           chainOf: 'remedyingRocket',
           ko: {
             name: '진공',
-            input: '치유로켓 재입력',
+            input: '치유로켓 적중 시 자동 적용',
             description: '주변 적을 끌어옵니다.',
           },
           en: {
             name: 'Vacuum',
-            input: 'Use Remedying Rocket again',
+            input: 'On a Remedying Rocket hit',
             description: 'Pulls nearby enemies.',
           },
         },
@@ -221,11 +221,11 @@ export const medicDetail: ClassDetailDef = {
           element: 'frost',
           ko: {
             name: '진통제',
-            description: '주변 파티원의 방어력이 상승합니다.',
+            description: '은신처가 유지되는 동안 자신과 범위 안에 있는 파티원이 받는 피해를 줄입니다.',
           },
           en: {
             name: 'Anodyne',
-            description: 'Raises nearby party armor.',
+            description: 'Hideout reduces incoming damage for you and party members within range.',
           },
         },
         {
@@ -264,11 +264,11 @@ export const medicDetail: ClassDetailDef = {
           element: 'wind',
           ko: {
             name: '후송',
-            description: '빈사 상태의 파티원을 후송합니다.',
+            description: '빈사 상태가 된 파티원을 같은 월드에서 후송을 배운 가장 가까운 의궁에게 이송합니다.',
           },
           en: {
             name: 'Evacuation',
-            description: 'Evacuates groggy party members.',
+            description: 'Evacuates a downed party member to the nearest ArrowMedic with this ability in the same world.',
           },
         },
         {
@@ -295,13 +295,13 @@ export const medicDetail: ClassDetailDef = {
             name: '카드세우스 탑',
             input: '웅크리기 + 숫자키 4 (전투 모드)',
             description:
-              '카드세우스 탑을 설치해 주기적으로 회복과 포만을 제공합니다. 의학 레벨에 따라 간격이 달라집니다.',
+              '탑 근처의 자신과 파티원에게 주기적으로 회복과 포만을 제공합니다. 의학 레벨이 높을수록 회복 간격이 짧아집니다.',
           },
           en: {
             name: 'Caduceus Tower',
             input: 'Sneak + hotkey 4 (combat mode)',
             description:
-              'Deploys a Caduceus tower that pulses heal and saturation. Interval depends on Medicine level.',
+              'Heals and feeds you and party members near the tower. Higher Medicine levels shorten the interval.',
           },
         },
       ],
@@ -397,13 +397,13 @@ export const medicDetail: ClassDetailDef = {
             name: '환자운반',
             input: '파티원: 웅크리기 + 우클릭(맨손)',
             description:
-              '파티원이 당신에게 웅크리기+우클릭으로 달라붙으면 운반합니다. 파티원은 은신 상태가 됩니다.',
+              '파티원이 맨손으로 웅크린 채 의궁을 우클릭하면 은신 상태로 탑승합니다. 탑승자가 클릭하거나 파티가 해산되면 내립니다.',
           },
           en: {
             name: 'Stretcher',
             input: 'Party: sneak + right-click (bare hand)',
             description:
-              'Party members sneak+right-click you to be carried invisibly until you click to release.',
+              'A party member can sneak and right-click you with an empty hand to ride invisibly. The passenger can click to dismount. Disbanding the party also ends the ride.',
           },
         },
         {

@@ -295,12 +295,12 @@ export const illusionistDetail: ClassDetailDef = {
           ko: {
             name: '세뇌',
             input: '같은 스킬 재입력',
-            description: '왜곡 연계 세뇌 공격입니다.',
+            description: '뒤섞기 후 다시 입력하면 주변 적에게 피해와 멀미를 줍니다. 몬스터가 둘 이상 남으면 서로를 공격 대상으로 삼습니다.',
           },
           en: {
             name: 'Mind Control',
             input: 'Use the same skill again',
-            description: 'Mind-control follow-up to Distortion.',
+            description: 'Repeat the input after Shuffle to damage nearby enemies and inflict nausea. If two or more mobs survive, they target each other.',
           },
         },
         {

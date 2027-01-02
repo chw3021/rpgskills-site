@@ -17,6 +17,41 @@ export type UpdateEntry = {
  */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'v1.0.27',
+    date: '2027-01-02',
+    releaseTag: 'v1.0.27',
+    en: {
+      title: 'RPGSkills v1.0.27 — Skill chains, raid mechanics and knockback',
+      summary: 'Fixes combat and raid issues on Minecraft 26.3, 26.2 and 26.1.2. Each version has its own server JAR.',
+      highlights: [
+        'The final Wither trial now starts at low health. You can free imprisoned teammates and collect lights together. Several other bosses now give clearer signals and reset their trials correctly.',
+        'Raid arrows and the Elder Guardian inhibitor respect party membership. Regional bosses grant rewards once.',
+        'Nobility tridents return safely. Tamer pets avoid party members, the ArrowMedic tower heals around its location, and Boxer recovery ends when combat stops.',
+        'Untrained attacks stay locked. Nearby allies no longer interrupt area attacks. Hideout protects continuously and Rescue gives you five seconds to revive a teammate.',
+        'Sapper carts and Musician fireworks no longer damage allies. Engineer turrets stop firing when their owner leaves combat.',
+        'Stretcher unlocks at proficiency tier 2. Passengers can click to dismount outside combat. A previous timer can no longer end a new untargetable phase early.',
+        'Disconnecting during Astral Projection, Execute, Soul Divider or Overcome no longer leaves you in spectator mode. Overcome also returns you from the sky.',
+        'Witch Doctor Incantation restores transformed mobs. Harvest souls reach the caster, and fatal Harvest hits can raise zombies.',
+        'Fixed knockback differences across server versions and updated the English and Korean skill controls.',
+      ],
+    },
+    ko: {
+      title: 'RPGSkills v1.0.27 — 연계기·레이드·넉백 수정',
+      summary: '마인크래프트 26.3, 26.2, 26.1.2에서 전투와 레이드 중 발생하던 오류를 수정했습니다. 서버 버전에 맞는 JAR 한 개를 설치하세요.',
+      highlights: [
+        '위더의 체력이 낮아지면 마지막 시련이 시작됩니다. 갇힌 동료를 구하고 파티가 함께 빛을 모을 수 있습니다. 다른 보스의 공격 예고와 시련 재도전도 수정했습니다.',
+        '레이드 화살과 엘더가디언 억제기는 참가 파티를 구분합니다. 지역 보스 보상은 한 번만 지급합니다.',
+        '귀족의 삼지창 회수와 조련사 소환수의 아군 판정을 수정했습니다. 의궁의 탑은 설치 위치 주변을 회복시키고, 권사의 심호흡은 전투 종료 시 끝납니다.',
+        '배우지 않은 공격 기술이 발동하거나 파티원 때문에 범위 공격이 멈추는 문제를 수정했습니다. 의궁의 은신처는 방어 효과를 유지하며 구조 가능 시간은 5초입니다.',
+        '공병의 돌격 수레와 예술가의 폭죽이 아군에게 피해를 주던 문제를 수정했습니다. 공학자의 설치물은 전투 종료 시 사라집니다.',
+        '환자운반은 숙련도 2단계에서 열리고, 탑승자는 전투 모드 밖에서도 클릭해 내릴 수 있습니다. 이전 단계의 만료 예약이 다음 피격 불가 단계를 일찍 끝내던 문제도 수정했습니다.',
+        '부두술사의 유체이탈, 사냥꾼의 집행, 무기공의 영혼절단기, 위더리스트의 극복 도중 접속을 종료해도 관전 모드에 남지 않습니다. 극복으로 공중에 뜬 캐릭터도 원래 위치로 돌아옵니다.',
+        '주술로 변한 몹이 정상 복구되고, 수확한 영혼이 시전자에게 도착하지 않던 문제를 수정했습니다. 수확으로 즉시 처치한 적도 좀비로 소환됩니다.',
+        '서버 버전에 따른 넉백 차이를 수정하고 한국어와 영어 스킬 설명을 게임 안의 조작에 맞췄습니다.',
+      ],
+    },
+  },
+  {
     id: 'v1.0.26',
     date: '2027-01-02',
     releaseTag: 'v1.0.26',

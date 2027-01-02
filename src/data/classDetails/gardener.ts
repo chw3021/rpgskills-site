@@ -58,16 +58,16 @@ export const gardenerDetail: ClassDetailDef = {
             description:
               '대상 지점에 작은 씨앗을 심습니다. 즉시 폭발하지 않으며, 다른 정원사 스킬 사용 시 성장해 완전히 자라면 폭발합니다.',
             extra: [
-              '씨앗폭탄·숙성 폭발 사용 시에는 성장하지 않습니다.',
+              '기본 최대 성장은 7단계, 폭발 반경은 3.8블록입니다.',
             ],
           },
           en: {
             name: 'Seed Bomb',
             input: 'Shovel + not sneaking + swap hands',
             description:
-              'Plants a small seed at the target. It does not explode immediately; other gardener skills make it grow until fully ripe, then it detonates.',
+              'Plants a seed at the target. Cast other gardener skills nearby to grow the seed until it explodes.',
             extra: [
-              'Seed Bomb and Ripe Detonation do not count as growth triggers.',
+              'The base seed grows through 7 stages and has a blast radius of 3.8 blocks.',
             ],
           },
           masterLevel: 50,
@@ -98,12 +98,12 @@ export const gardenerDetail: ClassDetailDef = {
           guiColumn: 3,
           ko: {
             name: '가시밭',
-            input: '삽 + 비웅크리기 + 좌클릭',
+            input: '삽 + 웅크리기 + 좌클릭',
             description: '주력 공격기. 가시가 솟구치며 적에게 연속 타격을 가합니다.',
           },
           en: {
             name: 'Thorn Field',
-            input: 'Shovel + not sneaking + left-click',
+            input: 'Shovel + sneak + left-click',
             description: 'Main attack skill. Thorns erupt in repeated hits.',
           },
           masterLevel: 50,
@@ -132,13 +132,13 @@ export const gardenerDetail: ClassDetailDef = {
           guiColumn: 5,
           ko: {
             name: '꽃소환',
-            input: '삽 + 비웅크리기 + 점프 + 좌클릭',
+            input: '삽 + 비웅크리기 + 좌클릭',
             description:
               '다양한 꽃 정원을 소환합니다. 정원이 유지되는 동안 주변 적에게 피해와 제압을 반복합니다.',
           },
           en: {
             name: 'Flower Garden',
-            input: 'Shovel + not sneaking + jump + left-click',
+            input: 'Shovel + not sneaking + left-click',
             description:
               'Summons a flower garden that repeatedly damages and suppresses nearby foes while it lasts.',
           },
@@ -189,20 +189,16 @@ export const gardenerDetail: ClassDetailDef = {
           id: 'seedBurst',
           icon: 'storm',
           element: 'earth',
-          followUp: true,
+          passive: true,
           guiColumn: 1,
           chainOf: 'seedBomb',
           ko: {
-            name: '숙성 폭발',
-            input: '씨앗폭탄 후 손 바꾸기',
-            description:
-              '활성 씨앗이 있으면 즉시 만렙 성장 후 폭발합니다. 없으면 대상 지점에 연쇄 폭발을 일으킵니다.',
+            name: '씨앗 숙련 I',
+            description: '씨앗폭탄을 자동으로 강화합니다. 최대 성장 8단계, 폭발 반경 4.2블록, 기본 피해의 1.25배로 증가하며 씨앗이 더 오래 유지됩니다.',
           },
           en: {
-            name: 'Ripe Detonation',
-            input: 'Swap hands again after Seed Bomb',
-            description:
-              'If a seed is active, instantly ripens and detonates it. Otherwise, triggers chain explosions at the target.',
+            name: 'Seed Mastery I',
+            description: 'Automatically enhances Seed Bomb. The seed lasts longer, grows through 8 stages and explodes in a 4.2-block radius for 1.25× base damage.',
           },
         },
         {
@@ -232,12 +228,12 @@ export const gardenerDetail: ClassDetailDef = {
           chainOf: 'thornField',
           ko: {
             name: '가시 솟구침',
-            input: '가시밭 후 좌클릭',
+            input: '가시밭 후 웅크리기 + 좌클릭',
             description: '가시가 연속으로 솟구치며 넓은 범위를 공격합니다.',
           },
           en: {
             name: 'Thorn Eruption',
-            input: 'Left-click again after Thorn Field',
+            input: 'Sneak and left-click again after Thorn Field',
             description: 'Thorns erupt in waves across a wider area.',
           },
         },
@@ -268,12 +264,12 @@ export const gardenerDetail: ClassDetailDef = {
           chainOf: 'plantGuard',
           ko: {
             name: '꽃가루 폭풍',
-            input: '꽃소환 후 점프 + 좌클릭',
+            input: '꽃소환 후 비웅크리기 + 좌클릭',
             description: '대상 지점에 꽃 정원을 펼치고 꽃가루 폭발로 연속 타격합니다.',
           },
           en: {
             name: 'Pollen Gale',
-            input: 'Jump + left-click after Flower Garden',
+            input: 'Left-click again after Flower Garden without sneaking',
             description: 'Deploys a flower garden at the target and bursts it with pollen hits.',
           },
         },
@@ -343,18 +339,16 @@ export const gardenerDetail: ClassDetailDef = {
           id: 'seedBurstII',
           icon: 'storm',
           element: 'earth',
-          followUp: true,
+          passive: true,
           guiColumn: 1,
           chainOf: 'seedBurst',
           ko: {
-            name: '씨앗 우박',
-            input: '씨앗폭탄 연계(숙련2)',
-            description: '만렙 즉시 폭발 또는 더 넓은 연쇄 폭발과 추가 폭발을 일으킵니다.',
+            name: '씨앗 숙련 II',
+            description: '씨앗폭탄을 자동으로 강화합니다. 최대 성장 9단계, 폭발 반경 4.8블록, 기본 피해의 1.45배로 증가하며 씨앗이 더 오래 유지됩니다.',
           },
           en: {
-            name: 'Seed Hail',
-            input: 'Seed Bomb follow-up (proficiency 2)',
-            description: 'Instant max detonation or wider chain blasts plus a bonus burst at the target.',
+            name: 'Seed Mastery II',
+            description: 'Automatically enhances Seed Bomb. The seed lasts longer, grows through 9 stages and explodes in a 4.8-block radius for 1.45× base damage.',
           },
         },
         {
@@ -384,12 +378,12 @@ export const gardenerDetail: ClassDetailDef = {
           chainOf: 'thornBurst',
           ko: {
             name: '가시 난무',
-            input: '가시밭 연계(숙련2)',
+            input: '가시 솟구침 후 웅크리기 + 좌클릭',
             description: '가시가 더 빠르고 넓게 솟구치며 연속 타격합니다.',
           },
           en: {
             name: 'Thorn Flurry',
-            input: 'Thorn Field follow-up (proficiency 2)',
+            input: 'Sneak and left-click a third time',
             description: 'Thorns erupt faster across a wider area in repeated hits.',
           },
         },

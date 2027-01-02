@@ -173,12 +173,12 @@ export const witheristDetail: ClassDetailDef = {
           chainOf: 'reapingHook',
           ko: {
             name: '흡수의 갈고리',
-            input: '어둠의 갈고리 재입력',
+            input: '어둠의 갈고리 적중 시 자동 적용',
             description: '주변 적들도 끌어옵니다.',
           },
           en: {
             name: 'Absorbing Hook',
-            input: 'Use Reaping Hook again',
+            input: 'On a Reaping Hook hit',
             description: 'Pulls nearby enemies as well.',
           },
         },
@@ -190,12 +190,12 @@ export const witheristDetail: ClassDetailDef = {
           chainOf: 'witherScythe',
           ko: {
             name: '휩쓸기',
-            input: '구속의 낫 재입력',
+            input: '구속의 낫 적중 시 자동 적용',
             description: '낫 범위가 증가합니다.',
           },
           en: {
             name: 'Sweeping',
-            input: 'Use Wither Scythe again',
+            input: 'On a Wither Scythe hit',
             description: 'Increases scythe range.',
           },
         },
@@ -224,12 +224,12 @@ export const witheristDetail: ClassDetailDef = {
           chainOf: 'hover',
           ko: {
             name: '부유술',
-            input: '부유 재입력',
+            input: '부유 사용 시 자동 적용',
             description: '부유 지속 시간이 두 배로 증가합니다.',
           },
           en: {
             name: 'Enhanced Hover',
-            input: 'Use Hover again',
+            input: 'When you use Hover',
             description: 'Doubles hover duration.',
           },
         },
@@ -273,12 +273,12 @@ export const witheristDetail: ClassDetailDef = {
           ko: {
             name: '극복',
             input: '웅크리기 + 숫자키 4 (전투 모드)',
-            description: '위더의 저주를 눌러 광역 피해를 줍니다.',
+            description: '주변의 적을 묶고 하늘로 올라갔다가 원래 위치로 돌아와 범위 피해를 줍니다.',
           },
           en: {
             name: 'Overcome',
             input: 'Sneak + hotkey 4 (combat mode)',
-            description: 'Suppresses the Wither curse for heavy area damage.',
+            description: 'Hold nearby enemies in place, rise into the sky and return to your starting point to deal area damage.',
           },
         },
       ],
@@ -329,13 +329,13 @@ export const witheristDetail: ClassDetailDef = {
           chainOf: 'hover',
           ko: {
             name: '위더 방벽',
-            input: '부유술 재입력',
-            description: '사용 시 2초 동안 무적 상태가 됩니다.',
+            input: '부유 사용 시 자동 적용',
+            description: '부유를 사용하면 2초간 무적 상태가 됩니다.',
           },
           en: {
             name: 'Wither Barrier',
-            input: 'Use Enhanced Hover again',
-            description: 'Grants 2 seconds of invulnerability when used.',
+            input: 'When you use Hover',
+            description: 'Hover grants 2 seconds of invulnerability.',
           },
         },
         {

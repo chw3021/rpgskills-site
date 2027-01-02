@@ -243,11 +243,11 @@ export const oceanKnightDetail: ClassDetailDef = {
           passive: true,
           ko: {
             name: '해상 전투술',
-            description: '공격력·방어력이 증가합니다. 방패를 든 동안 받는 피해가 90% 감소합니다.',
+            description: '공격력이 증가합니다. 기본 설정에서 받는 피해가 55% 감소하며 방패로 막는 동안에는 남은 피해가 90% 더 감소합니다.',
           },
           en: {
             name: 'Aqua Combat',
-            description: 'More damage and armor; 90% damage reduction while blocking with shield.',
+            description: 'Increases damage. With default settings, you take 55% less damage. Blocking with a shield reduces the remaining damage by another 90%.',
           },
         },
         {

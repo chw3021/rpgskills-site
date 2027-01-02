@@ -279,12 +279,12 @@ export const boxerDetail: ClassDetailDef = {
           ko: {
             name: '촌경',
             input: '같은 스킬 재입력',
-            description: '강력한 촌경 일격.',
+            description: '질풍쇄도 후 다시 우클릭하면 발동합니다. 피해량은 붕권 레벨에 비례합니다.',
           },
           en: {
             name: 'One-Inch Punch',
             input: 'Use the same skill again',
-            description: 'A devastating inch punch.',
+            description: 'Right-click again after Jab Rush to deliver a powerful punch. Damage scales with your Straight level.',
           },
         },
         {

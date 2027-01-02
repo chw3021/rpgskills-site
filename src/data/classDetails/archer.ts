@@ -7,21 +7,21 @@ export const archerDetail: ClassDetailDef = {
     expLimit1: 29_315,
     expLimit2: 155_015,
     tiers: [
-      { tier: 0, portraitFile: 'archer.png', en: { title: 'Hunter' }, ko: { title: '사냥꾼' } },
-      { tier: 1, portraitFile: 'archer-limit1.png', en: { title: 'Jaeger' }, ko: { title: '사냥귀' } },
-      { tier: 2, portraitFile: 'archer-limit2.png', en: { title: 'Executor' }, ko: { title: '집행자' } },
+      { tier: 0, portraitFile: 'archer.png', en: { title: 'Archer' }, ko: { title: '궁수' } },
+      { tier: 1, portraitFile: 'archer-limit1.png', en: { title: 'Combatant' }, ko: { title: '궁장' } },
+      { tier: 2, portraitFile: 'archer-limit2.png', en: { title: 'Legendary' }, ko: { title: '명궁' } },
     ],
   },
   story: {
     ko: [
       '멀리서 적을 꿰뚫는 궁수입니다. 화살 한 자루가 바람을 가르며 날아가는 궤적을 읽는 법을 오래도록 연마했습니다.',
       '전장에서는 이동과 사격이 하나의 호흡이 됩니다. 화살을 뿌리고, 당기고, 다시 쏘는 리듬 속에서 궁술은 점점 빠르고 정확해집니다.',
-      '숙련도가 쌓이면 이름은 사냥귀, 집행자로 바뀌지만 본질은 같습니다. 어디에 있든 화살로 전장을 지배하는 자입니다.',
+      '숙련도가 쌓이면 이름은 궁장, 명궁으로 바뀌지만 본질은 같습니다. 어디에 있든 화살로 전장을 지배하는 자입니다.',
     ],
     en: [
       'An archer who pierces foes from afar. They spent years learning to read the arc of every arrow as it cuts the wind.',
       'On the battlefield, movement and shooting share one breath. Spreading, drawing, and firing again—the rhythm grows faster and more precise.',
-      'As proficiency rises, titles may change to Jaeger and Executor, but the essence stays the same: to rule the fight with arrows from any distance.',
+      'As proficiency rises, titles may change to Combatant and Legendary, but the essence stays the same: to rule the fight with arrows from any distance.',
     ],
   },
   skillSections: [

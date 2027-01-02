@@ -284,7 +284,7 @@ export const en: Translations = {
     pageDescription:
       'Pick a class and skill level to calculate skill coefficients and estimated damage from the default plugin settings.',
     intro:
-      'RPGSkills v1.0.26 — Calculate the default skill coefficients the plugin uses at each level. Server owners can override any of them under the same key in the SkillCoefficients section of config.yml.',
+      'RPGSkills v1.0.27 — Calculate the default skill coefficients the plugin uses at each level. Server owners can override any of them under the same key in the SkillCoefficients section of config.yml.',
     disclaimer:
       'Estimated damage is a reference value computed as attack damage (D) × coefficient and is only shown for scaled damage coefficients. Actual damage formulas differ per skill, and element, enchantment, and monster modifiers are applied on top.',
     classLabel: 'Class',

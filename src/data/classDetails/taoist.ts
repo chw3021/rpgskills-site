@@ -15,12 +15,12 @@ export const taoistDetail: ClassDetailDef = {
   },
   story: {
     ko: [
-      '너클과 부적·양음 기운으로 아군을 돕는 도사입니다. 잠해소비·연상·기공권·증폭·부적·공중제비로 전장을 다루고, 기운으로 파티 버프를, 내공으로 공격력을 키웁니다.',
+      '너클과 부적·양음 기운으로 아군을 돕는 도사입니다. 잠해소비·연상·기공권·증폭·부적·공중제비로 전장을 다루고, 웅크린 채 휠을 돌려 기운을 켠 뒤 연계를 시작하세요. 기운으로 파티 버프를, 내공으로 공격력을 키웁니다.',
       '선인은 기폭발·기공참·평온·속박진·순보 연계와 명상으로 공중에서 가부좌 명상하며 녹색 기운을 일으킵니다.',
       '신선은 승천·기공장·만트라·기공파로 기공을 완성하고, 음양팔괘진을 바닥에 펼쳐 초월의 경지를 보여 줍니다.',
     ],
     en: [
-      'A taoist who supports with knuckles, talismans, and yin–yang aura. Combust Inside, Imagery, Wave, Amplify, Charm, and Flip control the field; Aura buffs the party while Vibe raises damage.',
+      'A taoist who supports with knuckles, talismans, and yin–yang aura. Combust Inside, Imagery, Wave, Amplify, Charm, and Flip control the field; Sneak and scroll to activate Aura before chaining skills. Aura buffs the party while Vibe raises damage.',
       'The Xian chains blast, charm slash, serenity, binding formation, and shunpo, then meditates in lotus pose with rippling green qi.',
       'The Numen masters ascension, spirit storm, mantra, and energy blast before summoning the Eight Trigrams Formation from the air.',
     ],

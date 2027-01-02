@@ -118,12 +118,12 @@ export const witchDoctorDetail: ClassDetailDef = {
           ko: {
             name: '유체이탈',
             input: '손 바꾸기 (웅크리기로 종료)',
-            description: '유체이탈 상태가 됩니다.',
+            description: '잠시 시선 방향으로 이동합니다. 웅크리거나 효과가 끝나면 원래 게임 모드로 돌아옵니다.',
           },
           en: {
             name: 'Astral Projection',
             input: 'Swap hands (sneak to end early)',
-            description: 'Enters astral projection.',
+            description: 'Briefly travel in the direction you look. Sneak or wait for the effect to end to return to your previous game mode.',
           },
           masterLevel: 1,
         },
@@ -134,12 +134,12 @@ export const witchDoctorDetail: ClassDetailDef = {
           ko: {
             name: '주술',
             input: '우클릭 + 웅크리기',
-            description: '주술을 사용합니다.',
+            description: '주변 적 몹을 3초 동안 닭으로 바꿉니다. 주술이 끝나면 닭이 잃은 체력을 기본 피해로 삼아 원래 몹을 공격합니다. 적 플레이어는 이동이 제한됩니다.',
           },
           en: {
             name: 'Incantation',
             input: 'Right-click + sneak',
-            description: 'Casts incantation.',
+            description: 'Turn nearby enemy mobs into chickens for 3 seconds. When the spell ends, each original mob takes an attack with base damage equal to the health its chicken lost. Enemy players are held in place.',
           },
           masterLevel: 1,
         },
@@ -282,12 +282,12 @@ export const witchDoctorDetail: ClassDetailDef = {
           ko: {
             name: '삶의순환',
             description:
-              '공격력이 증가합니다. 수확에 영향받은 적이 죽으면 좀비로 변합니다(12초, 최대 6마리). 능력치는 렉바 레벨에 비례.',
+              '공격력이 증가합니다. 수확으로 처치하거나 수확 표식이 남아 있는 5초 안에 죽은 적은 최대 12초간 좀비로 소환됩니다. 최대 6마리까지 유지되며 능력치는 렉바 레벨에 비례합니다.',
           },
           en: {
             name: 'Circle of Life',
             description:
-              'More damage. Harvest-marked enemies rise as zombies for 12s (max 6). Stats scale with Legba.',
+              'Deal more damage. Enemies killed by Harvest or within its 5-second mark rise as zombies for up to 12 seconds. Keep up to 6 zombies at a time. Their stats scale with Legba.',
           },
         },
         {
@@ -423,13 +423,13 @@ export const witchDoctorDetail: ClassDetailDef = {
             name: '영원의 마법진',
             input: '웅크리기 + 숫자키 5 (전투 모드)',
             description:
-              '마법진을 펼쳐 파티에 힘·재생, 적에 약함·둔화를 주고 죽음의 기사를 소환합니다. 15초 후 누적 피해에 비례해 폭발합니다.',
+              '주변 파티원에게 힘과 재생을, 적에게 약함과 둔화를 줍니다. 마법진 안에서 좀비 대신 죽음의 기사가 소환됩니다. 15초 뒤 마법진 안에서 자신과 파티원이 가한 누적 피해에 비례해 폭발합니다.',
           },
           en: {
             name: 'Eternal Magic Circle',
             input: 'Sneak + hotkey 5 (combat mode)',
             description:
-              'Magic circle buffs party, debuffs foes, summons a death knight, then explodes after 15s scaling with damage dealt on it.',
+              'Grants Strength and Regeneration to nearby party members and weakens and slows enemies. Death knights replace zombies summoned inside the circle. After 15 seconds the circle explodes based on damage dealt inside it by you and your party.',
           },
         },
       ],

@@ -273,7 +273,7 @@ export const ko: Translations = {
     pageTitle: '스킬 계수 계산기',
     pageDescription: '직업과 스킬 레벨을 고르면 플러그인 기본 설정 기준의 스킬 계수와 예상 피해를 계산합니다.',
     intro:
-      'RPGSkills v1.0.26의 기본 스킬 계수를 레벨별로 계산합니다. 서버 config.yml의 SkillCoefficients 항목에서 같은 키로 값을 바꿀 수 있습니다.',
+      'RPGSkills v1.0.27의 기본 스킬 계수를 레벨별로 계산합니다. 서버 config.yml의 SkillCoefficients 항목에서 같은 키로 값을 바꿀 수 있습니다.',
     disclaimer:
       '예상 피해는 "공격력(D) × 계수"로 계산한 참고값이며 피해 유형의 scaled 계수에만 표시됩니다. 실제 피해는 스킬마다 공식이 다르고 속성·인챈트·몬스터 보정이 더해집니다.',
     classLabel: '직업',

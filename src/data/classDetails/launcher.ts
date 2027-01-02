@@ -155,12 +155,12 @@ export const launcherDetail: ClassDetailDef = {
           followUp: true,
           ko: {
             name: '운석',
-            input: '같은 스킬 재입력',
+            input: '거대화살 후 공중에서 손 바꾸기',
             description: '운석을 소환합니다.',
           },
           en: {
             name: 'Meteor',
-            input: 'Use the same skill again',
+            input: 'Swap hands in midair after Giant Arrow',
             description: 'Calls a meteor.',
           },
         },
@@ -257,12 +257,12 @@ export const launcherDetail: ClassDetailDef = {
           followUp: true,
           ko: {
             name: '성운',
-            input: '같은 스킬 재입력',
+            input: '운석 후 공중에서 손 바꾸기',
             description: '성운을 소환합니다.',
           },
           en: {
             name: 'Nebula',
-            input: 'Use the same skill again',
+            input: 'Swap hands in midair after Meteor',
             description: 'Summons a nebula.',
           },
         },

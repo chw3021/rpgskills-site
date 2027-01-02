@@ -17,12 +17,12 @@ export const forgerDetail: ClassDetailDef = {
     ko: [
       '곡괭이를 매개로 화기를 바꿔 쓰는 최첨단 무기공입니다. TNT발사기·전자기관단총·천둥포·점착미사일·기관총으로 원거리 화력을 쏟아냅니다.',
       '개발로 공격력과 기관총 재장전이 빨라집니다. 충격파·과열로 연사와 순간 제압을 노립니다.',
-      '장인은 용의숨결발사기로 드래곤 브레스를 쏟고, 창조자는 영혼절단기로 위성 광선과 전 무기 총포격을 펼칩니다. 대지와 번개로 전장을 연구소처럼 지배합니다.',
+      '장인은 용의숨결발사기로 드래곤 브레스를 쏟고, 창조자는 영혼절단기로 지정한 지점에 위성 광선을 발사합니다. 대지와 번개로 전장을 연구소처럼 지배합니다.',
     ],
     en: [
       'A high-tech gunsmith who swaps firearms through the pickaxe. TNT launchers, rail SMGs, lightning cannons, sticky missiles, and machine guns pour ranged fire onto the field.',
       'Development raises damage and shortens machine-gun reloads. Shockwaves and overheat ramp burst and stun pressure.',
-      'Artificer wields the dragon-breath launcher; Creator calls Soul Divider—orbital beams plus every weapon in a full barrage. Earth and lightning turn the battlefield into a lab of destruction.',
+      'Artificer wields the dragon-breath launcher; Creator uses Soul Divider to call down an orbital beam. Earth and lightning turn the battlefield into a lab of destruction.',
     ],
   },
   skillSections: [
@@ -338,13 +338,13 @@ export const forgerDetail: ClassDetailDef = {
             name: '영혼절단기',
             input: '웅크리기 + 숫자키 5',
             description:
-              '인공위성 광선을 하늘에서 호출하고 보유 무기를 총동원해 포격합니다.',
+              '조준 중 클릭하면 즉시 위치를 확정합니다. 시간이 지나면 자동으로 위치가 확정되며, 해당 범위의 적을 광선으로 50회 공격합니다.',
           },
           en: {
             name: 'Soul Divider',
             input: 'Sneak + hotkey 5',
             description:
-              'Calls an orbital satellite beam from the sky while firing every weapon in a full bombardment.',
+              'Click while aiming to lock the target area early. If you wait, the beam locks automatically. It strikes enemies in the area 50 times.',
           },
         },
       ],

@@ -138,13 +138,13 @@ export const sapperDetail: ClassDetailDef = {
             name: '전술철수',
             input: '좌클릭',
             description:
-              '설치한 공성물을 폭파·철거하고 주변에 피해를 준 뒤 전방으로 도약합니다. 궁극기 소환물은 제외됩니다. 숙련도에 따라 폭발이 강해지며, 숙련 2에서는 설치물이 본인 위치로 순간이동한 뒤 폭발합니다.',
+              '스킬 포인트 없이 사용하는 기본 기술입니다. 설치한 공성물을 폭파·철거하고 주변에 피해를 준 뒤 전방으로 도약합니다. 궁극기 소환물은 제외됩니다. 숙련도에 따라 폭발이 강해지며, 숙련 2에서는 설치물이 본인 위치로 순간이동한 뒤 폭발합니다.',
           },
           en: {
             name: 'Tactical Withdrawal',
             input: 'Left-click',
             description:
-              'Detonates each deployable once, damages nearby foes, then leaps forward. Ultimate summons are excluded. Proficiency raises blast power; at proficiency 2, structures teleport to you before detonating.',
+              'Available without spending skill points. Detonates each deployable once, damages nearby foes, then leaps forward. Ultimate summons are excluded. Proficiency raises blast power; at proficiency 2, structures teleport to you before detonating.',
           },
           masterLevel: 1,
         },

@@ -96,8 +96,8 @@ export const sniperDetail: ClassDetailDef = {
           id: 'camouflage',
           icon: 'stealth',
           element: 'wind',
-          ko: { name: '은폐', input: '웅크리기', description: '웅크려 은폐합니다.' },
-          en: { name: 'Camouflage', input: 'Sneak', description: 'Camouflages while sneaking.' },
+          ko: { name: '은폐', input: '웅크리기', description: '쇠뇌를 들고 웅크리는 동안 투명화와 야간 투시를 얻고 이동 속도가 낮아집니다.' },
+          en: { name: 'Camouflage', input: 'Sneak', description: 'Sneak with a crossbow to gain invisibility and night vision at the cost of movement speed.' },
           masterLevel: 1,
         },
         {

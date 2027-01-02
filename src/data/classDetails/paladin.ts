@@ -16,12 +16,12 @@ export const paladinDetail: ClassDetailDef = {
   story: {
     ko: [
       '도끼와 방패로 아군을 지키는 성기사입니다. 진압·결박·심판·징벌·격려·기도로 전열을 다지고, 보호로 거대 방패를 들며 신앙으로 공격력과 번개 저항을 키웁니다.',
-      '수호자는 신격·광명·성수·축복 등 연계를 갖추고, 수호 패시브로 방어력이 오릅니다. 최후의 심판으로 심판의 번개를 내립니다.',
+      '수호자는 신격·광명·성수·축복 등 연계를 갖추고, 수호를 배우면 거대 방패로 정면 공격을 막습니다. 최후의 심판으로 심판의 번개를 내립니다.',
       '구원자는 그리폰을 타고 성역·응징·운명으로 전장을 구원하며, 참회로 끝을 맺습니다.',
     ],
     en: [
       'A paladin who guards allies with axe and shield. Thrust, restraint, judgement, punish, encourage, and pray hold the line; Ward raises a giant shield while Faith raises damage and lightning resistance.',
-      'The Tutelar chains holy smash, illumination, asperges, and bless while Tutelary raises offense and armor. Final Judgement calls lightning from above.',
+      'The Tutelar chains holy smash, illumination, asperges and bless. Tutelary lets the giant shield block frontal attacks. Final Judgement calls lightning from above.',
       'The Saviour rides the griffon, masters sanctuary and penance, and redeems the field with salvific light.',
     ],
   },
@@ -119,12 +119,12 @@ export const paladinDetail: ClassDetailDef = {
           ko: {
             name: '기도',
             input: '손 바꾸기 + 웅크리기',
-            description: '기도로 성스러운 효과를 냅니다.',
+            description: '자신과 주변 파티원의 체력을 회복하고 해로운 효과를 제거합니다.',
           },
           en: {
             name: 'Pray',
             input: 'Swap hands + sneak',
-            description: 'Prayer with holy effects.',
+            description: 'Heals you and nearby party members and removes harmful effects.',
           },
           masterLevel: 10,
         },
@@ -136,12 +136,12 @@ export const paladinDetail: ClassDetailDef = {
           ko: {
             name: '보호',
             description:
-              '방패를 들면 거대 방패를 소환합니다. 전방 피해를 모두 막고, 막기 중 파티가 받는 피해를 절반 감소시킵니다.',
+              '도끼나 철퇴와 방패를 들고 막으면 거대 방패가 전방 투사체를 막습니다. 막는 동안 자신과 같은 월드의 파티원이 받는 공격 피해가 절반으로 줄어듭니다. 효과는 중복되지 않습니다.',
           },
           en: {
             name: 'Ward',
             description:
-              'Raising a shield summons a giant shield. Blocks all frontal damage; while blocking, party damage taken is halved.',
+              'Block with an axe or mace and a shield to intercept incoming projectiles. While blocking, you and party members in the same world take half damage from attacks. This effect does not stack.',
           },
         },
         {
@@ -223,13 +223,13 @@ export const paladinDetail: ClassDetailDef = {
           chainOf: 'punish',
           ko: {
             name: '성화',
-            input: '징벌 재입력',
-            description: '적을 기절시킵니다.',
+            input: '징벌 적중 시 자동 적용',
+            description: '징벌에 맞은 적을 1초간 기절시킵니다.',
           },
           en: {
             name: 'Sanctification',
-            input: 'Use Punish again',
-            description: 'Stuns the enemy.',
+            input: 'On a Punish hit',
+            description: 'Punish stuns enemies it hits for 1 second.',
           },
         },
         {
@@ -257,13 +257,13 @@ export const paladinDetail: ClassDetailDef = {
           chainOf: 'pray',
           ko: {
             name: '축복',
-            input: '기도 재입력',
-            description: '파티원을 무적 상태로 만듭니다.',
+            input: '기도 사용 시 자동 적용',
+            description: '기도를 받은 자신과 파티원이 기도 레벨당 0.2초간 무적 상태가 됩니다.',
           },
           en: {
             name: 'Bless',
-            input: 'Use Pray again',
-            description: 'Grants party invulnerability.',
+            input: 'When you use Pray',
+            description: 'Pray protects you and affected party members from damage for 0.2 seconds per skill level.',
           },
         },
         {
@@ -274,11 +274,11 @@ export const paladinDetail: ClassDetailDef = {
           chainOf: 'faith',
           ko: {
             name: '수호',
-            description: '공격력과 방어력이 증가합니다.',
+            description: '공격력이 증가하며, 거대 방패 앞에서 뒤로 통과하는 공격을 막습니다.',
           },
           en: {
             name: 'Tutelary',
-            description: 'Increases damage and armor.',
+            description: 'Increases damage. The giant shield blocks attacks that cross it from the front.',
           },
         },
         {
@@ -288,12 +288,12 @@ export const paladinDetail: ClassDetailDef = {
           ultimate: true,
           ko: {
             name: '최후의 심판',
-            input: '웅크리기 + 아이템 던지기',
+            input: '전투 모드에서 웅크리기 + 숫자키 4',
             description: '최후의 심판 번개 피해를 입힙니다.',
           },
           en: {
             name: 'Final Judgement',
-            input: 'Sneak + throw item',
+            input: 'Sneak + 4 in combat mode',
             description: 'Deals final judgement lightning damage.',
           },
         },
@@ -381,13 +381,13 @@ export const paladinDetail: ClassDetailDef = {
           chainOf: 'pray',
           ko: {
             name: '은총',
-            input: '축복 재입력',
-            description: '파티원의 허기를 채웁니다.',
+            input: '기도 사용 시 자동 적용',
+            description: '기도가 자신과 주변 파티원에게 포화 효과를 부여합니다.',
           },
           en: {
             name: 'Grace',
-            input: 'Use Bless again',
-            description: 'Restores party saturation.',
+            input: 'When you use Pray',
+            description: 'Pray gives you and nearby party members Saturation.',
           },
         },
         {
@@ -412,13 +412,13 @@ export const paladinDetail: ClassDetailDef = {
           ultimate: true,
           ko: {
             name: '참회',
-            input: '달리기 + 아이템 던지기',
+            input: '전투 모드에서 웅크리기 + 숫자키 5',
             description:
               '참회 피해를 입힙니다(고정 피해 + 적 최대 체력 비율).',
           },
           en: {
             name: 'Penance',
-            input: 'Sprint + throw item',
+            input: 'Sneak + 5 in combat mode',
             description:
               'Penance damage (flat + ratio of enemy max HP).',
           },

@@ -229,12 +229,12 @@ export const tamerDetail: ClassDetailDef = {
           ko: {
             name: '철골렘 / 골렘 강타',
             input: '웅크리기 + 숫자키 4',
-            description: '철골렘을 소환합니다. 골렘 강타는 철골렘이 있을 때만 사용할 수 있습니다.',
+            description: '철골렘을 소환합니다. 철골렘이 있는 동안 같은 키를 다시 누르면 골렘 강타를 사용합니다.',
           },
           en: {
             name: 'Iron Golem / Golem Smash',
             input: 'Sneak + hotkey 4',
-            description: 'Summons an iron golem. Golem Smash requires the golem to exist.',
+            description: 'Summons an iron golem. Press the same keys again while the golem is active to use Golem Smash.',
           },
         },
       ],

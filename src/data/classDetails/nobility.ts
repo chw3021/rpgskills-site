@@ -235,11 +235,11 @@ export const nobilityDetail: ClassDetailDef = {
           passive: true,
           ko: {
             name: '고결',
-            description: '공격력 증가, 공격 역할군 방어력 감소 제거, 삼지창 속도 증가.',
+            description: '공격력과 삼지창 속도가 증가합니다. 숙련 전 적에게 받던 50%의 추가 피해가 사라집니다.',
           },
           en: {
             name: 'Noble',
-            description: 'More damage, removes nuker armor penalty, faster trident.',
+            description: 'Increases damage and trident speed. Removes the 50% extra damage taken from enemy attacks before the first proficiency tier.',
           },
         },
         {
@@ -310,13 +310,13 @@ export const nobilityDetail: ClassDetailDef = {
           element: 'water',
           ko: {
             name: '가디언 저주',
-            input: '웅크리기 + 아이템 변경(휠)',
-            description: '가디언의 저주를 사용합니다.',
+            input: '가디언이 있을 때 웅크리기 + 마우스 휠',
+            description: '조준한 지점의 적에게 피해와 둔화, 채굴 피로를 줍니다. 숫자키 4와 5는 궁극기에 사용됩니다.',
           },
           en: {
             name: 'Guardian Curse',
-            input: 'Sneak + change item (scroll)',
-            description: 'Casts guardian curse.',
+            input: 'Sneak + scroll while guardians are active',
+            description: 'Damages, slows and inflicts Mining Fatigue on enemies near the aimed location. Hotkeys 4 and 5 are reserved for ultimates.',
           },
         },
         {

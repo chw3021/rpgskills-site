@@ -100,13 +100,13 @@ export const engineerDetail: ClassDetailDef = {
           element: 'lightning',
           ko: {
             name: '제트팩',
-            input: '우클릭 + 점프',
+            input: '점프 + 좌클릭',
             description:
               '낙하 피해에 면역됩니다. 착지 시 주변 적에게 피해를 줍니다.',
           },
           en: {
             name: 'Jetpack',
-            input: 'Right-click + jump',
+            input: 'Jump + left-click',
             description:
               'Immune to fall damage. Landing damages nearby foes.',
           },
@@ -192,13 +192,13 @@ export const engineerDetail: ClassDetailDef = {
           chainOf: 'magnetic',
           ko: {
             name: '강자기장',
-            input: '자성 재입력',
-            description: '여러 적을 끌어올 수 있습니다.',
+            input: '자성 적중 시 자동 적용',
+            description: '자성에 걸린 대상 외에 시전자 주변의 적들도 함께 끌어옵니다.',
           },
           en: {
             name: 'Strong Magnetic',
-            input: 'Use Magnetic again',
-            description: 'Can pull multiple enemies.',
+            input: 'On a Magnetic hit',
+            description: 'Magnetic also pulls enemies near the caster.',
           },
         },
         {
@@ -261,12 +261,12 @@ export const engineerDetail: ClassDetailDef = {
           ko: {
             name: '오버클럭',
             description:
-              '공격력이 증가합니다. 궁극기를 제외한 스킬 사용 시 모든 스킬 재사용 대기가 0.5초 감소합니다.',
+              '공격력이 증가합니다. 일반 스킬과 연계기를 사용하면 재사용 대기 중인 일반 스킬의 남은 시간이 0.5초씩 줄어듭니다.',
           },
           en: {
             name: 'Overclock',
             description:
-              'Increases damage. Using any skill (except ultimates) reduces all skill cooldowns by 0.5s.',
+              'Increases damage. Each regular skill or follow-up cuts 0.5 seconds from active non-ultimate cooldowns.',
           },
         },
         {

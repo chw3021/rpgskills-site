@@ -259,11 +259,11 @@ export const hunterDetail: ClassDetailDef = {
           element: 'wind',
           ko: {
             name: '무한',
-            description: '사냥이 ON/OFF 토글이 되며, 적 공격 시 재사용 대기시간이 적용됩니다.',
+            description: '배운 사냥을 우클릭으로 켜고 끌 수 있습니다. 적을 공격하면 재사용 대기시간이 적용됩니다.',
           },
           en: {
             name: 'Infinite',
-            description: 'Hunting becomes a toggle; cooldown applies when you hit enemies.',
+            description: 'Once you learn Hunting, right-click to toggle it. Hitting an enemy starts the cooldown.',
           },
         },
         {
