@@ -86,12 +86,12 @@ export const oceanKnightDetail: ClassDetailDef = {
           ko: {
             name: '역조',
             input: '급류 도중 손 바꾸기',
-            description: '급류 중 가까운 적을 끌어옵니다.',
+            description: '급류 중 가장 가까운 적을 끌어옵니다. 이동이 멈추면 시전자 위치로 끌어옵니다.',
           },
           en: {
             name: 'Rip Current',
             input: 'Swap hands while riptiding',
-            description: 'Pulls the nearest enemy while riptiding.',
+            description: 'Pulls the nearest enemy while riptiding. If you stop, the enemy is pulled to your position.',
           },
           masterLevel: 1,
         },
@@ -211,13 +211,13 @@ export const oceanKnightDetail: ClassDetailDef = {
           followUp: true,
           ko: {
             name: '삼지창 폭발',
-            input: '꿰뚫기 후 재공격',
-            description: '삼지창 돌격 후 재공격.',
+            input: '삼지창 돌격 후 웅크리기 + 좌클릭',
+            description: '삼지창 돌격 직후 다시 입력해 주변 적에게 폭발 피해를 줍니다.',
           },
           en: {
             name: 'Trident Explosion',
-            input: 'After impale, attack again',
-            description: 'Follow-up to Ocean Charge.',
+            input: 'Sneak + left-click again after Ocean Charge',
+            description: 'Detonates the trident to damage nearby enemies after Ocean Charge.',
           },
         },
         {
@@ -311,13 +311,13 @@ export const oceanKnightDetail: ClassDetailDef = {
           followUp: true,
           ko: {
             name: '찌르기',
-            input: '삼지창 폭발 후 재공격',
-            description: '삼지창 폭발 후 재공격.',
+            input: '삼지창 폭발 후 웅크리기 + 좌클릭',
+            description: '삼지창 폭발 직후 다시 입력해 전방의 적을 찌릅니다.',
           },
           en: {
             name: 'Impale',
-            input: 'After Trident Explosion, attack again',
-            description: 'Follow-up stab.',
+            input: 'Sneak + left-click again after Trident Explosion',
+            description: 'Thrusts forward after Trident Explosion.',
           },
         },
         {

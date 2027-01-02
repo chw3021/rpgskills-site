@@ -239,9 +239,9 @@ export const witchDoctorDetail: ClassDetailDef = {
           followUp: true,
           chainOf: 'wraith',
           ko: {
-            name: '팬텀슴격',
+            name: '팬텀습격',
             input: '망령 재입력',
-            description: '팬텀 슴격을 사용합니다.',
+            description: '망령을 사용한 직후 다시 입력하면 팬텀이 적을 습격합니다.',
           },
           en: {
             name: 'Phantom Swoop',

@@ -93,12 +93,12 @@ export const nobilityDetail: ClassDetailDef = {
           ko: {
             name: '돌고래 타기',
             input: '점프 + 좌클릭',
-            description: '돌고래를 탑니다. 우클릭 시 하차하며 주변 적에게 피해를 줍니다.',
+            description: '돌고래를 타고 시선 방향으로 이동합니다. 우클릭으로 내리거나 장애물에 닿거나 시간이 끝나면 주변 적에게 피해를 줍니다.',
           },
           en: {
             name: 'Dolphin Surf',
             input: 'Jump + left-click',
-            description: 'Rides a dolphin. Right-click to dismount and damage nearby foes.',
+            description: 'Ride a dolphin in the direction you look. Right-clicking to dismount, hitting an obstacle or reaching the time limit damages nearby enemies.',
           },
           masterLevel: 50,
         },
@@ -221,11 +221,11 @@ export const nobilityDetail: ClassDetailDef = {
           element: 'water',
           ko: {
             name: '발광 오징어',
-            description: '돌고래 타기 종료 시 발광 오징어를 소환합니다.',
+            description: '돌고래 타기가 정상적으로 끝나면 발광 오징어가 하차 지점의 적을 세 번 공격하고 잠시 제압합니다.',
           },
           en: {
             name: 'Glow Squid',
-            description: 'Summons glow squids when dolphin surf ends.',
+            description: 'When Dolphin Surf finishes normally, a glow squid attacks three times near the dismount point and briefly holds enemies in place.',
           },
         },
         {

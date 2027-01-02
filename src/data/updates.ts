@@ -17,6 +17,35 @@ export type UpdateEntry = {
  */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'v1.0.28',
+    date: '2027-01-02',
+    releaseTag: 'v1.0.28',
+    en: {
+      title: 'RPGSkills v1.0.28 — Health, Wither prisons and water skills',
+      summary: 'The first hit now preserves class health. Fixed the Wither prison display, Rip Current and Dolphin Surf. Includes the skill, raid and knockback changes from v1.0.27.',
+      highlights: [
+        'Taking damage for the first time no longer resets maximum health to 20. Class stats, horse health and custom mob health are preserved.',
+        'During the Wither prison attack, each player sees only their own cage. Look at its glowing white block and click within three seconds. In the final trial, collect five lights as a team.',
+        'At basic proficiency, Rip Current pulls the nearest eligible enemy. High Tide pulls multiple enemies and keeps party members in place.',
+        'Stopping during Riptide no longer sends enemies below the floor or triggers an invalid-coordinate error. While moving, the pull stops short of an obstruction.',
+        'Dolphin Surf now stops without dealing damage if you disconnect, change worlds or lose the mount. Right-clicking to dismount still damages nearby enemies.',
+        'Sneak and left-click for Ocean Charge, then repeat for Trident Explosion and Impale as you unlock them.',
+      ],
+    },
+    ko: {
+      title: 'RPGSkills v1.0.28 — 최대 체력, 위더 감옥과 물 속성 스킬 수정',
+      summary: '첫 피격 시 최대 체력이 바뀌던 문제를 고치고 위더 감옥, 바다기사 역조와 귀족 돌고래 타기를 수정했습니다. v1.0.27의 스킬·레이드·넉백 수정도 포함합니다.',
+      highlights: [
+        '첫 피격 시 최대 체력이 20으로 바뀌던 문제를 수정했습니다. 직업별 체력과 말이나 다른 몹에 설정된 최대 체력이 유지됩니다.',
+        '위더의 감옥 공격 때는 자기 감옥만 보입니다. 3초 안에 빛나는 흰색 블록을 바라보고 클릭하세요. 마지막 시련에서는 파티가 함께 빛 5개를 모읍니다.',
+        '기본 역조는 가장 가까운 적 한 명을 끌어옵니다. 고조를 습득하면 주변의 여러 적을 끌어오며 파티원은 이동하지 않습니다.',
+        '급류가 멈춰도 적이 바닥 아래로 내려가거나 좌표 오류가 발생하지 않습니다. 이동 중에는 장애물 앞에서 멈춥니다.',
+        '돌고래를 타다가 접속을 종료하거나 월드를 옮기거나 탈것이 사라지면 공격 없이 종료됩니다. 우클릭으로 내리면 기존처럼 주변 적에게 피해를 줍니다.',
+        '웅크린 채 좌클릭을 반복하면 숙련도에 따라 삼지창 돌격, 삼지창 폭발, 찌르기 순으로 이어집니다. 부두술사의 팬텀습격 표기도 수정했습니다.',
+      ],
+    },
+  },
+  {
     id: 'v1.0.27',
     date: '2027-01-02',
     releaseTag: 'v1.0.27',
@@ -24,7 +53,7 @@ export const UPDATES: UpdateEntry[] = [
       title: 'RPGSkills v1.0.27 — Skill chains, raid mechanics and knockback',
       summary: 'Fixes combat and raid issues on Minecraft 26.3, 26.2 and 26.1.2. Each version has its own server JAR.',
       highlights: [
-        'The final Wither trial now starts at low health. You can free imprisoned teammates and collect lights together. Several other bosses now give clearer signals and reset their trials correctly.',
+        'The final Wither trial now starts at low health. Each player can escape their prison and the team can collect lights together. Several other bosses now give clearer signals and reset their trials correctly.',
         'Raid arrows and the Elder Guardian inhibitor respect party membership. Regional bosses grant rewards once.',
         'Nobility tridents return safely. Tamer pets avoid party members, the ArrowMedic tower heals around its location, and Boxer recovery ends when combat stops.',
         'Untrained attacks stay locked. Nearby allies no longer interrupt area attacks. Hideout protects continuously and Rescue gives you five seconds to revive a teammate.',
@@ -39,7 +68,7 @@ export const UPDATES: UpdateEntry[] = [
       title: 'RPGSkills v1.0.27 — 연계기·레이드·넉백 수정',
       summary: '마인크래프트 26.3, 26.2, 26.1.2에서 전투와 레이드 중 발생하던 오류를 수정했습니다. 서버 버전에 맞는 JAR 한 개를 설치하세요.',
       highlights: [
-        '위더의 체력이 낮아지면 마지막 시련이 시작됩니다. 갇힌 동료를 구하고 파티가 함께 빛을 모을 수 있습니다. 다른 보스의 공격 예고와 시련 재도전도 수정했습니다.',
+        '위더의 체력이 낮아지면 마지막 시련이 시작됩니다. 각자 감옥에서 탈출하고 파티가 함께 빛을 모을 수 있습니다. 다른 보스의 공격 예고와 시련 재도전도 수정했습니다.',
         '레이드 화살과 엘더가디언 억제기는 참가 파티를 구분합니다. 지역 보스 보상은 한 번만 지급합니다.',
         '귀족의 삼지창 회수와 조련사 소환수의 아군 판정을 수정했습니다. 의궁의 탑은 설치 위치 주변을 회복시키고, 권사의 심호흡은 전투 종료 시 끝납니다.',
         '배우지 않은 공격 기술이 발동하거나 파티원 때문에 범위 공격이 멈추는 문제를 수정했습니다. 의궁의 은신처는 방어 효과를 유지하며 구조 가능 시간은 5초입니다.',

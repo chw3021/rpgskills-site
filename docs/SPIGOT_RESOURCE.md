@@ -39,7 +39,7 @@ RPGSkills — Official site for guides · MC 26.3, 26.2 & 26.1.2 (separate JARs)
 [SIZE=5][I]Guides, install steps, 32 classes, crafting grids, commands, FAQ, and community boards are kept up to date on the site. Use Spigot for reviews; use the site for accurate gameplay info.[/I][/SIZE]
 
 [B][SIZE=6][URL='https://chw3021.github.io/rpgskills-site/']https://chw3021.github.io/rpgskills-site/[/URL][/SIZE][/B]
-[SIZE=5][I]English · [URL='https://chw3021.github.io/rpgskills-site/ko/']한국어[/URL] · RPGSkills v1.0.27 · Minecraft 26.3 · 26.2 · 26.1.2 (separate JARs)[/I][/SIZE]
+[SIZE=5][I]English · [URL='https://chw3021.github.io/rpgskills-site/ko/']한국어[/URL] · RPGSkills v1.0.28 · Minecraft 26.3 · 26.2 · 26.1.2 (separate JARs)[/I][/SIZE]
 
 [B][SIZE=7]Supports Spigot/Paper 26.3 · 26.2 · 26.1.2 on Java 25[/SIZE][/B]
 [SIZE=5][I]Pick the JAR that matches your server: [B]RPGskills-26.3.jar[/B], [B]RPGskills-26.2.jar[/B], or [B]RPGskills-26.1.2.jar[/B] ([I]check /version — legacy 1.21.x servers are not supported[/I])[/I][/SIZE]
@@ -154,8 +154,11 @@ Knuckle / Wand / Dagger grids and alternate Bow·Crossbow·Fishing Rod materials
 ## Update post BBCode (optional — “Updates” section)
 
 ```bbcode
-[SIZE=5][B]RPGSkills v1.0.27 — Skill chains, raids and knockback[/B][/SIZE]
+[SIZE=5][B]RPGSkills v1.0.28 — Health, Wither prisons and water skills[/B][/SIZE]
 [LIST]
+[*]Fixed a first-hit reset of maximum health. Each player now sees their own Wither prison and can click the glowing white block to escape.
+[*]Fixed Ocean Knight pulls at rest and near walls. Follow Ocean Charge with Trident Explosion, then Impale.
+[*]Dolphin Surf now cancels without attacking when the rider disconnects, changes worlds or loses the mount.
 [*]Restored the final Wither trial, improved boss signals and fixed raid projectile targeting and reward handling.
 [*]Fixed trident recovery, pet targeting, healing around the ArrowMedic tower and lingering combat effects.
 [*]Fixed knockback handling across supported Paper versions. Back up [B]plugins/RPGskills[/B] before replacing the JAR.
