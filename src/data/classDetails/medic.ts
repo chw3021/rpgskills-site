@@ -101,12 +101,12 @@ export const medicDetail: ClassDetailDef = {
           ko: {
             name: '화살치료',
             description:
-              '적중한 파티원을 치료합니다. 적에게는 부패를 쌓아 받는 피해를 키웁니다.',
+              '적중한 파티원을 치료합니다. 적에게 적중하면 10초 동안 부패를 중첩합니다. 기본 설정에서는 적중할 때마다 스킬 레벨당 3%씩, 최대 90%까지 받는 피해가 증가합니다.',
           },
           en: {
             name: 'Arrow Clinic',
             description:
-              'Heals struck allies. On enemies, stacks decay to increase damage taken.',
+              'Heals party members on hit. Each hit on an enemy applies Decay for 10 seconds. By default, each stack increases damage taken by 3% per skill level, up to 90% in total.',
           },
           masterLevel: 30,
         },

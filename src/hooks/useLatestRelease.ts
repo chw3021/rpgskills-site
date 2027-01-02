@@ -3,8 +3,6 @@ import { downloads } from '../config/downloads';
 import { site, type SupportedMcVersion } from '../config/site';
 import type { ReleaseInfo } from '../types/release';
 
-const releasesUrl = site.pluginReleasesUrl;
-
 type GithubRelease = {
   tag_name?: string;
   prerelease?: boolean;
@@ -12,95 +10,85 @@ type GithubRelease = {
   assets?: { name: string; browser_download_url: string }[];
 };
 
-function findJarAsset(release: GithubRelease | undefined, mcVersion: SupportedMcVersion) {
-  return release?.assets?.find((a) => downloads.jar.matchesAsset(a.name, mcVersion));
+type ReleaseState =
+  | { status: 'loading' | 'unavailable' }
+  | { status: 'ready'; releases: GithubRelease[] };
+
+const apiBase = `https://api.github.com/repos/${site.githubOrg}/${site.pluginReleaseRepo}`;
+
+async function fetchReleases(signal: AbortSignal): Promise<GithubRelease[]> {
+  const latest = await fetch(`${apiBase}/releases/latest`, { signal, cache: 'no-cache' });
+  if (latest.ok) {
+    return [(await latest.json()) as GithubRelease];
+  }
+  if (latest.status === 404) {
+    const list = await fetch(`${apiBase}/releases?per_page=30`, { signal });
+    if (list.ok) {
+      return (await list.json()) as GithubRelease[];
+    }
+  }
+  throw new Error('release_unavailable');
 }
 
 export function useLatestRelease(mcVersion: SupportedMcVersion): ReleaseInfo {
-  const [info, setInfo] = useState<ReleaseInfo>({
-    version: 'latest',
-    jarUrl: releasesUrl,
-    loading: true,
-    directJar: false,
-    mcVersion,
-  });
+  const [state, setState] = useState<ReleaseState>({ status: 'loading' });
 
   useEffect(() => {
-    const apiBase = `https://api.github.com/repos/${site.githubOrg}/${site.pluginReleaseRepo}`;
-    let cancelled = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    let disposed = false;
+    void fetchReleases(controller.signal)
+      .then((releases) => {
+        if (!Array.isArray(releases) || releases.some((release) => !Array.isArray(release?.assets))) {
+          throw new Error('invalid_release');
+        }
+        if (!disposed) setState({ status: 'ready', releases });
+      })
+      .catch(() => {
+        if (!disposed) setState({ status: 'unavailable' });
+      })
+      .finally(() => clearTimeout(timer));
+    return () => {
+      disposed = true;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, []);
 
-    setInfo({
-      version: 'latest',
-      jarUrl: releasesUrl,
-      loading: true,
+  // Derive the link in the same render as the selected tab, including while the API is pending.
+  if (state.status === 'ready') {
+    for (const release of state.releases) {
+      if (release.draft || release.prerelease) continue;
+      const asset = release.assets?.find((entry) =>
+        typeof entry?.name === 'string' && downloads.jar.matchesAsset(entry.name, mcVersion),
+      );
+      if (asset?.browser_download_url) {
+        return {
+          version: release.tag_name ?? 'latest',
+          jarUrl: asset.browser_download_url,
+          loading: false,
+          directJar: true,
+          mcVersion,
+        };
+      }
+    }
+
+    return {
+      version: '',
+      jarUrl: site.pluginReleasesUrl,
+      loading: false,
       directJar: false,
       mcVersion,
-    });
-
-    const resolve = async () => {
-      try {
-        const latestRes = await fetch(`${apiBase}/releases/latest`);
-        let release: GithubRelease | undefined;
-
-        if (latestRes.ok) {
-          release = (await latestRes.json()) as GithubRelease;
-        } else if (latestRes.status === 404) {
-          const listRes = await fetch(`${apiBase}/releases?per_page=30`);
-          if (!listRes.ok) {
-            throw new Error(`GitHub API ${listRes.status}`);
-          }
-          const list = (await listRes.json()) as GithubRelease[];
-          release = list.find((r) => !r.draft && findJarAsset(r, mcVersion));
-        } else {
-          throw new Error(`GitHub API ${latestRes.status}`);
-        }
-
-        if (cancelled) {
-          return;
-        }
-
-        const asset = findJarAsset(release, mcVersion);
-        if (asset?.browser_download_url) {
-          setInfo({
-            version: release?.tag_name ?? 'latest',
-            jarUrl: asset.browser_download_url,
-            loading: false,
-            directJar: true,
-            mcVersion,
-          });
-          return;
-        }
-
-        setInfo({
-          version: '-',
-          jarUrl: downloads.jar.fallbackUrl(mcVersion),
-          loading: false,
-          directJar: false,
-          mcVersion,
-          error: 'no_jar_on_github',
-        });
-      } catch (err) {
-        if (cancelled) {
-          return;
-        }
-        const message = err instanceof Error ? err.message : String(err);
-        setInfo({
-          version: 'latest',
-          jarUrl: releasesUrl,
-          loading: false,
-          directJar: false,
-          mcVersion,
-          error: message,
-        });
-      }
+      error: 'no_jar_on_github',
     };
+  }
 
-    void resolve();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [mcVersion]);
-
-  return info;
+  return {
+    version: '',
+    jarUrl: downloads.jar.fallbackUrl(mcVersion),
+    loading: state.status === 'loading',
+    directJar: true,
+    mcVersion,
+    error: state.status === 'unavailable' ? 'release_unavailable' : undefined,
+  };
 }

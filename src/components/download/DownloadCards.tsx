@@ -23,7 +23,7 @@ export function DownloadCards() {
         <p className="meta" style={{ marginBottom: '0.75rem' }}>
           {d.mcVersionSelect}
         </p>
-        <div className="page-tabs" role="tablist" aria-label={d.mcVersionSelect}>
+        <div className="page-tabs download-tabs" role="tablist" aria-label={d.mcVersionSelect}>
           {site.supportedMcVersions.map((version) => (
             <button
               key={version}
@@ -41,13 +41,13 @@ export function DownloadCards() {
           {d.latestFromGithub}
           {release.loading && d.loading}
           {!release.loading && release.version && ` — ${release.version}`}
-          {!release.loading && ` · ${downloads.jar.assetFileName(mcVersion)}`}
+          {release.directJar && <span className="download-filename">{downloads.jar.assetFileName(mcVersion)}</span>}
         </p>
         {release.error && (
           <p className="meta" style={{ color: 'var(--warning)' }}>
             {release.error === 'no_jar_on_github'
               ? d.noGithubReleaseHint
-              : `${d.apiFallback}: ${release.error}`}
+              : d.apiFallback}
           </p>
         )}
         <div className="btn-row" style={{ marginTop: '1rem' }}>
@@ -73,7 +73,7 @@ export function DownloadCards() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {release.error === 'no_jar_on_github' ? d.downloadJar : d.allReleases}
+                {d.allReleases}
               </a>
               <a
                 href={site.spigotUrl}
@@ -92,7 +92,8 @@ export function DownloadCards() {
         <h3>{d.resourcePackGithub}</h3>
         <p className="meta">{d.resourcePackGithubMeta}</p>
         <p className="meta">
-          MC {mcVersion} · {downloads.resourcePack.assetFileName(mcVersion)}
+          MC {mcVersion}
+          <span className="download-filename">{downloads.resourcePack.assetFileName(mcVersion)}</span>
         </p>
         <div className="btn-row" style={{ marginTop: '1rem' }}>
           <a href={downloads.resourcePack.zipUrl(mcVersion)} className="btn btn-primary">

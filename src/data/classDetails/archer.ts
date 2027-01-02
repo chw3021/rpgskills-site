@@ -37,12 +37,12 @@ export const archerDetail: ClassDetailDef = {
             name: '화살뿌리기',
             input: '좌클릭',
             description:
-              '이동 방향으로 돌진하며 공격합니다. 연속 사용 시 같은 방향으로 계속 이동합니다.',
+              '이동 방향으로 돌진하며 공격합니다. 연속 사용 시 처음 방향을 유지합니다. 5초마다 1회 충전되며, 최대 충전 횟수는 기본 3회에서 1차 한계 돌파 후 6회로 늘어납니다.',
           },
           en: {
             name: 'Spreading Arrows',
             input: 'Left-click',
-            description: 'Dashes in your movement direction. Repeated use continues in the same direction.',
+            description: 'Dash in your movement direction. Chained dashes keep the initial direction. Recover one charge every 5 seconds, up to 3 charges or 6 after your first limit break.',
           },
           masterLevel: 1,
         },

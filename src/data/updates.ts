@@ -17,6 +17,31 @@ export type UpdateEntry = {
  */
 export const UPDATES: UpdateEntry[] = [
   {
+    id: 'v1.0.26',
+    date: '2027-01-02',
+    releaseTag: 'v1.0.26',
+    en: {
+      title: 'RPGSkills v1.0.26 — Skill activation and inventory fixes',
+      summary: 'This patch fixes skill unlocks, point allocation and combat backpack storage on Minecraft 26.3, 26.2 and 26.1.2.',
+      highlights: [
+        'Flicker Jab, Napalm, Shockwave, Crack and Coral Roots now check their own skill levels. Spreading Arrows keeps its direction during chained dashes.',
+        'Arrow Clinic increases the damage enemies take for 10 seconds. With default settings, each hit adds 3% per skill level, up to 90% extra damage.',
+        'Skill menus now use the same slots in both languages. Extra points spent on Switch above level 1 are returned when you access the class.',
+        'Backpack stacks carry over to the next page. If the backpack is full, items you try to pick up in combat stay on the ground.',
+      ],
+    },
+    ko: {
+      title: 'RPGSkills v1.0.26 — 스킬 발동과 배낭 저장 오류 수정',
+      summary: '마인크래프트 26.3, 26.2, 26.1.2에서 스킬 습득과 포인트 배분, 전투 중 아이템 보관 문제를 수정했습니다.',
+      highlights: [
+        '질풍권·네이팜·충격파·균열·산호뿌리가 각 스킬의 레벨을 확인합니다. 화살뿌리기를 연속으로 사용하면 처음 이동한 방향을 유지합니다.',
+        '화살치료에 맞은 적은 10초 동안 받는 피해가 증가합니다. 기본 설정에서는 적중할 때마다 스킬 레벨당 3%씩, 최대 90%까지 증가합니다.',
+        '한국어와 영어 스킬창에서 같은 위치의 스킬에 포인트를 배분합니다. 환술사 바꿔치기에 1레벨을 초과해 사용한 포인트는 해당 직업을 불러올 때 돌려받습니다.',
+        '배낭 한 페이지에 다 들어가지 않는 수량은 다음 페이지에 보관합니다. 전투 중 배낭이 가득 차면 주우려던 아이템은 바닥에 남습니다.',
+      ],
+    },
+  },
+  {
     id: 'v1.0.25',
     date: '2026-12-22',
     releaseTag: 'v1.0.25',

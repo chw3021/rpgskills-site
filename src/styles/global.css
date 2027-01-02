@@ -1510,6 +1510,16 @@ textarea.input {
   transition: color 0.15s, background 0.15s;
 }
 
+.download-tabs .page-tab {
+  padding-inline: clamp(0.25rem, 2vw, 0.75rem);
+  white-space: nowrap;
+}
+
+.download-filename {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
 .page-tab:hover {
   color: var(--text);
 }
